@@ -165,7 +165,6 @@
       border-bottom: 1px dashed #373f52;
     }
 
-    /* 每一句中文翻譯後的「字彙」與「文法」二列 */
     .meta-row {
       display: flex;
       align-items: flex-start;
@@ -200,6 +199,62 @@
       flex: 1;
     }
 
+    /* 可點選發音的字彙按鈕列 */
+    .vocab-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .vocab-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(110, 231, 183, 0.08);
+      color: #ecfdf5;
+      border: 1px solid rgba(110, 231, 183, 0.28);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .vocab-chip:hover {
+      background: rgba(110, 231, 183, 0.18);
+      border-color: var(--vocab);
+    }
+
+    .vocab-chip:active {
+      transform: scale(0.98);
+    }
+
+    .vocab-chip.speaking {
+      background: rgba(251, 191, 36, 0.22);
+      border-color: var(--accent);
+      color: #fef3c7;
+    }
+
+    .vocab-word {
+      font-weight: 700;
+      color: var(--vocab);
+    }
+
+    .vocab-chip.speaking .vocab-word {
+      color: var(--accent);
+    }
+
+    .vocab-meaning {
+      color: #d1d5db;
+    }
+
+    .vocab-audio-icon {
+      font-size: 0.78rem;
+      opacity: 0.85;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -209,7 +264,7 @@
   <div class="container">
     <header class="hero">
       <h1>✈️ 韓語機場實戰會話練習</h1>
-      <p>專注實際連音發音（연음화）、逐句繁體中文對照，每句附「字彙」與「文法」二列解析</p>
+      <p>專注實際連音發音（연음화）、逐句繁體中文對照；點選「字彙」標籤可聽單字正確發音</p>
     </header>
 
     <div class="toolbar">
@@ -236,7 +291,11 @@
             kr: "안녕하세요. 여권하고 항공권 보여 주세요.",
             pron: "[안녕하세요. 여꿔나고 항공권 보여 주세요.] (an-nyeong-ha-se-yo. yeo-kkwo-na-go hang-gong-gwon bo-yeo ju-se-yo.)",
             zh: "您好。請出示您的護照和機票。",
-            vocab: "여권（護照）、항공권（機票）、보이다（出示／給看）",
+            vocab: [
+              { word: "여권", meaning: "護照" },
+              { word: "항공권", meaning: "機票" },
+              { word: "보이다", meaning: "出示／給看" }
+            ],
             grammar: "-하고（和／跟）：連接兩個名詞，口語中「여권하고」常連音為 [여꿔나고]。-아/어 주세요（請幫我……）：禮貌請求句型。"
           },
           {
@@ -244,7 +303,11 @@
             kr: "네, 여기 있습니다. 창가 자리로 주세요.",
             pron: "[네, 여기 이씀니다. 창가 자리로 주세요.] (ne, yeo-gi i-sseum-ni-da. chang-ga ja-ri-ro ju-se-yo.)",
             zh: "好的，在這裡。請給我靠窗的座位。",
-            vocab: "여기（這裡）、창가 자리（靠窗座位）、자리（座位）",
+            vocab: [
+              { word: "여기", meaning: "這裡" },
+              { word: "창가 자리", meaning: "靠窗座位" },
+              { word: "자리", meaning: "座位" }
+            ],
             grammar: "-(으)로 주세요（請給我……選擇／方向）：表示選擇某種條件或座位，如「창가 자리로 주세요（請給我靠窗位）」。"
           },
           {
@@ -252,7 +315,11 @@
             kr: "부치실 짐이 있으세요?",
             pron: "[부치실 지미 이쓰세요?] (bu-chi-sil ji-mi i-sseu-se-yo?)",
             zh: "請問有要托運的行李嗎？",
-            vocab: "짐을 부치다（托運行李）、짐（行李）、있다（有）",
+            vocab: [
+              { word: "짐을 부치다", meaning: "托運行李" },
+              { word: "짐", meaning: "行李" },
+              { word: "있다", meaning: "有" }
+            ],
             grammar: "-(으)시-（敬語詞尾）+ -(으)ㄹ까요/-(으)세요 語氣：對客人表示尊敬的詢問；「짐이」收尾音 ㅁ 連音至 이 讀作 [지미]。"
           },
           {
@@ -260,7 +327,11 @@
             kr: "네, 이 캐리어 하나만 부칠게요.",
             pron: "[네, 이 캐리어 하나만 부칠께요.] (ne, i kae-ri-eo ha-na-man bu-chil-kke-yo.)",
             zh: "是的，我只托運這一個行李箱。",
-            vocab: "캐리어（行李箱）、하나（一個）、부치다（托運）",
+            vocab: [
+              { word: "캐리어", meaning: "行李箱" },
+              { word: "하나", meaning: "一個" },
+              { word: "부치다", meaning: "托運" }
+            ],
             grammar: "-만（只／僅）：加在名詞後表示限定數量或對象；-(으)ㄹ게요（我會……）：說話者當下決定要做的事，發音為緊音 [께요]。"
           },
           {
@@ -268,7 +339,12 @@
             kr: "보조 배터리는 짐에 넣지 마세요. 탑승구는 15번 게이트입니다.",
             pron: "[보조 배터리는 지메 너치 마세요. 탑씅구는 시보번 게이트임니다.] (bo-jo bae-teo-ri-neun ji-me neo-chi ma-se-yo. tap-sseung-gu-neun si-bo-beon ge-i-teu-im-ni-da.)",
             zh: "行動電源請勿放進托運行李中。登機門是 15 號登機門。",
-            vocab: "보조 배터리（行動電源）、넣다（放入）、탑승구（登機門）、게이트（Gate）",
+            vocab: [
+              { word: "보조 배터리", meaning: "行動電源" },
+              { word: "넣다", meaning: "放入" },
+              { word: "탑승구", meaning: "登機門" },
+              { word: "게이트", meaning: "Gate" }
+            ],
             grammar: "-지 마세요（請勿……／不要……）：禮貌禁止句型；넣지 的 ㅎ+ㅈ 激音化為 [치]；15번 在數字與量詞搭配時依上下文讀作 [시보번]。"
           }
         ]
@@ -283,7 +359,12 @@
             kr: "노트북은 가방에서 꺼내서 바구니에 넣어 주세요.",
             pron: "[노트부근 가방에서 꺼내서 바구니에 넣어 주세요.] (no-teu-bu-geun ga-bang-e-seo kkeo-nae-seo ba-gu-ni-e neo-eo ju-se-yo.)",
             zh: "請把筆記型電腦從包包拿出來放進置物籃裡。",
-            vocab: "노트북（筆記型電腦）、가방（包包）、꺼내다（拿出來）、바구니（籃子）",
+            vocab: [
+              { word: "노트북", meaning: "筆記型電腦" },
+              { word: "가방", meaning: "包包" },
+              { word: "꺼내다", meaning: "拿出來" },
+              { word: "바구니", meaning: "籃子" }
+            ],
             grammar: "-에서（從……）：表示動作起點；-아/어서（先……再……）：連接前後動作順序，先拿出來再放進去。"
           },
           {
@@ -291,7 +372,12 @@
             kr: "네, 지금 꺼낼게요. 물병도 같이 빼야 하나요?",
             pron: "[네, 지금 꺼낼께요. 물병도 가치 빼야 하나요?] (ne, ji-geum kkeo-nael-kke-yo. mul-byeong-do ga-chi ppae-ya ha-na-yo?)",
             zh: "好的，我現在拿出來。水瓶也要一起拿出來嗎？",
-            vocab: "지금（現在）、물병（水瓶）、같이（一起）、빼다（取出／拿掉）",
+            vocab: [
+              { word: "지금", meaning: "現在" },
+              { word: "물병", meaning: "水瓶" },
+              { word: "같이", meaning: "一起" },
+              { word: "빼다", meaning: "取出／拿掉" }
+            ],
             grammar: "-아/어야 하다（必須／要……）：表示義務或必要條件；-나요（嗎？）：親切且自然的疑問句尾。"
           }
         ]
@@ -306,7 +392,13 @@
             kr: "한국에 왜 오셨어요? 며칠 동안 계실 거예요?",
             pron: "[한국에 왜 오셔써요? 며칠 동안 계실꺼예요?] (han-guk-e wae o-syeo-sseo-yo? myeo-chil dong-an gye-sil-kko-ye-yo?)",
             zh: "您為什麼來韓國？預計停留幾天？",
-            vocab: "왜（為什麼）、오다（來）、며칠（幾天）、동안（期間）、계시다（在／停留，敬語）",
+            vocab: [
+              { word: "왜", meaning: "為什麼" },
+              { word: "오다", meaning: "來" },
+              { word: "며칠", meaning: "幾天" },
+              { word: "동안", meaning: "期間" },
+              { word: "계시다", meaning: "在／停留，敬語" }
+            ],
             grammar: "-(으)셨어요（過去敬語）：詢問已發生的來訪；-(으)ㄹ 거예요（將要／預計）：詢問未來的計畫或停留天數。"
           },
           {
@@ -314,7 +406,12 @@
             kr: "여행하러 왔어요. 5일 동안 있을 예정이에요.",
             pron: "[여해하러 와써요. 오일 동안 이쓸 예정이에요.] (yeo-hae-ha-reo wa-sseo-yo. o-il dong-an i-sseul ye-jeong-i-e-yo.)",
             zh: "我是來旅遊的。預計待 5 天。",
-            vocab: "여행하다（旅遊）、오다（來）、5일（5 天）、예정（預定／計畫）",
+            vocab: [
+              { word: "여행하다", meaning: "旅遊" },
+              { word: "오다", meaning: "來" },
+              { word: "5일", meaning: "5 天" },
+              { word: "예정", meaning: "預定／計畫" }
+            ],
             grammar: "-(으)러 가다/오다（為了……而去／來）：表示移動目的，此處為「여행하러（為了旅遊）」；-(으)ㄹ 예정이에요（預計要……）。"
           }
         ]
@@ -356,6 +453,18 @@
           const card = document.createElement("div");
           card.className = "line-card";
 
+          const vocabChipsHtml = line.vocab
+            .map(
+              (item) => `
+                <button type="button" class="vocab-chip" data-word="${item.word}" title="點選聽「${item.word}」發音">
+                  <span class="vocab-audio-icon">🔊</span>
+                  <span class="vocab-word">${item.word}</span>
+                  <span class="vocab-meaning">（${item.meaning}）</span>
+                </button>
+              `
+            )
+            .join("");
+
           card.innerHTML = `
             <div class="speaker-row">
               <span class="speaker">${line.speaker}</span>
@@ -365,7 +474,7 @@
             <div class="zh-text ${showZh ? "" : "hidden"}">${line.zh}</div>
             <div class="meta-row">
               <span class="meta-badge badge-vocab">字彙</span>
-              <div class="meta-content">${line.vocab}</div>
+              <div class="vocab-list">${vocabChipsHtml}</div>
             </div>
             <div class="meta-row">
               <span class="meta-badge badge-grammar">文法</span>
@@ -379,6 +488,13 @@
           speakBtn.onclick = () => speakKorean(line.kr);
           card.querySelector(".speaker-row").appendChild(speakBtn);
 
+          card.querySelectorAll(".vocab-chip").forEach((chip) => {
+            chip.onclick = () => {
+              const wordToSpeak = chip.dataset.word;
+              speakKorean(wordToSpeak, chip);
+            };
+          });
+
           block.appendChild(card);
         });
 
@@ -386,18 +502,34 @@
       });
     }
 
-    function speakKorean(text) {
+    function clearSpeakingHighlight() {
+      document.querySelectorAll(".vocab-chip.speaking").forEach((el) => {
+        el.classList.remove("speaking");
+      });
+    }
+
+    function speakKorean(text, targetChip = null) {
       if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
+      clearSpeakingHighlight();
+
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = "ko-KR";
       utter.rate = speeds[speedIdx];
+
+      if (targetChip) {
+        targetChip.classList.add("speaking");
+        utter.onend = () => targetChip.classList.remove("speaking");
+        utter.onerror = () => targetChip.classList.remove("speaking");
+      }
+
       window.speechSynthesis.speak(utter);
     }
 
     function playSequence(texts) {
       if (!("speechSynthesis" in window) || !texts.length) return;
       window.speechSynthesis.cancel();
+      clearSpeakingHighlight();
       let i = 0;
       const next = () => {
         if (i >= texts.length) return;
