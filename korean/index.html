@@ -83,7 +83,6 @@
       pointer-events: none;
     }
 
-    /* 分類列：短文(s)、文法(g)、短句(p)、會話(c) */
     .category-scroll {
       display: flex;
       align-items: center;
@@ -124,7 +123,6 @@
       font-weight: 700;
     }
 
-    /* 各分類底下的個別檔案點選列 */
     .file-panel {
       background: #181b22;
       border-bottom: 1px solid var(--border);
@@ -219,6 +217,8 @@
   <iframe id="lesson-frame" class="reader-frame" src="s/s1.html" title="韓文學習內容區"></iframe>
 
   <script>
+    // 以 korean/index.html 所在目錄為基準的相對路徑（如 s/s1.html、g/g1.html、p/...、c/...）
+    // 若實際檔案在儲存庫其他子資料夾，請將 path 改為對應的正確相對路徑
     const catalogData = {
       s: [
         { title: "한밤중의 온기（深夜的餘溫）", path: "s/s1.html" },
@@ -245,6 +245,12 @@
     };
 
     let currentCategory = "s";
+
+    function resolveLessonUrl(filePath) {
+      if (!filePath) return "";
+      const clean = filePath.replace(/^\.?\//, "");
+      return new URL(clean, window.location.href).href;
+    }
 
     function selectCategory(catKey, preferredPath = null) {
       currentCategory = catKey;
@@ -321,11 +327,12 @@
       const frame = document.getElementById("lesson-frame");
       const directLink = document.getElementById("direct-link");
       const badge = document.getElementById("currentFileBadge");
+      const resolvedUrl = resolveLessonUrl(filePath);
 
       frame.removeAttribute("srcdoc");
-      frame.src = filePath;
+      frame.src = resolvedUrl;
       badge.textContent = filePath;
-      directLink.href = filePath;
+      directLink.href = resolvedUrl;
       directLink.classList.remove("disabled");
     }
 
