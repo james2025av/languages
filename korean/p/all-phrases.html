@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>韓語日常短句總整理（互動測驗版）| 韓語短句 (P)</title>
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    :root {
+      --primary: #0d6efd;
+      --primary-dark: #0b5ed7;
+      --accent: #d63384;
+      --bg-soft: #f8f9fa;
+      --border-color: #dee2e6;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Malgun Gothic", sans-serif;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #f4f6f9;
+      color: #212529;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #ffffff;
+      padding: 20px 24px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      margin-bottom: 18px;
+    }
+
+    .breadcrumb {
+      font-size: 0.9rem;
+      color: #6c757d;
+      margin-bottom: 8px;
+    }
+    .breadcrumb a { color: var(--primary); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    header h1 { margin: 0 0 6px 0; font-size: 1.6rem; }
+    header p { margin: 0; color: #6c757d; font-size: 0.95rem; }
+
+    /* 控制列：測驗模式與語速 */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #ffffff;
+      padding: 14px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      margin-bottom: 16px;
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .tool-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toggle-btn {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--primary);
+      background: #ffffff;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .toggle-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .speed-select {
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      font-size: 0.9rem;
+      background: #fff;
+    }
+
+    /* 分類標籤列 */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+      border-radius: 20px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #495057;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .counter-bar {
+      font-size: 0.9rem;
+      color: #6c757d;
+      margin-bottom: 12px;
+      padding-left: 4px;
+    }
+
+    /* 短句卡片設計 */
+    .phrase-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+
+    /* Part 1: 韓文與發音按鈕 */
+    .part-kr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .kr-text {
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: #111;
+    }
+
+    .speak-btn {
+      background: #e7f1ff;
+      color: var(--primary-dark);
+      border: 1px solid #b6d4fe;
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .speak-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Part 2 & 3: 連音與拼音 */
+    .part-pron {
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .liaison {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .roman {
+      color: #555;
+      font-family: "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* 測驗可隱藏區塊（包含中文翻譯與單字文法） */
+    .quiz-area {
+      transition: all 0.2s;
+      border-radius: 8px;
+    }
+
+    body.quiz-mode .quiz-area {
+      background: #e9ecef;
+      color: transparent !important;
+      user-select: none;
+      cursor: pointer;
+      position: relative;
+      padding: 10px 12px;
+    }
+
+    body.quiz-mode .quiz-area * {
+      visibility: hidden;
+    }
+
+    body.quiz-mode .quiz-area::after {
+      content: "🙈 測驗隱藏中（點擊此處顯示中文與文法解析）";
+      visibility: visible;
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #495057;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* 單張暫時揭曉 */
+    body.quiz-mode .quiz-area.revealed {
+      background: #fff9db;
+      color: inherit !important;
+      user-select: text;
+      padding: 10px 12px;
+    }
+
+    body.quiz-mode .quiz-area.revealed * {
+      visibility: visible;
+    }
+
+    body.quiz-mode .quiz-area.revealed::after {
+      content: none;
+    }
+
+    /* Part 4: 中文意思 */
+    .part-zh {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: #212529;
+      margin-bottom: 8px;
+    }
+
+    /* Part 5: 重要單字與文法解說 */
+    .part-notes {
+      background: var(--bg-soft);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      color: #343a40;
+      border-top: 1px solid #eee;
+    }
+
+    .note-line {
+      margin: 5px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .note-label {
+      font-weight: 700;
+      color: #0d6efd;
+    }
+
+    /* 單字獨立發音晶片 */
+    .vocab-list {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .vocab-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.88rem;
+      color: #1e293b;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .vocab-chip:hover {
+      background: #e7f1ff;
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .vocab-chip:active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .vocab-audio-icon {
+      font-size: 0.8rem;
+    }
+
+    .cat-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      background: #f1f3f5;
+      color: #6c757d;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="breadcrumb">
+      <a href="../../index.html">主頁</a> &gt;
+      <a href="../index.html">韓語 (Korean)</a> &gt;
+      短句 (P)
+    </div>
+    <h1>🇰🇷 韓語高頻短句與句型庫</h1>
+    <p>包含日常問候、飲食問路、旅遊拍照、生活習慣、情緒韓劇句與核心文法（點選單字即可單獨發音）</p>
+  </header>
+
+  <!-- 控制工具列 -->
+  <div class="toolbar">
+    <div class="tool-group">
+      <button id="quizToggleBtn" class="toggle-btn" onclick="toggleQuizMode()">🙈 開啟自我測驗（隱藏中文與解析）</button>
+    </div>
+    <div class="tool-group">
+      <label for="rateSelect" style="font-size:0.9rem; color:#495057;">語音速度：</label>
+      <select id="rateSelect" class="speed-select">
+        <option value="0.95" selected>正常 (0.95x)</option>
+        <option value="0.7">慢速聽寫 (0.7x)</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- 分類標籤 -->
+  <div class="tabs" id="categoryTabs">
+    <button class="tab-btn active" data-cat="all">全部短句</button>
+    <button class="tab-btn" data-cat="greeting">1. 問候與約時間</button>
+    <button class="tab-btn" data-cat="food">2. 飲食購物與問路</button>
+    <button class="tab-btn" data-cat="photo">3. 旅遊與拍照</button>
+    <button class="tab-btn" data-cat="daily">4. 習慣興趣與天氣</button>
+    <button class="tab-btn" data-cat="emotion">5. 情緒與韓劇高頻句</button>
+    <button class="tab-btn" data-cat="grammar">6. 核心文法句型</button>
+  </div>
+
+  <div class="counter-bar" id="counterBar">載入中...</div>
+
+  <main id="phraseContainer"></main>
+
+  <script>
+    const phrasesData = [
+      // ================= 1. 問候與約時間 =================
+      {
+        cat: "greeting",
+        catName: "1. 問候與約時間",
+        kr: "잘 지냈어요?",
+        liaison: "[잘 지내써요?]",
+        roman: "jal ji-nae-sseo-yo?",
+        zh: "你過得好嗎？",
+        vocab: "잘（好好地）、지내다（度過、生活）",
+        grammar: "過去式 -았/었어요 用於詢問對方從過去到現在的近況。"
+      },
+      {
+        cat: "greeting",
+        catName: "1. 問候與約時間",
+        kr: "요즘 어떻게 지내세요?",
+        liaison: "[요즘 어떠케 지내세요?]",
+        roman: "yo-jeum eo-tteo-ke ji-nae-se-yo?",
+        zh: "您最近過得怎麼樣？",
+        vocab: "요즘（最近）、어떻게（如何、怎麼樣）",
+        grammar: "詞幹加上尊稱詞尾 -(으)세요，對長輩、老師或客戶皆自然得體。"
+      },
+      {
+        cat: "greeting",
+        catName: "1. 問候與約時間",
+        kr: "그럭저럭 지내요. / 그냥 그래요.",
+        liaison: "[그럭쩌럭 지내요.] / [그냥 그래요.]",
+        roman: "geu-reok-jjeo-reok ji-nae-yo. / geu-nyang geu-rae-yo.",
+        zh: "就那樣，過得還行。／普普通通。",
+        vocab: "그럭저럭（湊合著、還過得去）、그냥（就那樣、隨便）",
+        grammar: "回答近況時最道地的口語表現，表示沒有特別好也沒有特別壞。"
+      },
+      {
+        cat: "greeting",
+        catName: "1. 問候與約時間",
+        kr: "무슨 일 하세요?",
+        liaison: "[무슨 닐 하세요?]",
+        roman: "mu-seun nil ha-se-yo?",
+        zh: "您從事什麼工作？",
+        vocab: "무슨（什麼）、일（事情、工作）、하다（做）",
+        grammar: "무슨 尾音 ㄴ 遇 일 產生「ㄴ添加」，連音讀作 [무슨 닐]。"
+      },
+      {
+        cat: "greeting",
+        catName: "1. 問候與約時間",
+        kr: "내일 괜찮아요? / 내일 가능해요?",
+        liaison: "[내일 괜차나요?] / [내일 가능해요?]",
+        roman: "nae-il gwaen-cha-na-yo? / nae-il ga-neung-hae-yo?",
+        zh: "明天可以嗎？／明天方便嗎？",
+        vocab: "내일（明天）、괜찮다（沒關係、可以）、가능하다（可能、方便）",
+        grammar: "괜찮다 的 ㅎ 在母音前脫落，ㄴ 直接連音讀作 [괜차나요]。"
+      },
+      {
+        cat: "greeting",
+        catName: "1. 問候與約時間",
+        kr: "시간 괜찮아요? / 혹시 시간 괜찮으세요?",
+        liaison: "[시간 괜차나요?] / [혹씨 시간 괜차느세요?]",
+        roman: "si-gan gwaen-cha-na-yo? / hok-ssi si-gan gwaen-cha-neu-se-yo?",
+        zh: "有空嗎？／請問您時間方便嗎？",
+        vocab: "시간（時間）、혹시（或許、請問）",
+        grammar: "句首加 혹시 能軟化語氣，讓請求或詢問聽起來更客氣謹慎。"
+      },
+      {
+        cat: "greeting",
+        catName: "1. 問候與約時間",
+        kr: "생각해 볼게요.",
+        liaison: "[생가캐 볼께요.]",
+        roman: "saeng-ga-kae bol-kke-yo.",
+        zh: "我考慮一下。",
+        vocab: "생각하다（思考、考慮）、보다（試試看）",
+        grammar: "-아/어 보다（嘗試做某事）＋ -(으)ㄹ게요（表示說話者的意志與承諾）。"
+      },
+      {
+        cat: "greeting",
+        catName: "1. 問候與約時間",
+        kr: "깜빡할 뻔했네!",
+        liaison: "[깜빠칼 뻔핸네!]",
+        roman: "kkam-ppa-kal ppeon-haen-ne!",
+        zh: "我差點忘了！",
+        vocab: "깜빡하다（一時疏忽忘記）",
+        grammar: "-(으)ㄹ 뻔하다（差一點就發生某事），常搭配感嘆語尾 -네 自言自語。"
+      },
+      {
+        cat: "greeting",
+        catName: "1. 問候與約時間",
+        kr: "다 됐어요. / 다 했어요.",
+        liaison: "[다 돼써요.] / [다 해써요.]",
+        roman: "da dwae-sseo-yo. / da hae-sseo-yo.",
+        zh: "都好了（狀態）／都做完了（動作）。",
+        vocab: "다（全部、都）、되다（完成、成為）、하다（做）",
+        grammar: "다 됐어요 強調準備或狀態已就緒；다 했어요 強調動作已執行完畢。"
+      },
+      {
+        cat: "greeting",
+        catName: "1. 問候與約時間",
+        kr: "걱정하지 마세요.",
+        liaison: "[걱쩡하지 마세요.]",
+        roman: "geok-jjeong-ha-ji ma-se-yo.",
+        zh: "請別擔心。",
+        vocab: "걱정하다（擔心）",
+        grammar: "動詞詞幹 + -지 마세요（請不要……），禮貌勸阻或安慰句型。"
+      },
+      {
+        cat: "greeting",
+        catName: "1. 問候與約時間",
+        kr: "아직 안 왔어요.",
+        liaison: "[아직 안 와써요.]",
+        roman: "a-jik an wa-sseo-yo.",
+        zh: "還沒來。",
+        vocab: "아직（還、尚未）、오다（來）",
+        grammar: "副詞 안 放在動詞前表示單純否定，過去式 오다 + -았어요 縮寫為 왔어요。"
+      },
+      {
+        cat: "greeting",
+        catName: "1. 問候與約時間",
+        kr: "빨리 일어나!",
+        liaison: "[빨리 이러나!]",
+        roman: "ppal-li i-reo-na!",
+        zh: "快點起床！",
+        vocab: "빨리（快點）、일어나다（起床、起來）",
+        grammar: "去掉 다 成為半語（반말）命令句，用於家人或親近朋友之間。"
+      },
+      {
+        cat: "greeting",
+        catName: "1. 問候與約時間",
+        kr: "시간이 없으니까 빨리 가요.",
+        liaison: "[시가니 업쓰니까 빨리 가요.]",
+        roman: "si-ga-ni eop-sseu-ni-kka ppal-li ga-yo.",
+        zh: "因為沒時間了，快走吧。",
+        vocab: "없다（沒有）、가다（去、走）",
+        grammar: "-(으)니까（因為……所以……），後半句常接命令句或共動句。"
+      },
+      {
+        cat: "greeting",
+        catName: "1. 問候與約時間",
+        kr: "따라와요.",
+        liaison: "[따라와요.]",
+        roman: "tta-ra-wa-yo.",
+        zh: "跟我來。",
+        vocab: "따라오다（跟隨、跟著來）",
+        grammar: "敬語現在式 -아요 兼具陳述與柔和祈使（請跟我來）的語氣。"
+      },
+
+      // ================= 2. 飲食購物與問路 =================
+      {
+        cat: "food",
+        catName: "2. 飲食購物與問路",
+        kr: "잘 먹겠습니다.",
+        liaison: "[잘 먹껟씀니다.]",
+        roman: "jal meok-kket-sseum-ni-da.",
+        zh: "我開動了（飯前感謝）。",
+        vocab: "잘（好好地）、먹다（吃）",
+        grammar: "先語末語尾 -겠- 表示說話者的意志，是韓國用餐前的固定禮貌用語。"
+      },
+      {
+        cat: "food",
+        catName: "2. 飲食購物與問路",
+        kr: "잘 먹었습니다.",
+        liaison: "[잘 머걷씀니다.]",
+        roman: "jal meo-geot-sseum-ni-da.",
+        zh: "我吃飽了／謝謝款待（飯後）。",
+        vocab: "먹다（吃）",
+        grammar: "過去式 -었- ＋ 正式敬語 -습니다，用餐完畢時向主人或店員致謝。"
+      },
+      {
+        cat: "food",
+        catName: "2. 飲食購物與問路",
+        kr: "따뜻한 물 주세요.",
+        liaison: "[따뜨탄 물 주세요.]",
+        roman: "tta-tteu-tan mul ju-se-yo.",
+        zh: "請給我溫水。",
+        vocab: "따뜻하다（溫暖的）、물（水）、주다（給）",
+        grammar: "形容詞詞幹 + -(으)ㄴ 修飾後方名詞；名詞 + 주세요（請給我……）。"
+      },
+      {
+        cat: "food",
+        catName: "2. 飲食購物與問路",
+        kr: "찬물 좋아해요?",
+        liaison: "[찬물 조아해요?]",
+        roman: "chan-mul jo-a-hae-yo?",
+        zh: "喜歡喝冷水嗎？",
+        vocab: "찬물（冷水、冰水）、좋아하다（喜歡）",
+        grammar: "차다（冷的）＋ -ㄴ ＋ 물（水）合成 찬물；좋아하다 的 ㅎ 弱化不發音。"
+      },
+      {
+        cat: "food",
+        catName: "2. 飲食購物與問路",
+        kr: "아니요, 안 좋아해요. 따뜻한 물이 더 좋아요.",
+        liaison: "[아니요, 안 조아해요. 따뜨탄 무리 더 조아요.]",
+        roman: "a-ni-yo, an jo-a-hae-yo. tta-tteu-tan mu-ri deo jo-a-yo.",
+        zh: "不，不喜歡。我更喜歡溫水。",
+        vocab: "더（更）、좋다（好、喜歡）",
+        grammar: "좋아하다 是他動詞（接을/를）；좋다 是形容詞（接主格助詞이/가）。"
+      },
+      {
+        cat: "food",
+        catName: "2. 飲食購物與問路",
+        kr: "저는 겨울에도 찬물 마셔요.",
+        liaison: "[저는 겨우레도 찬물 마셔요.]",
+        roman: "jeo-neun gyeo-u-re-do chan-mul ma-syeo-yo.",
+        zh: "我連冬天也喝冷水。",
+        vocab: "겨울（冬天）、마시다（喝）",
+        grammar: "時間名詞 + 에（在……）＋ 補助詞 도（也），合為 -에도（即使在……也）。"
+      },
+      {
+        cat: "food",
+        catName: "2. 飲食購物與問路",
+        kr: "아메리카노만 마셔요.",
+        liaison: "[아메리카노만 마셔요.]",
+        roman: "a-me-ri-ka-no-man ma-syeo-yo.",
+        zh: "我只喝美式咖啡。",
+        vocab: "아메리카노（美式咖啡）、마시다（喝）",
+        grammar: "名詞後接補助詞 -만，表示「只、僅僅」，取代原本的受格助詞 를。"
+      },
+      {
+        cat: "food",
+        catName: "2. 飲食購物與問路",
+        kr: "매운 음식을 먹지 못해요.",
+        liaison: "[매운 음시글 먹찌 모태요.]",
+        roman: "mae-un eum-si-geul meok-jji mo-tae-yo.",
+        zh: "我不能吃辣的食物。",
+        vocab: "맵다（辣的）、음식（食物）",
+        grammar: "ㅂ不規則變化：맵다 遇母音變成 매운；-지 못하다 表示「能力上無法做到」。"
+      },
+      {
+        cat: "food",
+        catName: "2. 飲食購物與問路",
+        kr: "커피 마셔도 돼요? / 먹어도 돼요?",
+        liaison: "[커피 마셔도 돼요?] / [머거도 돼요?]",
+        roman: "keo-pi ma-syeo-do dwae-yo? / meo-geo-do dwae-yo?",
+        zh: "可以喝咖啡嗎？／可以吃嗎？",
+        vocab: "커피（咖啡）、마시다（喝）、먹다（吃）",
+        grammar: "動詞詞幹 + -아/어도 되다（做某事也可以嗎？），用於徵求對方許可。"
+      },
+      {
+        cat: "food",
+        catName: "2. 飲食購物與問路",
+        kr: "저녁에 한국 음식 먹을 거예요.",
+        liaison: "[저녀게 한궁 음식 머글 꺼예요.]",
+        roman: "jeo-nyeo-ge han-gung eum-sik meo-geul kkeo-ye-yo.",
+        zh: "晚餐要吃韓國料理。",
+        vocab: "저녁（晚上、晚餐）、한국 음식（韓國食物）",
+        grammar: "動詞詞幹 + -(으)ㄹ 거예요 表示未來的計畫或打算。"
+      },
+      {
+        cat: "food",
+        catName: "2. 飲食購物與問路",
+        kr: "하나에 얼마예요?",
+        liaison: "[하나에 얼마예요?]",
+        roman: "ha-na-e eol-ma-ye-yo?",
+        zh: "一個多少錢？",
+        vocab: "하나（一個）、얼마（多少錢）",
+        grammar: "單位名詞 + 에 表示計價基準（以「一個」為單位多少錢）。"
+      },
+      {
+        cat: "food",
+        catName: "2. 飲食購物與問路",
+        kr: "너무 비싸서 안 사요.",
+        liaison: "[너무 비싸서 안 사요.]",
+        roman: "neo-mu bi-ssa-seo an sa-yo.",
+        zh: "因為太貴了所以不買。",
+        vocab: "너무（太、非常）、비싸다（貴）、사다（買）",
+        grammar: "-아/어서 表示自然因果（因為……所以……），後句不可接命令或共動句。"
+      },
+      {
+        cat: "food",
+        catName: "2. 飲食購物與問路",
+        kr: "너무 비싸기 때문에 이 옷을 사지 않아요.",
+        liaison: "[너무 비싸기 때무네 이 오슬 사지 아나요.]",
+        roman: "neo-mu bi-ssa-gi ttae-mu-ne i o-seul sa-ji a-na-yo.",
+        zh: "因為太貴，所以不買這件衣服。",
+        vocab: "옷（衣服）、사다（買）",
+        grammar: "-기 때문에（因為……），語氣比 -아서 更明確強調原因；-지 않다 為長型否定。"
+      },
+      {
+        cat: "food",
+        catName: "2. 飲食購物與問路",
+        kr: "실례지만, 여기 어디예요?",
+        liaison: "[실례지만, 여기 어디예요?]",
+        roman: "sil-lye-ji-man, yeo-gi eo-di-ye-yo?",
+        zh: "不好意思，請問這裡是哪裡？",
+        vocab: "실례（失禮、打擾）、여기（這裡）、어디（哪裡）",
+        grammar: "名詞 + -(이)지만（雖然失禮但……），向陌生人問路時的禮貌開場白。"
+      },
+      {
+        cat: "food",
+        catName: "2. 飲食購物與問路",
+        kr: "이 근처에 편의점 있어요?",
+        liaison: "[이 근처에 펴늬점 이써요?]",
+        roman: "i geun-cheo-e pyeo-nui-jeom i-sseo-yo?",
+        zh: "這附近有便利商店嗎？",
+        vocab: "근처（附近）、편의점（便利商店）、있다（有、在）",
+        grammar: "場所名詞 + 에 + 있어요?（在某處有……嗎？），口語常省略主格助詞 이。"
+      },
+      {
+        cat: "food",
+        catName: "2. 飲食購物與問路",
+        kr: "이 근처에 지하철역이 있어요?",
+        liaison: "[이 근처에 지하철려기 이써요?]",
+        roman: "i geun-cheo-e ji-ha-cheol-lyeo-gi i-sseo-yo?",
+        zh: "這附近有地鐵站嗎？",
+        vocab: "지하철（地鐵）、역（車站）",
+        grammar: "지하철(ㄹ) + 역 發生流音化讀作 [지하철력]，再與主格助詞 이 連音為 [려기]。"
+      },
+      {
+        cat: "food",
+        catName: "2. 飲食購物與問路",
+        kr: "찜질방",
+        liaison: "[찜질방]",
+        roman: "jjim-jil-bang",
+        zh: "汗蒸幕（韓國傳統三溫暖）",
+        vocab: "찜질（熱敷、蒸浴）、방（房間）",
+        grammar: "韓國文化代表名詞，常見搭配：찜질방에 가다（去汗蒸幕）。"
+      },
+
+      // ================= 3. 旅遊與拍照 =================
+      {
+        cat: "photo",
+        catName: "3. 旅遊與拍照",
+        kr: "사진 찍어도 돼요?",
+        liaison: "[사진 찌거도 돼요?]",
+        roman: "sa-jin jji-geo-do dwae-yo?",
+        zh: "可以拍照嗎？",
+        vocab: "사진（照片）、찍다（拍攝）",
+        grammar: "動詞詞幹 + -아/어도 되다（可以……嗎？），觀光時詢問能否攝影的必備句。"
+      },
+      {
+        cat: "photo",
+        catName: "3. 旅遊與拍照",
+        kr: "같이 사진 찍어도 돼요?",
+        liaison: "[가치 사진 찌거도 돼요?]",
+        roman: "ga-chi sa-jin jji-geo-do dwae-yo?",
+        zh: "可以一起合照嗎？",
+        vocab: "같이（一起）、사진을 찍다（拍照）",
+        grammar: "같이 的 ㅌ 遇母音 ㅣ 發生顎音化（구개음화），標準發音為 [가치]。"
+      },
+      {
+        cat: "photo",
+        catName: "3. 旅遊與拍照",
+        kr: "죄송하지만 사진은 안 돼요.",
+        liaison: "[죄송하지만 사지는 안 돼요.]",
+        roman: "joe-song-ha-ji-man sa-ji-neun an dwae-yo.",
+        zh: "抱歉，不能拍照。",
+        vocab: "죄송하다（抱歉）、안 되다（不行、不可以）",
+        grammar: "補助詞 은/는 接在 사진 後方，表示「（其他可以，但）拍照是不行的」對比語氣。"
+      },
+      {
+        cat: "photo",
+        catName: "3. 旅遊與拍照",
+        kr: "김치! / 웃으세요 / 웃어요",
+        liaison: "[김치!] / [우쓰세요] / [우서요]",
+        roman: "gim-chi! / u-sseu-se-yo / u-seo-yo",
+        zh: "茄子（拍照口號）！／請笑一個。",
+        vocab: "김치（泡菜）、웃다（笑）",
+        grammar: "웃다 屬於規則動詞（收尾音 ㅅ 不脫落），遇母音直接連音讀作 [우쓰세요]。"
+      },
+
+      // ================= 4. 習慣興趣與天氣 =================
+      {
+        cat: "daily",
+        catName: "4. 習慣興趣與天氣",
+        kr: "취미가 뭐예요?",
+        liaison: "[취미가 뭐예요?]",
+        roman: "chwi-mi-ga mwo-ye-yo?",
+        zh: "興趣是什麼？",
+        vocab: "취미（興趣）、뭐（什麼，무엇的縮寫）",
+        grammar: "無收尾音名詞 + 예요（是……），詢問對方喜好的基本句型。"
+      },
+      {
+        cat: "daily",
+        catName: "4. 習慣興趣與天氣",
+        kr: "시간 있을 때 주로 뭐 해요?",
+        liaison: "[시간 이쓸 때 주로 뭐 해요?]",
+        roman: "si-gan i-sseul ttae ju-ro mwo hae-yo?",
+        zh: "有空的時候主要做什麼？",
+        vocab: "주로（主要、平時）",
+        grammar: "動詞詞幹 + -(으)ㄹ 때（……的時候），있다 有尾音故接 -을 때。"
+      },
+      {
+        cat: "daily",
+        catName: "4. 習慣興趣與天氣",
+        kr: "저는 매일 아침에 수영해요.",
+        liaison: "[저는 매일 아치메 수영해요.]",
+        roman: "jeo-neun mae-il a-chi-me su-yeong-hae-yo.",
+        zh: "我每天早上游泳。",
+        vocab: "매일（每天）、아침（早上）、수영하다（游泳）",
+        grammar: "時間名詞 아침 後接助詞 에，表示動作發生的時間點。"
+      },
+      {
+        cat: "daily",
+        catName: "4. 習慣興趣與天氣",
+        kr: "요즘 수영을 배우고 있어요.",
+        liaison: "[요즘 수영어 배우고 이써요.]",
+        roman: "yo-jeum su-yeong-eul bae-u-go i-sseo-yo.",
+        zh: "最近正在學游泳。",
+        vocab: "수영（游泳）、배우다（學習）",
+        grammar: "動詞詞幹 + -고 있다（正在做某事），表示目前持續進行的狀態。"
+      },
+      {
+        cat: "daily",
+        catName: "4. 習慣興趣與天氣",
+        kr: "저는 매일 아침에 공원에서 운동해요.",
+        liaison: "[저는 매일 아치메 공워네서 운동해요.]",
+        roman: "jeo-neun mae-il a-chi-me gong-wo-ne-seo un-dong-hae-yo.",
+        zh: "我每天早上在公園運動。",
+        vocab: "공원（公園）、운동하다（運動）",
+        grammar: "場所名詞 + 에서 表示「動作發生的地點」（區別於靜態存在的 에）。"
+      },
+      {
+        cat: "daily",
+        catName: "4. 習慣興趣與天氣",
+        kr: "노래를 잘하다 / 진짜 잘하다",
+        liaison: "[노래를 자라다] / [진짜 자라다]",
+        roman: "no-rae-reul ja-ra-da / jin-jja ja-ra-da",
+        zh: "很會唱歌／真的很厲害。",
+        vocab: "노래（歌）、잘하다（做得好、擅長）、진짜（真的）",
+        grammar: "잘하다 的 ㄹ 遇 ㅎ 時，ㅎ 弱化不發音，ㄹ 直接連音讀作 [자라다]。"
+      },
+      {
+        cat: "daily",
+        catName: "4. 習慣興趣與天氣",
+        kr: "오늘 날씨가 정말 좋아서 산책하기 딱이에요.",
+        liaison: "[오늘 날씨가 정말 조아서 산채카기 따기에요.]",
+        roman: "o-neul nal-ssi-ga jeong-mal jo-a-seo san-chae-ka-gi tta-gi-e-yo.",
+        zh: "今天天氣真好，最適合散步了。",
+        vocab: "날씨（天氣）、산책하다（散步）、딱（正好、恰到好處）",
+        grammar: "動詞詞幹 + -기（名詞化）＋ 딱이에요（最適合做某事了）。"
+      },
+      {
+        cat: "daily",
+        catName: "4. 習慣興趣與天氣",
+        kr: "오늘 날씨가 춥지 않아요. 따뜻해요.",
+        liaison: "[오늘 날씨가 춥찌 아나요. 따뜨태요.]",
+        roman: "o-neul nal-ssi-ga chup-jji a-na-yo. tta-tteu-tae-yo.",
+        zh: "今天天氣不冷，很溫暖。",
+        vocab: "춥다（冷）、따뜻하다（溫暖）",
+        grammar: "形容詞詞幹 + -지 않다（不……），춥다 接子音 -지 時維持 ㅂ 不規則前原形。"
+      },
+      {
+        cat: "daily",
+        catName: "4. 習慣興趣與天氣",
+        kr: "그 영화 진짜 재미있지 않아요?",
+        liaison: "[그 영화 진짜 재미읻찌 아나요?]",
+        roman: "geu yeong-hwa jin-jja jae-mi-it-jji a-na-yo?",
+        zh: "那部電影不是真的很有趣嗎？",
+        vocab: "영화（電影）、재미있다（有趣）",
+        grammar: "-지 않아요? 用於疑問句時，表示向對方尋求認同（「不是……嗎？」）。"
+      },
+      {
+        cat: "daily",
+        catName: "4. 習慣興趣與天氣",
+        kr: "비가 와요.",
+        liaison: "[비가 와요.]",
+        roman: "bi-ga wa-yo.",
+        zh: "下雨了。",
+        vocab: "비（雨）、오다（來）",
+        grammar: "韓文表達「下雨」固定搭配「비가 오다（雨來了）」。"
+      },
+      {
+        cat: "daily",
+        catName: "4. 習慣興趣與天氣",
+        kr: "어제 학교에 가지 못했어요.",
+        liaison: "[어제 학꾜에 가지 모태써요.]",
+        roman: "eo-je hak-kkyo-e ga-ji mo-tae-sseo-yo.",
+        zh: "昨天沒能去學校。",
+        vocab: "어제（昨天）、학교（學校）",
+        grammar: "動詞詞幹 + -지 못하다（因客觀原因或能力而未能……）＋ 過去式 -었어요。"
+      },
+      {
+        cat: "daily",
+        catName: "4. 習慣興趣與天氣",
+        kr: "어제 누구 만났어요?",
+        liaison: "[어제 누구 만나써요?]",
+        roman: "eo-je nu-gu man-na-sseo-yo?",
+        zh: "昨天見了誰？",
+        vocab: "누구（誰）、만나다（見面）",
+        grammar: "口語中常省略 누구 後方的受格助詞 를，直接接動詞 만났어요?。"
+      },
+      {
+        cat: "daily",
+        catName: "4. 習慣興趣與天氣",
+        kr: "잘래.",
+        liaison: "[잘래.]",
+        roman: "jal-lae.",
+        zh: "我要睡了（半語）。",
+        vocab: "자다（睡覺）",
+        grammar: "動詞詞幹 + -(으)ㄹ래（半語），表示說話者當下的意願或決定。"
+      },
+
+      // ================= 5. 情緒與韓劇高頻句 =================
+      {
+        cat: "emotion",
+        catName: "5. 情緒與韓劇高頻句",
+        kr: "기분이 좋아요. / 기분이 나빠요.",
+        liaison: "[기부니 조아요.] / [기부니 나빠요.]",
+        roman: "gi-bu-ni jo-a-yo. / gi-bu-ni na-ppa-yo.",
+        zh: "心情很好。／心情不好。",
+        vocab: "기분（心情、感覺）、나쁘다（壞、不好）",
+        grammar: "나쁘다 屬於 ㅡ 脫落不規則，遇 -아요 時 ㅡ 脫落變成 나빠요。"
+      },
+      {
+        cat: "emotion",
+        catName: "5. 情緒與韓劇高頻句",
+        kr: "신 나는데!",
+        liaison: "[신 나는데!]",
+        roman: "sin na-neun-de!",
+        zh: "真讓人興奮／好開心啊！",
+        vocab: "신나다（興奮、起勁）",
+        grammar: "語尾 -는데 放在句尾時帶有感嘆、期待或希望對方附和的語氣。"
+      },
+      {
+        cat: "emotion",
+        catName: "5. 情緒與韓劇高頻句",
+        kr: "진짜 신기하다.",
+        liaison: "[진짜 신기하다.]",
+        roman: "jin-jja sin-gi-ha-da.",
+        zh: "真的很神奇。",
+        vocab: "진짜（真的）、신기하다（神奇、新奇）",
+        grammar: "形容詞維持基本形（原型）直接說出，用於表達當下驚訝的感嘆。"
+      },
+      {
+        cat: "emotion",
+        catName: "5. 情緒與韓劇高頻句",
+        kr: "말도 안 돼요!",
+        liaison: "[말도 안 돼요!]",
+        roman: "mal-do an dwae-yo!",
+        zh: "怎麼可能！／太離譜了！",
+        vocab: "말（話、道理）、안 되다（不行、不通）",
+        grammar: "字面意為「連話都說不通」，用於聽到難以置信或不合理的事情。"
+      },
+      {
+        cat: "emotion",
+        catName: "5. 情緒與韓劇高頻句",
+        kr: "이것 때문에 진짜 화났어요.",
+        liaison: "[이걷 때무네 진짜 화나써요.]",
+        roman: "i-geot ttae-mu-ne jin-jja hwa-na-sseo-yo.",
+        zh: "因為這件事真的生氣了。",
+        vocab: "이것（這個）、화나다（生氣）",
+        grammar: "名詞 + 때문에（因為……），說明引發情緒的直接原因。"
+      },
+      {
+        cat: "emotion",
+        catName: "5. 情緒與韓劇高頻句",
+        kr: "진짜 짜증 나요. / 저 진짜 화났어요.",
+        liaison: "[진짜 짜증 나요.] / [저 진짜 화나써요.]",
+        roman: "jin-jja jja-jeung na-yo. / jeo jin-jja hwa-na-sseo-yo.",
+        zh: "真的好煩／好火大。／我真的生氣了。",
+        vocab: "짜증 나다（煩躁、火大）、화나다（生氣）",
+        grammar: "짜증 나요 表達「煩躁、惱火」；화났어요 表達「動怒、生氣了」。"
+      },
+      {
+        cat: "emotion",
+        catName: "5. 情緒與韓劇高頻句",
+        kr: "왜 이래? 너무 하나? / 너무하네.",
+        liaison: "[왜 이래? 너무 하나?] / [너무하네.]",
+        roman: "wae i-rae? neo-mu ha-na? / neo-mu-ha-ne.",
+        zh: "怎麼這樣？太過分了吧？",
+        vocab: "왜（為什麼）、이러다（這樣做）、너무하다（太過分）",
+        grammar: "-나? 為自言自語或疑問語尾；-네 表達對對方行為感到無言的感嘆。"
+      },
+      {
+        cat: "emotion",
+        catName: "5. 情緒與韓劇高頻句",
+        kr: "농담 반 진담 반.",
+        liaison: "[농담 반 진담 반.]",
+        roman: "nong-dam ban jin-dam ban.",
+        zh: "半開玩笑半認真。",
+        vocab: "농담（玩笑）、진담（真話）、반（一半）",
+        grammar: "漢字詞「弄談半 真談半」，四字結構的慣用短語。"
+      },
+      {
+        cat: "emotion",
+        catName: "5. 情緒與韓劇高頻句",
+        kr: "장난 아니야.",
+        liaison: "[장난 아니야.]",
+        roman: "jang-nan a-ni-ya.",
+        zh: "不是開玩笑的（超厲害／超誇張）。",
+        vocab: "장난（玩笑、惡作劇）、아니다（不是）",
+        grammar: "日常口語常用來驚嘆某件事「非同小可、超級厲害」。"
+      },
+      {
+        cat: "emotion",
+        catName: "5. 情緒與韓劇高頻句",
+        kr: "장난치지 마! / 장난해?",
+        liaison: "[장난치지 마!] / [장난해?]",
+        roman: "jang-nan-chi-ji ma! / jang-nan-hae?",
+        zh: "別開玩笑了！／你在開玩笑嗎？",
+        vocab: "장난치다（開玩笑、惡作劇）、장난하다（開玩笑）",
+        grammar: "動詞 + -지 마（半語禁止），嚴肅制止對方開玩笑時使用。"
+      },
+      {
+        cat: "emotion",
+        catName: "5. 情緒與韓劇高頻句",
+        kr: "미쳤니?",
+        liaison: "[미쳤니?]",
+        roman: "mi-chyeon-ni?",
+        zh: "你瘋了嗎？",
+        vocab: "미치다（瘋狂）",
+        grammar: "過去式 -었- ＋ 親密疑問語尾 -니?，韓劇吵架常見台詞（注意禮貌度）。"
+      },
+      {
+        cat: "emotion",
+        catName: "5. 情緒與韓劇高頻句",
+        kr: "말 걸지 마.",
+        liaison: "[말 걸지 마.]",
+        roman: "mal geol-ji ma.",
+        zh: "別跟我說話。",
+        vocab: "말을 걸다（搭話、開口說話）",
+        grammar: "動詞詞幹 + -지 마（別……），生氣不想理會對方時的半語表達。"
+      },
+      {
+        cat: "emotion",
+        catName: "5. 情緒與韓劇高頻句",
+        kr: "마음대로 해. / 맘대로 하세요.",
+        liaison: "[마음대로 해.] / [맘대로 하세요.]",
+        roman: "ma-eum-dae-ro hae. / mam-dae-ro ha-se-yo.",
+        zh: "隨便你／請便。",
+        vocab: "마음（心意，口語常縮寫為 맘）",
+        grammar: "名詞 + -대로（照著……的意思/樣子），表示「照你的心意去做吧」。"
+      },
+      {
+        cat: "emotion",
+        catName: "5. 情緒與韓劇高頻句",
+        kr: "됐어.",
+        liaison: "[돼써.]",
+        roman: "dwae-sseo.",
+        zh: "算了／夠了。",
+        vocab: "되다（行、夠了）",
+        grammar: "過去式 됐어 在對話中常用於表示「不用了、算了、到此為止」。"
+      },
+      {
+        cat: "emotion",
+        catName: "5. 情緒與韓劇高頻句",
+        kr: "좀만 참아요.",
+        liaison: "[좀만 차마요.]",
+        roman: "jom-man cha-ma-yo.",
+        zh: "再忍耐一下。",
+        vocab: "좀（稍微，조금的縮寫）、참다（忍耐）",
+        grammar: "좀 + 만（只稍微……一下），用於安撫或鼓勵對方再撐一下。"
+      },
+      {
+        cat: "emotion",
+        catName: "5. 情緒與韓劇高頻句",
+        kr: "나 믿어. / 뭘 믿겠어?",
+        liaison: "[나 미더.] / [뭘 믿께써?]",
+        roman: "na mi-deo. / mwol mit-kke-sseo?",
+        zh: "相信我。／要我相信什麼？",
+        vocab: "믿다（相信）、뭘（什麼，무엇을的縮寫）",
+        grammar: "-겠- 在反問句 뭘 믿겠어? 中帶有懷疑、反詰（「叫我怎麼相信」）的語氣。"
+      },
+      {
+        cat: "emotion",
+        catName: "5. 情緒與韓劇高頻句",
+        kr: "괜찮겠습니까? / 괜찮거든!",
+        liaison: "[괜찬켇씀니까?] / [괜찬거든!]",
+        roman: "gwaen-chan-kyet-sseum-ni-kka? / gwaen-chan-geo-deun!",
+        zh: "沒問題嗎？（正式）／我好得很（賭氣）！",
+        vocab: "괜찮다（沒關係、沒問題）",
+        grammar: "句尾語尾 -거든（半語）常帶有「我才沒有呢、我好得很」的傲嬌或反駁語氣。"
+      },
+      {
+        cat: "emotion",
+        catName: "5. 情緒與韓劇高頻句",
+        kr: "보여 줘. / 증명해 봐.",
+        liaison: "[보여 줘.] / [증명해 봐.]",
+        roman: "bo-yeo jwo. / jeung-myeong-hae bwa.",
+        zh: "給我看。／證明看看。",
+        vocab: "보여 주다（給……看）、증명하다（證明）",
+        grammar: "-아/어 주다（為我做……）；-아/어 보다（試著做……看看）。"
+      },
+      {
+        cat: "emotion",
+        catName: "5. 情緒與韓劇高頻句",
+        kr: "할 말 있어요? / 고백했어?",
+        liaison: "[할 말 이써요?] / [고배캐써?]",
+        roman: "hal mal i-sseo-yo? / go-bae-kae-sseo?",
+        zh: "有話要說嗎？／你告白了嗎？",
+        vocab: "말（話）、고백하다（告白）",
+        grammar: "하다 + -ㄹ 變成將來/預定定語形 할，修飾後方名詞 말（要說的話）。"
+      },
+      {
+        cat: "emotion",
+        catName: "5. 情緒與韓劇高頻句",
+        kr: "내 잘못이야. / 제 잘못이에요.",
+        liaison: "[내 잘모시야.] / [제 잘모시에요.]",
+        roman: "nae jal-mo-si-ya. / je jal-mo-si-e-yo.",
+        zh: "是我的錯（半語／敬語）。",
+        vocab: "내（我的）、제（我的，謙稱）、잘못（錯誤、過失）",
+        grammar: "잘못 有收尾音 ㅅ，因此半語接 -이야，敬語接 -이에요。"
+      },
+      {
+        cat: "emotion",
+        catName: "5. 情緒與韓劇高頻句",
+        kr: "내 사과를 받아줄래?",
+        liaison: "[내 사과를 바다줄래?]",
+        roman: "nae sa-gwa-reul ba-da-jul-lae?",
+        zh: "你願意接受我的道歉嗎？",
+        vocab: "사과（道歉）、받다（接受、收到）",
+        grammar: "-아/어 줄래?（半語請求：你可以幫我……嗎？）。"
+      },
+      {
+        cat: "emotion",
+        catName: "5. 情緒與韓劇高頻句",
+        kr: "헤어져요.",
+        liaison: "[헤어져요.]",
+        roman: "he-eo-jyeo-yo.",
+        zh: "我們分手吧。",
+        vocab: "헤어지다（分手、分開）",
+        grammar: "詞幹 헤어지- 加上 -어요 縮寫為 헤어져요，用於提出分開。"
+      },
+      {
+        cat: "emotion",
+        catName: "5. 情緒與韓劇高頻句",
+        kr: "큰일 났다, 들켰어!",
+        liaison: "[크닐 낟따, 들켜써!]",
+        roman: "keu-nil nat-tta, deul-kyeo-sseo!",
+        zh: "完蛋了，被發現了！",
+        vocab: "큰일 나다（出大事、完蛋）、들키다（被發現、露餡）",
+        grammar: "큰일(큰+일) 連音讀作 [크닐]；들키다 為「被發現」的被動詞。"
+      },
+      {
+        cat: "emotion",
+        catName: "5. 情緒與韓劇高頻句",
+        kr: "거짓말이 들통나다. / 비밀이 들켰어요.",
+        liaison: "[거진마리 들통나다.] / [비미리 들켜써요.]",
+        roman: "geo-jin-ma-ri deul-tong-na-da. / bi-mi-ri deul-kyeo-sseo-yo.",
+        zh: "謊言被拆穿。／秘密被發現了。",
+        vocab: "거짓말（謊言）、들통나다（敗露、被拆穿）、비밀（秘密）",
+        grammar: "거짓말 尾音 ㅅ 遇鼻音 ㅁ 發生鼻音化，讀作 [거진말]。"
+      },
+      {
+        cat: "emotion",
+        catName: "5. 情緒與韓劇高頻句",
+        kr: "새로운 단서가 발견되었어요.",
+        liaison: "[새로운 단서가 발견되어써요.]",
+        roman: "sae-ro-un dan-seo-ga bal-gyeon-doe-eo-sseo-yo.",
+        zh: "發現了新的線索。",
+        vocab: "새롭다（新的）、단서（線索）、발견되다（被發現）",
+        grammar: "새롭다 屬 ㅂ 不規則，修飾名詞變成 새로운；-되다 為被動語態。"
+      },
+      {
+        cat: "emotion",
+        catName: "5. 情緒與韓劇高頻句",
+        kr: "피가 나요.",
+        liaison: "[피가 나요.]",
+        roman: "pi-ga na-yo.",
+        zh: "流血了。",
+        vocab: "피（血）、나다（出來、發生）",
+        grammar: "韓文表達「流血、出汗、流眼淚」常搭配動詞 나다（피가 나다 / 땀이 나다）。"
+      },
+
+      // ================= 6. 核心文法句型 =================
+      {
+        cat: "grammar",
+        catName: "6. 核心文法句型",
+        kr: "있을 때 / 읽을 때 / 먹을 때",
+        liaison: "[이쓸 때] / [일글 때] / [머글 때]",
+        roman: "i-sseul ttae / il-geul ttae / meo-geul ttae",
+        zh: "有空的時候／看書的時候／吃東西的時候",
+        vocab: "있다（有）、읽다（讀）、먹다（吃）",
+        grammar: "【-(으)ㄹ 때 規則 1】詞幹有收尾音時，接 -을 때（尾音連音過去）。"
+      },
+      {
+        cat: "grammar",
+        catName: "6. 核心文法句型",
+        kr: "갈 때 / 운동할 때 / 살 때",
+        liaison: "[갈 때] / [운동할 때] / [살 때]",
+        roman: "gal ttae / un-dong-hal ttae / sal ttae",
+        zh: "去的時候／運動的時候／居住的時候",
+        vocab: "가다（去）、운동하다（運動）、살다（居住）",
+        grammar: "【-(으)ㄹ 때 規則 2】詞幹無收尾音（或收尾音本身為 ㄹ）時，直接接 -ㄹ 때。"
+      },
+      {
+        cat: "grammar",
+        catName: "6. 核心文法句型",
+        kr: "한국에 간 적이 있어요.",
+        liaison: "[한구게 간 저기 이써요.]",
+        roman: "han-gu-ge gan jeo-gi i-sseo-yo.",
+        zh: "我去過韓國（有去過韓國的經驗）。",
+        vocab: "한국（韓國）、가다（去）、적（經驗、時候）",
+        grammar: "動詞詞幹 + -(으)ㄴ 적이 있다（曾經做過某事），가다 無尾音故接 -ㄴ。"
+      },
+      {
+        cat: "grammar",
+        catName: "6. 核心文法句型",
+        kr: "김치를 먹어본 적 없어요.",
+        liaison: "[김치를 머거본 저겁써요.]",
+        roman: "gim-chi-reul meo-geo-bon jeo-geop-sseo-yo.",
+        zh: "我沒吃過泡菜。",
+        vocab: "김치（泡菜）、먹어보다（試吃、吃過）",
+        grammar: "動詞 + -아/어 보다（嘗試）＋ -ㄴ 적 없다（沒有過……的經驗）。"
+      },
+      {
+        cat: "grammar",
+        catName: "6. 核心文法句型",
+        kr: "들어본 적 없어요. (들어본 적이 없어요.)",
+        liaison: "[드러본 저겁써요.]",
+        roman: "deu-reo-bon jeo-geop-sseo-yo.",
+        zh: "我沒聽過。",
+        vocab: "듣다（聽）",
+        grammar: "ㄷ不規則變化：듣다 遇母音 -어 時，ㄷ 變為 ㄹ（들어）＋ 보다 ＋ -ㄴ 적 없어요。"
+      }
+    ];
+
+    const container = document.getElementById("phraseContainer");
+    const counterBar = document.getElementById("counterBar");
+    const tabs = document.querySelectorAll(".tab-btn");
+    const quizToggleBtn = document.getElementById("quizToggleBtn");
+    let currentCat = "all";
+    let isQuizMode = false;
+
+    // 將「重要單字」字串拆分為每個單獨可點選發音的晶片
+    function renderVocabChips(vocabStr) {
+      const parts = vocabStr.split(/[、/]/).map(s => s.trim()).filter(Boolean);
+      return `<span class="vocab-list">${parts.map(part => {
+        // 取出括號前的韓文詞彙（支援全形（）與半形()）
+        const match = part.match(/^([^（(]+?)(?:[（(].*)?$/);
+        const rawKr = match ? match[1].trim() : part;
+        // 清理括號內可能附帶的文法說明（如「什麼，무엇的縮寫」-> 取「뭐」）
+        const cleanWord = rawKr.split(/[，,]/)[0].trim();
+        const safeWord = cleanWord.replace(/'/g, "\\'");
+
+        return `<button type="button" class="vocab-chip" title="點選發音：${cleanWord}" onclick="event.stopPropagation(); speakText('${safeWord}')"><span class="vocab-audio-icon">🔈</span><span>${part}</span></button>`;
+      }).join("")}</span>`;
+    }
+
+    function renderPhrases(category) {
+      const filtered = category === "all"
+        ? phrasesData
+        : phrasesData.filter(item => item.cat === category);
+
+      counterBar.textContent = `目前顯示：${filtered.length} 句短句`;
+
+      container.innerHTML = filtered.map((item) => `
+        <div class="phrase-card">
+          <span class="cat-tag">${item.catName}</span>
+          
+          <!-- 第 1 部分：韓文 + 聽發音 -->
+          <div class="part-kr">
+            <span class="kr-text">${item.kr}</span>
+            <button type="button" class="speak-btn" onclick="speakText('${item.kr.replace(/'/g, "\\'")}')">🔊 聽發音</button>
+          </div>
+
+          <!-- 第 2、3 部分：連音 + 拼音 -->
+          <div class="part-pron">
+            <span class="liaison">連音：${item.liaison}</span>
+            <span class="roman">拼音：${item.roman}</span>
+          </div>
+
+          <!-- 第 4、5 部分：中文翻譯 + 重要單字與文法（測驗模式可隱藏） -->
+          <div class="quiz-area" onclick="revealSingle(this)">
+            <div class="part-zh">${item.zh}</div>
+            <div class="part-notes">
+              <div class="note-line"><span class="note-label">重要單字：</span>${renderVocabChips(item.vocab)}</div>
+              <div class="note-line"><span class="note-label">文法解說：</span><span>${item.grammar}</span></div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // 語音朗讀功能（斜線分隔的同義句會自然停頓朗讀）
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        alert("您的瀏覽器不支援語音朗讀功能，建議使用 Chrome、Edge 或 Safari。");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const cleanText = text.replace(/\//g, " , ");
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.lang = "ko-KR";
+      utterance.rate = parseFloat(document.getElementById("rateSelect").value);
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // 切換全頁測驗模式
+    function toggleQuizMode() {
+      isQuizMode = !isQuizMode;
+      document.body.classList.toggle("quiz-mode", isQuizMode);
+      quizToggleBtn.classList.toggle("active", isQuizMode);
+      quizToggleBtn.textContent = isQuizMode
+        ? "👁️ 關閉自我測驗（顯示全部中文與解析）"
+        : "🙈 開啟自我測驗（隱藏中文與解析）";
+
+      document.querySelectorAll(".quiz-area.revealed").forEach(el => {
+        el.classList.remove("revealed");
+      });
+    }
+
+    // 測驗模式下點擊單張卡片揭曉答案
+    function revealSingle(el) {
+      if (isQuizMode) {
+        el.classList.toggle("revealed");
+      }
+    }
+
+    // 分類標籤點擊事件
+    tabs.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabs.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.dataset.cat;
+        renderPhrases(currentCat);
+      });
+    });
+
+    // 初始渲染
+    renderPhrases("all");
+  </script>
+</body>
+</html>
