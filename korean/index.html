@@ -83,7 +83,7 @@
       pointer-events: none;
     }
 
-    /* 最上方左右拉動分類列：會話(c) 短句(p) 韓文(s) 文法(g) */
+    /* 分類列順序：短文(s) 文法(g) 短句(p) 會話(c) */
     .category-scroll {
       display: flex;
       align-items: center;
@@ -201,17 +201,17 @@
     <div class="header-top">
       <div>
         <span class="site-title">🇰🇷 韓文學習目錄</span>
-        <span id="currentFileBadge" class="current-file-badge">c/airport.html</span>
+        <span id="currentFileBadge" class="current-file-badge">s/s1.html</span>
       </div>
-      <a id="direct-link" class="open-direct" href="c/airport.html" target="_blank" rel="noopener">在新視窗開啟此篇 ↗</a>
+      <a id="direct-link" class="open-direct" href="s/s1.html" target="_blank" rel="noopener">在新視窗開啟此篇 ↗</a>
     </div>
 
-    <!-- 最上方分類列：會話(c) 短句(p) 韓文(s) 文法(g) -->
+    <!-- 分類列：短文(s) 文法(g) 短句(p) 會話(c) -->
     <div id="categoryScroll" class="category-scroll" aria-label="韓文學習分類">
-      <button type="button" class="cat-btn active" data-cat="c" onclick="selectCategory('c')">會話 (c)</button>
-      <button type="button" class="cat-btn" data-cat="p" onclick="selectCategory('p')">短句 (p)</button>
-      <button type="button" class="cat-btn" data-cat="s" onclick="selectCategory('s')">韓文 (s)</button>
+      <button type="button" class="cat-btn active" data-cat="s" onclick="selectCategory('s')">短文 (s)</button>
       <button type="button" class="cat-btn" data-cat="g" onclick="selectCategory('g')">文法 (g)</button>
+      <button type="button" class="cat-btn" data-cat="p" onclick="selectCategory('p')">短句 (p)</button>
+      <button type="button" class="cat-btn" data-cat="c" onclick="selectCategory('c')">會話 (c)</button>
     </div>
   </header>
 
@@ -219,24 +219,31 @@
   <div id="filePanel" class="file-panel" aria-label="分類檔案列表"></div>
 
   <!-- 內容顯示區 -->
-  <iframe id="lesson-frame" class="reader-frame" src="c/airport.html" title="韓文學習內容區"></iframe>
+  <iframe id="lesson-frame" class="reader-frame" src="s/s1.html" title="韓文學習內容區"></iframe>
 
   <script>
     const catalogData = {
-      c: [
-        { title: "機場實用韓文對話", path: "c/airport.html" }
+      s: [
+        { title: "한밤중의 온기（深夜的餘溫）", path: "s/s1.html" }
       ],
+      g: [],
       p: [
         { title: "韓文實用句型單元 1", path: "p/p1.html" },
         { title: "먹다 相關短句 20", path: "p/meokda-20.html" }
       ],
-      s: [
-        { title: "한밤중의 온기（深夜的餘溫）", path: "s/s1.html" }
-      ],
-      g: []
+      c: [
+        { title: "機場實用韓文對話", path: "c/airport.html" }
+      ]
     };
 
-    let currentCategory = "c";
+    const categoryNames = {
+      s: "短文 (s)",
+      g: "文法 (g)",
+      p: "短句 (p)",
+      c: "會話 (c)"
+    };
+
+    let currentCategory = "s";
 
     function selectCategory(catKey, preferredPath = null) {
       currentCategory = catKey;
@@ -257,13 +264,14 @@
         const frame = document.getElementById("lesson-frame");
         const directLink = document.getElementById("direct-link");
         const badge = document.getElementById("currentFileBadge");
+        const catLabel = categoryNames[catKey] || catKey;
 
-        badge.textContent = `korean/${catKey}/（尚無檔案）`;
+        badge.textContent = `${catLabel}・尚無檔案`;
         frame.removeAttribute("src");
         frame.srcdoc = `
           <body style="background:#14161b;color:#9ca3af;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans TC',sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center;padding:20px;">
             <div>
-              <p style="font-size:1rem;color:#f3f4f6;margin-bottom:8px;">此分類目前尚無檔案</p>
+              <p style="font-size:1rem;color:#f3f4f6;margin-bottom:8px;">${catLabel} 目前尚無檔案</p>
               <p style="font-size:0.85rem;">建立 <code>korean/${catKey}/</code> 內的 HTML 檔案後，於 <code>catalogData.${catKey}</code> 加入即可點選顯示。</p>
             </div>
           </body>
@@ -345,8 +353,11 @@
       });
     })(document.getElementById("categoryScroll"));
 
-    // 初始化預設顯示「會話 (c)」
-    selectCategory("c");
+    // 支援網址 ?cat=s / g / p / c 直接切到對應分類，預設為短文 (s)
+    const params = new URLSearchParams(window.location.search);
+    const initialCat = params.get("cat");
+    const validCats = ["s", "g", "p", "c"];
+    selectCategory(validCats.includes(initialCat) ? initialCat : "s");
   </script>
 </body>
 </html>
