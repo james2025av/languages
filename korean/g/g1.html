@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>韓語重點文法總整理（G1）| 韓語文法 (G)</title>
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --accent: #db2777;
+      --culture-bg: #fffbeb;
+      --culture-border: #fde68a;
+      --culture-text: #92400e;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 56px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Malgun Gothic", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .breadcrumb {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .breadcrumb a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 24px 28px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(30, 58, 138, 0.16);
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+    }
+
+    header p {
+      margin: 0;
+      color: #dbeafe;
+      font-size: 0.95rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin-bottom: 16px;
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .speed-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    select {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.9rem;
+      background: #ffffff;
+    }
+
+    .counter-bar {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      padding-left: 4px;
+    }
+
+    .grammar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .grammar-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .cat-badge {
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .section-block {
+      margin-bottom: 12px;
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .block-label {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #1e293b;
+      background: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+
+    .culture-box {
+      background: var(--culture-bg);
+      border: 1px solid var(--culture-border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.94rem;
+      color: var(--culture-text);
+    }
+
+    .explain-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+    }
+
+    .explain-summary {
+      margin: 0 0 8px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .rule-list {
+      margin: 0;
+      padding-left: 20px;
+      color: #334155;
+    }
+
+    .rule-list li {
+      margin: 4px 0;
+    }
+
+    .example-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .example-item {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .ex-kr {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .ex-pron {
+      font-size: 0.88rem;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .ex-zh {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .speak-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .speak-btn:hover {
+      background: #1e40af;
+    }
+
+    .vocab-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .vocab-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .vocab-chip:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .v-kr {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .v-pron {
+      font-size: 0.82rem;
+      color: var(--accent);
+    }
+
+    .v-zh {
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="../../index.html">主頁</a> &gt;
+      <a href="../index.html">韓語 (Korean)</a> &gt;
+      文法 (G)
+    </div>
+
+    <header>
+      <h1>📘 韓語重點文法總整理（G1）</h1>
+      <p>包含文化語境、多形態接續判別規則、例句朗讀與單字點選發音</p>
+    </header>
+
+    <div class="toolbar">
+      <div style="font-size:0.9rem; color:#475569;">點擊 <strong>🔊 聽例句</strong> 或 <strong>🔈 單字晶片</strong> 即可聆聽韓語發音</div>
+      <div class="speed-box">
+        <label for="rateSelect">朗讀速度：</label>
+        <select id="rateSelect">
+          <option value="0.95" selected>正常 (0.95x)</option>
+          <option value="0.7">慢速聽寫 (0.7x)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="tabs" id="categoryTabs">
+      <button class="tab-btn active" data-cat="all">全部文法</button>
+      <button class="tab-btn" data-cat="particle">1. 助詞與縮寫</button>
+      <button class="tab-btn" data-cat="tense">2. 時態與推測</button>
+      <button class="tab-btn" data-cat="exp">3. 嘗試與經驗</button>
+      <button class="tab-btn" data-cat="intent">4. 意志與請求</button>
+      <button class="tab-btn" data-cat="connect">5. 連接詞尾（因果／轉折）</button>
+      <button class="tab-btn" data-cat="ending">6. 終結語尾與語氣</button>
+      <button class="tab-btn" data-cat="special">7. 詞類轉換與特殊變化</button>
+    </div>
+
+    <div class="counter-bar" id="counterBar">載入中...</div>
+
+    <main id="grammarContainer"></main>
+  </div>
+
+  <script>
+    const grammarData = [
+      // ================= 1. 助詞與縮寫 =================
+      {
+        cat: "particle",
+        catName: "1. 助詞與縮寫",
+        title: "受格助詞 -을 / -를",
+        culture: "日常口語對話中，只要語意清楚，韓國人經常會省略受格助詞（例如把 노래를 잘하다 說成 노래 잘하다），但在正式書寫或強調對象時會完整保留。",
+        summary: "接在名詞後方，用來標示動作的直接對象（受詞）。",
+        rules: [
+          "名詞有收尾音（받침）時 → 接 <strong>-을</strong>（例：밥 → 밥을）",
+          "名詞無收尾音時 → 接 <strong>-를</strong>（例：노래 → 노래를）"
+        ],
+        examples: [
+          { kr: "노래를 잘하다.", pron: "[노래를 자라다.] / no-rae-reul ja-ra-da.", zh: "很會唱歌。" },
+          { kr: "밥을 먹어요.", pron: "[바블 머거요.] / ba-beul meo-geo-yo.", zh: "吃飯。" }
+        ],
+        vocabs: [
+          { kr: "노래", pron: "[노래]", zh: "歌曲" },
+          { kr: "잘하다", pron: "[자라다]", zh: "擅長、做得好" },
+          { kr: "밥", pron: "[밥]", zh: "飯" }
+        ]
+      },
+      {
+        cat: "particle",
+        catName: "1. 助詞與縮寫",
+        title: "限定助詞 -만",
+        culture: "在口語中「조금만（只要一點點）」因為發音習慣，幾乎都會縮寫成「좀만」，聽起來更親切自然，常用於請對方稍微忍耐或等一下。",
+        summary: "單一形態，直接接在名詞、代名詞或副詞後方（不區分收尾音），表示「只有、僅僅」。",
+        rules: [
+          "單一形態 <strong>-만</strong>：無收尾音與有收尾音變化，直接接續在詞語後方。"
+        ],
+        examples: [
+          { kr: "좀만 참아요.", pron: "[좀만 차마요.] / jom-man cha-ma-yo.", zh: "再忍耐一下。（조금 + 만 縮寫）" },
+          { kr: "아메리카노만 마셔요.", pron: "[아메리카노만 마셔요.] / a-me-ri-ka-no-man ma-syeo-yo.", zh: "只喝美式咖啡。" }
+        ],
+        vocabs: [
+          { kr: "조금", pron: "[조금]", zh: "稍微、一點" },
+          { kr: "참다", pron: "[참따]", zh: "忍耐、憋住" },
+          { kr: "마시다", pron: "[마시다]", zh: "喝" }
+        ]
+      },
+      {
+        cat: "particle",
+        catName: "1. 助詞與縮寫",
+        title: "依循助詞 -대로（與口語縮寫 맘대로）",
+        culture: "「마음대로 해（隨便你）」在韓國家庭或情侶爭執時常出現，語氣較直接；若對長輩或客人說「맘대로 하세요（請便）」，則表示尊重對方的決定。",
+        summary: "單一形態，直接接在名詞後方（不區分收尾音），表示「照著……的意思／樣子」。",
+        rules: [
+          "單一形態 <strong>-대로</strong>：直接接於名詞後；口語常將 마음（心意）縮寫為 <strong>맘</strong>。"
+        ],
+        examples: [
+          { kr: "마음대로 해.", pron: "[마음대로 해.] / ma-eum-dae-ro hae.", zh: "隨便你。（半語）" },
+          { kr: "맘대로 하세요.", pron: "[맘대로 하세요.] / mam-dae-ro ha-se-yo.", zh: "請便／照您的意思做吧。（敬語）" }
+        ],
+        vocabs: [
+          { kr: "마음", pron: "[마음]", zh: "心、心意" },
+          { kr: "맘", pron: "[맘]", zh: "心意（마음的縮寫）" }
+        ]
+      },
+
+      // ================= 2. 時態與推測 =================
+      {
+        cat: "tense",
+        catName: "2. 時態與推測",
+        title: "過去式 -았- / -었- / -했-",
+        culture: "在韓語疑問句中，一般非敬語（半語）只要在句尾把語調上揚（如 고백했어?），就能直接從陳述句變成疑問句，不需要額外加疑問詞。",
+        summary: "接在動詞或形容詞詞幹後方，表示動作或狀態已經發生或完成。",
+        rules: [
+          "詞幹最後母音為 <strong>ㅏ、ㅗ</strong> → 接 <strong>-았-</strong>（例：오다 → 왔어）",
+          "詞幹最後母音為 <strong>ㅏ、ㅗ 以外</strong> → 接 <strong>-었-</strong>（例：먹다 → 먹었어）",
+          "<strong>하다 結尾動詞／形容詞</strong> → 變成 <strong>-했-</strong>（例：고백하다 → 고백했어）"
+        ],
+        examples: [
+          { kr: "고백했어?", pron: "[고배캐써?] / go-bae-kae-sseo?", zh: "你告白了嗎？" },
+          { kr: "잘 지냈어요?", pron: "[잘 지내써요?] / jal ji-nae-sseo-yo?", zh: "你過得好嗎？" }
+        ],
+        vocabs: [
+          { kr: "고백하다", pron: "[고배카다]", zh: "告白" },
+          { kr: "지내다", pron: "[지내다]", zh: "度過、生活" }
+        ]
+      },
+      {
+        cat: "tense",
+        catName: "2. 時態與推測",
+        title: "推測／未來語尾 -겠-（搭配正式疑問 -습니까?）",
+        culture: "「-겠습니까?」屬於最高敬語（하십시오體），常見於新聞播報、服務業人員詢問顧客需求，或是職場中向上司謹慎確認「這樣可以嗎？」。",
+        summary: "單一形態，直接接在動詞或形容詞詞幹後方（不區分收尾音），表示推測、未來意志或禮貌詢問可能性。",
+        rules: [
+          "單一形態 <strong>-겠-</strong>：直接接於詞幹後；搭配正式疑問語尾 <strong>-습니까?</strong> 時，尾音 ㅆ 遇 ㅅ 讀作 [껟씀니까?]。"
+        ],
+        examples: [
+          { kr: "괜찮겠습니까?", pron: "[괜찬켇씀니까?] / gwaen-chan-kyet-sseum-ni-kka?", zh: "請問這樣可以嗎／沒問題嗎？" },
+          { kr: "잘 먹겠습니다.", pron: "[잘 먹껟씀니다.] / jal meok-kket-sseum-ni-da.", zh: "我開動了。（表意志）" }
+        ],
+        vocabs: [
+          { kr: "괜찮다", pron: "[괜찬타]", zh: "沒關係、可以" },
+          { kr: "먹다", pron: "[먹따]", zh: "吃" }
+        ]
+      },
+      {
+        cat: "tense",
+        catName: "2. 時態與推測",
+        title: "現在進行式 -고 있다（-고 있어요）",
+        culture: "除了表示「此刻正在進行的動作」（如正在吃飯），韓國人也常用「-고 있어요」來表達「最近這段期間持續在學某件事或培養某個習慣」。",
+        summary: "單一形態，直接接在動詞詞幹後方（不區分收尾音），表示動作正在持續進行中。",
+        rules: [
+          "單一形態 <strong>-고 있다</strong>：動詞詞幹去掉 다 後直接接續，敬語常用 <strong>-고 있어요</strong>。"
+        ],
+        examples: [
+          { kr: "요즘 수영을 배우고 있어요.", pron: "[요즘 수영어 배우고 이써요.] / yo-jeum su-yeong-eul bae-u-go i-sseo-yo.", zh: "最近正在學游泳。" },
+          { kr: "지금 밥을 먹고 있어요.", pron: "[지금 바블 먹꼬 이써요.] / ji-geum ba-beul meok-kko i-sseo-yo.", zh: "現在正在吃飯。" }
+        ],
+        vocabs: [
+          { kr: "수영", pron: "[수영]", zh: "游泳" },
+          { kr: "배우다", pron: "[배우다]", zh: "學習" }
+        ]
+      },
+
+      // ================= 3. 嘗試與經驗 =================
+      {
+        cat: "exp",
+        catName: "3. 嘗試與經驗",
+        title: "嘗試做看 -아 보다 / -어 보다 / -해 보다",
+        culture: "在韓國購物試穿、餐廳試吃，或是對話中請對方「證明看看、想想看」時非常高頻；語氣比直接命令更柔和，帶有「試著做做看」的建議感。",
+        summary: "接在動詞詞幹後方，表示「嘗試做某事」或「做做看」。",
+        rules: [
+          "詞幹最後母音為 <strong>ㅏ、ㅗ</strong> → 接 <strong>-아 보다</strong>（例：받다 → 받아 보다）",
+          "詞幹最後母音為 <strong>ㅏ、ㅗ 以外</strong> → 接 <strong>-어 보다</strong>（例：듣다 → 들어보다，ㄷ變ㄹ）",
+          "<strong>하다 結尾動詞</strong> → 變成 <strong>-해 보다</strong>（例：증명하다 → 증명해 봐）"
+        ],
+        examples: [
+          { kr: "증명해 봐.", pron: "[증명해 봐.] / jeung-myeong-hae bwa.", zh: "證明看看。（半語命令形 -아/어 봐）" },
+          { kr: "이거 한번 먹어 보세요.", pron: "[이거 한번 머거 보세요.] / i-geo han-beon meo-geo bo-se-yo.", zh: "請嚐嚐看這個。" }
+        ],
+        vocabs: [
+          { kr: "증명하다", pron: "[증명하다]", zh: "證明" },
+          { kr: "보다", pron: "[보다]", zh: "看、嘗試" }
+        ]
+      },
+      {
+        cat: "exp",
+        catName: "3. 嘗試與經驗",
+        title: "差點發生 -(으)ㄹ 뻔하다",
+        culture: "「깜빡할 뻔했네!（差點忘了！）」在韓國生活中多半是突然想起某件事時的「自言自語」，因此即使平時說敬語的人，在這一瞬間也常脫口說出半語感嘆尾音 -네。",
+        summary: "接在動詞詞幹後方，表示「差一點就發生某事，但實際上並未發生」，後方多接過去式。",
+        rules: [
+          "詞幹有收尾音時 → 接 <strong>-을 뻔하다</strong>（例：늦다 → 늦을 뻔했다）",
+          "詞幹無收尾音時 → 接 <strong>-ㄹ 뻔하다</strong>（例：깜빡하다 → 깜빡할 뻔했다）",
+          "詞幹收尾音本身為 <strong>ㄹ</strong> 時 → <strong>直接接 뻔하다</strong>（不重複加 ㄹ，例：울다 → 울 뻔했다）"
+        ],
+        examples: [
+          { kr: "깜빡할 뻔했네!", pron: "[깜빠칼 뻔핸네!] / kkam-ppa-kal ppeon-haen-ne!", zh: "哎呀，差點忘了！" },
+          { kr: "오늘 지각할 뻔했어요.", pron: "[오늘 지가칼 뻔해써요.] / o-neul ji-ga-kal ppeon-hae-sseo-yo.", zh: "今天差點遲到了。" }
+        ],
+        vocabs: [
+          { kr: "깜빡하다", pron: "[깜빠카다]", zh: "一時疏忽忘記" },
+          { kr: "지각하다", pron: "[지가카다]", zh: "遲到" }
+        ]
+      },
+      {
+        cat: "exp",
+        catName: "3. 嘗試與經驗",
+        title: "過去經驗 -(으)ㄴ 적이 있다 / 없다",
+        culture: "詢問別人「有沒有去過韓國、有沒有吃過某道菜」時最道地的說法；口語中主格助詞「이」經常省略，直接說「-(으)ㄴ 적 있어요/없어요」。",
+        summary: "動詞轉過去定語形 -(으)ㄴ 加上依存名詞 적（經驗、時候），表示「曾經……過／沒……過」。",
+        rules: [
+          "詞幹有收尾音時 → 接 <strong>-은 적</strong>（例：먹다 → 먹은 적）",
+          "詞幹無收尾音時 → 接 <strong>-ㄴ 적</strong>（例：가다 → 간 적、들어보다 → 들어본 적）",
+          "詞幹收尾音為 <strong>ㄹ</strong> 時 → <strong>ㄹ 脫落後接 -ㄴ 적</strong>（例：살다 → 산 적）"
+        ],
+        examples: [
+          { kr: "들어본 적 없어요.", pron: "[드러본 저겁써요.] / deu-reo-bon jeo-geop-sseo-yo.", zh: "我沒聽過。（듣다 遇母音 ㄷ 變 ㄹ）" },
+          { kr: "한국에 간 적이 있어요.", pron: "[한구게 간 저기 이써요.] / han-gu-ge gan jeo-gi i-sseo-yo.", zh: "我去過韓國。" }
+        ],
+        vocabs: [
+          { kr: "듣다", pron: "[듣따]", zh: "聽" },
+          { kr: "적", pron: "[적]", zh: "經驗、時候（依存名詞）" },
+          { kr: "한국", pron: "[한국]", zh: "韓國" }
+        ]
+      },
+
+      // ================= 4. 意志與請求 =================
+      {
+        cat: "intent",
+        catName: "4. 意志與請求",
+        title: "意志與承諾 -(으)ㄹ게요",
+        culture: "韓國人說「생각해 볼게요（我考慮看看）」時，有時代表真的會認真思考，但也很常作為「不想直接拒絕的委婉說法」，判斷時要留意對方的語氣與表情。",
+        summary: "接在動詞詞幹後方，表示說話者主動答應、承諾或當下決定的打算（「我會做……」）。",
+        rules: [
+          "詞幹有收尾音時 → 接 <strong>-을게요</strong>（例：먹다 → 먹을게요 [머글께요]）",
+          "詞幹無收尾音時 → 接 <strong>-ㄹ게요</strong>（例：보다 → 볼게요 [볼께요]）",
+          "詞幹收尾音為 <strong>ㄹ</strong> 時 → <strong>直接接 게요</strong>（例：만들다 → 만들게요）"
+        ],
+        examples: [
+          { kr: "생각해 볼게요.", pron: "[생가캐 볼께요.] / saeng-ga-kae bol-kke-yo.", zh: "我考慮一下。" },
+          { kr: "내일 다시 연락할게요.", pron: "[내일 다시 열라칼께요.] / nae-il da-si yeol-la-kal-kke-yo.", zh: "我明天再聯絡您。" }
+        ],
+        vocabs: [
+          { kr: "생각하다", pron: "[생가카다]", zh: "思考、考慮" },
+          { kr: "연락하다", pron: "[열라카다]", zh: "聯絡" }
+        ]
+      },
+      {
+        cat: "intent",
+        catName: "4. 意志與請求",
+        title: "為某人做 -아 주다 / -어 주다 / -해 주다",
+        culture: "在韓語裡，請別人幫忙做某件事時，幾乎一定會加上「-아/어 주다（幫我……）」，如果只說動詞原形會顯得像在命令別人，加上這個文法才顯得禮貌。",
+        summary: "接在動詞詞幹後方，表示「為／幫某人做某事」（若對象是長輩則用敬語 -아/어 드리다）。",
+        rules: [
+          "詞幹最後母音為 <strong>ㅏ、ㅗ</strong> → 接 <strong>-아 주다</strong>（例：받다 → 받아 주다）",
+          "詞幹最後母音為 <strong>ㅏ、ㅗ 以外</strong> → 接 <strong>-어 주다</strong>（例：보이다 → 보여 주다）",
+          "<strong>하다 結尾動詞</strong> → 變成 <strong>-해 주다</strong>（例：설명하다 → 설명해 주다）"
+        ],
+        examples: [
+          { kr: "보여 줘.", pron: "[보여 줘.] / bo-yeo jwo.", zh: "給我看。（半語）" },
+          { kr: "내 사과를 받아줄래?", pron: "[내 사과를 바다줄래?] / nae sa-gwa-reul ba-da-jul-lae?", zh: "你願意接受我的道歉嗎？" }
+        ],
+        vocabs: [
+          { kr: "받다", pron: "[받따]", zh: "接受、收到" },
+          { kr: "사과", pron: "[사과]", zh: "道歉；蘋果" }
+        ]
+      },
+      {
+        cat: "intent",
+        catName: "4. 意志與請求",
+        title: "口語意願／疑問 -(으)ㄹ래(요)?",
+        culture: "「-(으)ㄹ래요?」是非常口語、親切的表達，適合用在朋友、同學或家人之間詢問意見（例如「要喝咖啡嗎？」），不適合對上司或長輩使用。",
+        summary: "接在動詞詞幹後方，疑問句用於詢問對方意願（「要不要……？」），陳述句表示自身打算。",
+        rules: [
+          "詞幹有收尾音時 → 接 <strong>-을래(요)</strong>（例：먹다 → 먹을래요?）",
+          "詞幹無收尾音時 → 接 <strong>-ㄹ래(요)</strong>（例：자다 → 잘래、주다 → 줄래?）",
+          "詞幹收尾音為 <strong>ㄹ</strong> 時 → <strong>直接接 래(요)</strong>（例：놀다 → 놀래요?）"
+        ],
+        examples: [
+          { kr: "나 이제 잘래.", pron: "[나 이제 잘래.] / na i-je jal-lae.", zh: "我現在要睡了。（半語）" },
+          { kr: "같이 커피 마실래요?", pron: "[가치 커피 마실래요?] / ga-chi keo-pi ma-sil-lae-yo?", zh: "要一起喝咖啡嗎？" }
+        ],
+        vocabs: [
+          { kr: "자다", pron: "[자다]", zh: "睡覺" },
+          { kr: "같이", pron: "[가치]", zh: "一起" }
+        ]
+      },
+
+      // ================= 5. 連接詞尾（
