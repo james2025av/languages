@@ -1,35 +1,32 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>한밤중의 온기（深夜的餘溫） | Korean Reading 01</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>冬天的故事｜小學閱讀與發音練習</title>
   <style>
     :root {
-      --bg: #14161b;
-      --surface: #1d2028;
-      --surface-2: #252934;
-      --border: #2f3441;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #fbbf24;
-      --accent-soft: rgba(251, 191, 36, 0.14);
-      --rom-color: #93c5fd;
-      --speaking-bg: rgba(251, 191, 36, 0.16);
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --bg-page: #f0f9ff;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #bae6fd;
+      --accent-bg: #e0f2fe;
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Noto Sans KR", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      padding: 24px 16px 64px;
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.85;
     }
 
     .container {
@@ -37,268 +34,394 @@
       margin: 0 auto;
     }
 
-    .kicker {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      text-transform: uppercase;
-      margin-bottom: 6px;
+    header {
+      background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
+      color: #ffffff;
+      padding: 24px 28px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.18);
     }
 
-    h1.lesson-title {
+    header h1 {
+      margin: 0 0 8px;
       font-size: 1.7rem;
-      font-weight: 700;
-      margin-bottom: 4px;
     }
 
-    .lesson-subtitle {
-      font-size: 1rem;
-      color: var(--muted);
-      margin-bottom: 16px;
+    header p {
+      margin: 0;
+      font-size: 0.98rem;
+      color: #e0f2fe;
     }
 
-    .toolbar {
+    .control-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .tool-btn {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid #393f4d;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .tool-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .tool-btn.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .speech-tip {
-      font-size: 0.82rem;
-      color: var(--muted);
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
       margin-bottom: 20px;
     }
 
-    .section-card {
-      background: var(--surface);
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--accent-bg);
+      color: var(--primary-dark);
+    }
+
+    .btn-secondary:hover {
+      background: #bae6fd;
+    }
+
+    .btn-stop {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .speed-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    select {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.92rem;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    .story-card {
+      background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px 20px;
-      margin-bottom: 20px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
     }
 
-    .section-title {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-      color: var(--text);
+    .story-card h2 {
+      margin: 0 0 16px;
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      border-bottom: 2px solid var(--accent-bg);
+      padding-bottom: 8px;
     }
 
-    .sentence-item {
-      padding: 12px 14px;
+    .paragraph-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
       border-radius: 10px;
-      background: var(--surface-2);
-      border: 1px solid transparent;
-      margin-bottom: 10px;
-      transition: all 0.15s ease;
+      margin-bottom: 14px;
     }
 
-    .sentence-item:last-child {
+    .paragraph-item:last-child {
       margin-bottom: 0;
     }
 
-    .sentence-item.is-speaking {
-      background: var(--speaking-bg);
-      border-color: var(--accent);
-    }
-
-    .sentence-main {
+    .paragraph-header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
     }
 
-    .ko-sentence {
-      font-size: 1.05rem;
-      font-weight: 600;
-      cursor: pointer;
-      flex: 1;
-      min-width: 220px;
-    }
-
-    .ko-sentence:hover {
-      color: var(--accent);
-    }
-
-    .listen-btn {
-      background: #2f3544;
-      color: var(--text);
-      border: 1px solid #444c5e;
-      padding: 4px 10px;
-      border-radius: 7px;
-      font-size: 0.8rem;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-    }
-
-    .listen-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .rom-line {
+    .paragraph-label {
       font-size: 0.85rem;
-      color: var(--rom-color);
-      margin-top: 4px;
-      display: none;
+      font-weight: 700;
+      color: var(--primary-dark);
     }
 
-    body.show-rom .rom-line {
-      display: block;
+    .paragraph-text {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--text-main);
     }
 
-    .zh-line {
-      font-size: 0.92rem;
-      color: #d1d5db;
-      margin-top: 2px;
-    }
-
-    body.hide-zh .zh-line {
-      display: none;
-    }
-
-    /* 重點詞彙卡片與點選發音樣式 */
     .vocab-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
     }
 
-    .vocab-card {
-      background: var(--surface-2);
-      border: 1px solid #353b4a;
+    .vocab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
       border-radius: 10px;
-      padding: 14px 16px;
+      padding: 12px 14px;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
-      user-select: none;
+      transition: all 0.15s ease;
     }
 
-    .vocab-card:hover {
-      border-color: var(--accent);
+    .vocab-btn:hover {
+      background: var(--accent-bg);
+      border-color: var(--primary);
       transform: translateY(-2px);
     }
 
-    .vocab-card:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .vocab-card.is-speaking {
-      background: var(--speaking-bg);
-      border-color: var(--accent);
-    }
-
-    .vocab-ko {
-      font-size: 1.08rem;
+    .vocab-word {
+      font-size: 1.12rem;
       font-weight: 700;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      color: var(--primary-dark);
     }
 
-    .vocab-card.is-speaking .vocab-ko {
-      color: var(--accent);
-    }
-
-    .vocab-speak-badge {
+    .vocab-zhuyin {
       font-size: 0.85rem;
-      opacity: 0.8;
+      color: #be185d;
+      margin: 2px 0;
     }
 
-    .vocab-rom {
-      font-size: 0.84rem;
-      color: var(--rom-color);
-      margin-top: 3px;
-    }
-
-    .vocab-zh {
-      font-size: 0.92rem;
-      color: #e5e7eb;
-      margin-top: 4px;
+    .vocab-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
     }
 
     .grammar-list {
-      padding-left: 20px;
-      color: #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    .grammar-list li {
-      margin-bottom: 8px;
+    .grammar-item {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0ea5e9;
+      border-radius: 10px;
+      padding: 14px 16px;
     }
 
-    .grammar-list li:last-child {
-      margin-bottom: 0;
+    .grammar-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .grammar-explain {
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
+
+    .grammar-example-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px dashed #93c5fd;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.95rem;
+      color: #334155;
+    }
+
+    .status-tip {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      min-height: 1.4em;
     }
   </style>
 </head>
-<body class="show-rom">
+<body>
   <div class="container">
-    <div class="kicker">KOREAN READING · 01</div>
-    <h1 class="lesson-title">한밤중의 온기</h1>
-    <div class="lesson-subtitle">深夜的餘溫</div>
+    <header>
+      <h1>❄️ 冬天的早晨</h1>
+      <p>小學閱讀練習短文（共 8 句）：點擊「全文朗讀」或「各段朗讀」，也可以點選重要字彙與例句聽發音。</p>
+    </header>
 
-    <div class="toolbar">
-      <button id="toggleRomBtn" type="button" class="tool-btn active" onclick="toggleRom()">隱藏羅馬拼音</button>
-      <button id="toggleZhBtn" type="button" class="tool-btn" onclick="toggleZh()">隱藏中文翻譯</button>
-      <button type="button" class="tool-btn" onclick="stopSpeech()">停止朗讀</button>
+    <div class="control-bar">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <button type="button" class="btn btn-primary" onclick="speakFullStory()">🔊 全文朗讀</button>
+        <button type="button" class="btn btn-stop" onclick="stopSpeaking()">⏹ 停止朗讀</button>
+      </div>
+      <div class="speed-box">
+        <label for="rateSelect">朗讀速度：</label>
+        <select id="rateSelect">
+          <option value="0.95" selected>正常速度</option>
+          <option value="0.72">慢速跟讀</option>
+        </select>
+      </div>
     </div>
-    <div class="speech-tip">點擊任一句韓文、「聽發音」或下方重點詞彙卡片即可朗讀（需裝置支援韓文語音 ko-KR）。</div>
 
-    <section class="section-card">
-      <h2 class="section-title">📖 故事正文</h2>
+    <section class="story-card" aria-label="短文內容">
+      <h2>短文內容（各段朗讀）</h2>
 
-      <div class="sentence-item" data-speak="한밤중, 방 안은 아주 조용했습니다.">
-        <div class="sentence-main">
-          <div class="ko-sentence" onclick="speakSentence(this)">1. 한밤중, 방 안은 아주 조용했습니다.</div>
-          <button type="button" class="listen-btn" onclick="speakSentence(this)">🔊 聽發音</button>
+      <div class="paragraph-item">
+        <div class="paragraph-header">
+          <span class="paragraph-label">第一段（第 1～3 句）</span>
+          <button type="button" class="btn btn-secondary" onclick="speakParagraph(0)">🔈 朗讀第 1 段</button>
         </div>
-        <div class="rom-line">hanbamjung, bang aneun aju joyonghaetseumnida.</div>
-        <div class="zh-line">深夜時分，房間裡非常安靜。</div>
+        <p class="paragraph-text" id="p0">冬天到了，天氣變得涼涼的。早上起床時，窗外吹著冷風。小花貓縮在棉被旁邊，不想離開溫暖的地方。</p>
       </div>
 
-      <div class="sentence-item" data-speak="창밖에는 차가운 바람이 불었지만, 책상 위 컵에는 아직 따뜻한 차가 남아 있었습니다.">
-        <div class="sentence-main">
-          <div class="ko-sentence" onclick="speakSentence(this)">2. 창밖에는 차가운 바람이 불었지만, 책상 위 컵에는 아직 따뜻한 차가 남아 있었습니다.</div>
-          <button type="button" class="listen-btn" onclick="speakSentence(this)">🔊 聽發音</button>
+      <div class="paragraph-item">
+        <div class="paragraph-header">
+          <span class="paragraph-label">第二段（第 4～6 句）</span>
+          <button type="button" class="btn btn-secondary" onclick="speakParagraph(1)">🔈 朗讀第 2 段</button>
         </div>
-        <div class="rom-line">changbakken-en chagaun barami bureotjiman, chaeksang wi keob-en-en ajik ttatteuthan chaga nama isseotseumnida.</div>
-        <div class="zh-line">窗外吹著冷風，但書桌上的杯子裡還留存著溫熱的茶。</div>
+        <p class="paragraph-text" id="p1">我穿上厚外套，戴上毛帽和圍巾。媽媽端來一杯熱牛奶，讓我覺得好暖和。喝完牛奶後，我開開心心地出門上學。</p>
       </div>
 
-      <div class="sentence-item" data-speak="두 손으로 컵을 감싸 쥐자, 손끝에서부터 작은 온기가 퍼져 나갔습니다.">
-        <div class="sentence-main">
-          <div class="ko-sentence" onclick="speakSentence(this)">3. 두 손으로 컵을 감싸 쥐자, 손끝에서부터 작은 온기가 퍼져 나갔습니다.</div>
-          <button type="button" class="listen-btn" onclick="speakSentence(this)">🔊 聽發音</button>
+      <div class="paragraph-item">
+        <div class="paragraph-header">
+          <span class="paragraph-label">第三段（第 7～8 句）</span>
+          <button type="button" class="btn btn-secondary" onclick="speakParagraph(2)">🔈 朗讀第 3 段</button>
         </div>
-        <div class="rom-line">du son-euro keob-eul gamssa jwija, sonkke
+        <p class="paragraph-text" id="p2">走在路上，我看見大家都在走路暖身。雖然冬天有點冷，但是和家人一起分享溫暖，心裡就覺得很開心。</p>
+      </div>
+    </section>
+
+    <section class="story-card" aria-label="重要字彙">
+      <h2>重要字彙（點選發音）</h2>
+      <div class="vocab-grid" id="vocabGrid"></div>
+      <div class="status-tip" id="statusTip">提示：點擊上方任一字彙或例句按鈕，即可聽取發音。</div>
+    </section>
+
+    <section class="story-card" aria-label="重要文法解說">
+      <h2>重要文法解說</h2>
+      <div class="grammar-list" id="grammarList"></div>
+    </section>
+  </div>
+
+  <script>
+    const paragraphs = [
+      "冬天到了，天氣變得涼涼的。早上起床時，窗外吹著冷風。小花貓縮在棉被旁邊，不想離開溫暖的地方。",
+      "我穿上厚外套，戴上毛帽和圍巾。媽媽端來一杯熱牛奶，讓我覺得好暖和。喝完牛奶後，我開開心心地出門上學。",
+      "走在路上，我看見大家都在走路暖身。雖然冬天有點冷，但是和家人一起分享溫暖，心裡就覺得很開心。"
+    ];
+
+    const vocabList = [
+      { word: "冬天", zhuyin: "ㄉㄨㄥ ㄊㄧㄢ", desc: "一年四季中最冷的季節。" },
+      { word: "冷風", zhuyin: "ㄌㄥˇ ㄈㄥ", desc: "吹起來涼涼冷冷的風。" },
+      { word: "棉被", zhuyin: "ㄇㄧㄢˊ ㄅㄟˋ", desc: "睡覺時蓋在身上保暖的被子。" },
+      { word: "溫暖", zhuyin: "ㄨㄣ ㄋㄨㄢˇ", desc: "讓人覺得舒服、不冷的感覺。" },
+      { word: "厚外套", zhuyin: "ㄏㄡˋ ㄨㄞˋ ㄊㄠˋ", desc: "冬天穿在最外面保暖的衣服。" },
+      { word: "圍巾", zhuyin: "ㄨㄟˊ ㄐㄧㄣ", desc: "圍在脖子上防風保暖的布巾。" },
+      { word: "暖身", zhuyin: "ㄋㄨㄢˇ ㄕㄣ", desc: "活動身體，讓身體熱起來。" },
+      { word: "分享", zhuyin: "ㄈㄣ ㄒㄧㄤˇ", desc: "把東西或快樂一起分給別人。" }
+    ];
+
+    const grammarList = [
+      {
+        title: "1. 變得……（表示狀態改變）",
+        explain: "放在形容詞前面，表示事情或天氣和原本不一樣了，有「逐漸轉變」的意思。",
+        example: "天氣變得涼涼的。"
+      },
+      {
+        title: "2. ……時，……（表示時間點）",
+        explain: "連接兩個動作或情況，說明後面的事情是在前面那個時間發生的。",
+        example: "早上起床時，窗外吹著冷風。"
+      },
+      {
+        title: "3. ……和……一起（表示共同參與）",
+        explain: "把兩個人或兩樣東西連在一起，再加上「一起」，表示大家共同做某件事。",
+        example: "和家人一起分享溫暖。"
+      },
+      {
+        title: "4. 雖然……，但是……（表示轉折關係）",
+        explain: "前半句先說出一個情況（雖然……），後半句帶出不一樣或相反的想法（但是……）。",
+        example: "雖然冬天有點冷，但是心裡覺得很開心。"
+      }
+    ];
+
+    const vocabGrid = document.getElementById("vocabGrid");
+    const grammarListEl = document.getElementById("grammarList");
+    const statusTip = document.getElementById("statusTip");
+
+    function speakText(text, labelText = "") {
+      if (!("speechSynthesis" in window)) {
+        statusTip.textContent = "目前瀏覽器不支援語音朗讀，請改用 Chrome、Edge 或 Safari。";
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "zh-TW";
+      utterance.rate = parseFloat(document.getElementById("rateSelect").value);
+      utterance.onstart = () => {
+        statusTip.textContent = labelText ? `正在朗讀：${labelText}` : `正在朗讀：${text}`;
+      };
+      utterance.onend = () => {
+        statusTip.textContent = "朗讀完成，可再次點擊聆聽。";
+      };
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function speakParagraph(index) {
+      if (paragraphs[index]) {
+        speakText(paragraphs[index], `第 ${index + 1} 段`);
+      }
+    }
+
+    function speakFullStory() {
+      speakText(paragraphs.join(" "), "全文（共 3 段）");
+    }
+
+    function stopSpeaking() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        statusTip.textContent = "已停止朗讀。";
+      }
+    }
+
+    vocabGrid.innerHTML = vocabList.map(item => `
+      <button type="button" class="vocab-btn" onclick="speakText('${item.word}', '字彙「${item.word}」')">
+        <span class="vocab-word">🔈 ${item.word}</span>
+        <span class="vocab-zhuyin">${item.zhuyin}</span>
+        <span class="vocab-desc">${item.desc}</span>
+      </button>
+    `).join("");
+
+    grammarListEl.innerHTML = grammarList.map((item, idx) => `
+      <div class="grammar-item">
+        <div class="grammar-title">${item.title}</div>
+        <p class="grammar-explain">${item.explain}</p>
+        <div class="grammar-example-row">
+          <span><strong>課文例句：</strong>${item.example}</span>
+          <button type="button" class="btn btn-secondary" onclick="speakText('${item.example}', '文法例句 ${idx + 1}')">🔈 聽例句</button>
+        </div>
+      </div>
+    `).join("");
+  </script>
+</body>
+</html>
