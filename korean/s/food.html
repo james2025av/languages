@@ -373,4 +373,69 @@
 <body>
   <div class="container">
     <div class="breadcrumb">
-      <a href="../../index.html">主頁</a> &gt; <a href="../
+      <a href="../../index.html">主頁</a> &gt; <a href="../index.html">韓語 (Korean)</a> &gt; 短文 (S)
+    </div>
+
+    <header>
+      <h1>韓國美食介紹</h1>
+      <p>涵蓋拌飯、紫菜包飯、烤肉、泡菜、雪濃湯與大醬湯：支援全文朗讀、段落與句子同步高亮、文法解說與詞彙點選發音</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="btn-group">
+        <button type="button" class="btn btn-primary" onclick="playFullStory()">🔊 韓文全文朗讀</button>
+        <button type="button" class="btn btn-stop" onclick="stopSpeech()">⏹ 停止朗讀</button>
+      </div>
+      <div class="speed-box">
+        <label for="rateSelect">朗讀速度：</label>
+        <select id="rateSelect">
+          <option value="0.95" selected>正常速度 (0.95x)</option>
+          <option value="0.72">慢速跟讀 (0.72x)</option>
+        </select>
+      </div>
+    </div>
+
+    <section class="card" aria-label="韓文全文">
+      <h2>韓文全文（含朗讀）</h2>
+      <div id="storyContainer"></div>
+      <div class="status-bar" id="statusBar">提示：點擊「韓文全文朗讀」可連續聽取全文並高亮標示段落與句子，或點擊各句／字彙卡片單獨發音。</div>
+    </section>
+
+    <section class="card" aria-label="文法解說">
+      <h2>文法解說</h2>
+      <div class="grammar-list" id="grammarContainer"></div>
+    </section>
+
+    <section class="card" aria-label="字彙">
+      <h2>重要字彙（點選發音）</h2>
+      <div class="vocab-grid" id="vocabContainer"></div>
+    </section>
+  </div>
+
+  <script>
+    const storyItems = [
+      {
+        sectionId: 0,
+        section: "一、飲食特色、拌飯與紫菜包飯",
+        num: "第 1 句",
+        kr: "한국 음식은 다채로운 색깔과 발효 문화가 특징이에요.",
+        liaison: "[한구 금시근 다채로운 색깔과 발효 문화가 특찡이에요.]",
+        roman: "han-guk eum-si-geun da-chae-ro-un saek-kkal-gwa bal-hyo mun-hwa-ga teuk-jjing-i-e-yo.",
+        zh: "韓國料理以豐富多彩的顏色與發酵文化為特色。"
+      },
+      {
+        sectionId: 0,
+        section: "一、飲食特色、拌飯與紫菜包飯",
+        num: "第 2 句",
+        kr: "비빔밥은 따뜻한 밥 위에 여러 가지 나물과 고기, 달걀을 올리고 고추장에 비벼 먹는 음식이에요.",
+        liaison: "[비빔빠븐 따뜨탄 바뷔에 여러 가지 나물과 고기, 달갸를 올리고 고추장에 비벼 먹는 음시기에요.]",
+        roman: "bi-bim-ppa-beun tta-tteu-tan ba-bwi-e yeo-reo ga-ji na-mul-gwa go-gi, dal-gya-reul ol-li-go go-chu-jang-e bi-byeo meok-neun eum-si-gi-e-yo.",
+        zh: "拌飯是在溫熱的白飯上放上各種涼拌菜、肉類與雞蛋，再拌入辣椒醬享用的料理。"
+      },
+      {
+        sectionId: 0,
+        section: "一、飲食特色、拌飯與紫菜包飯",
+        num: "第 3 句",
+        kr: "김밥은 참기름으로 양념한 밥과 채소, 햄, 달걀 등을 김으로 말아 한입 크기로 썬 음식이라서 소풍 갈 때 자주 먹어요.",
+        liaison: "[김빠븐 참기르므로 양녀만 밥꽈 채소, 햄, 달갸 를 기므로 마라 한닙 크기로 썬 음시기라소 소풍 갈 때 자주 머거요.]",
+        roman: "gim-ppa-beun cham-gi-reu-meu-ro yang-nyeo-man bap-kkwa chae-so
