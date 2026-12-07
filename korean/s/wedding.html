@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>결혼 첫 밤 新婚初夜 | 韓語故事與發音練習</title>
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --primary-light: #eff6ff;
+      --accent: #db2777;
+      --highlight-bg: #fef9c3;
+      --highlight-border: #eab308;
+      --section-highlight-bg: #fde68a;
+      --section-highlight-border: #d97706;
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 60px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Malgun Gothic", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.75;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .breadcrumb {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .breadcrumb a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      padding: 24px 28px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(30, 58, 138, 0.16);
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.75rem;
+    }
+
+    header p {
+      margin: 0;
+      color: #dbeafe;
+      font-size: 0.95rem;
+    }
+
+    /* 頂部控制列 */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin-bottom: 20px;
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-stop {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-stop:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-toggle {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-toggle.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .speed-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    select {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.9rem;
+      background: #ffffff;
+    }
+
+    /* 段落標題 */
+    .section-header {
+      margin: 26px 0 12px;
+      padding: 8px 14px;
+      background: #e0e7ff;
+      color: #1e3a8a;
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: 8px;
+      border-left: 4px solid var(--primary);
+      transition: all 0.25s ease;
+    }
+
+    .section-header.section-active {
+      background-color: var(--section-highlight-bg);
+      border-left-color: var(--section-highlight-border);
+      color: #78350f;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.22);
+    }
+
+    /* 句子卡片 */
+    .sentence-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      transition: all 0.25s ease;
+    }
+
+    /* 朗讀中特別標示樣式 */
+    .sentence-card.reading-active {
+      background-color: var(--highlight-bg);
+      border-color: var(--highlight-border);
+      box-shadow: 0 6px 18px rgba(234, 179, 8, 0.3);
+      transform: scale(1.008);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badge-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .line-num {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .reading-badge {
+      display: none;
+      background: #d97706;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      animation: pulse 1.2s infinite;
+    }
+
+    .sentence-card.reading-active .reading-badge {
+      display: inline-block;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+
+    .speak-btn {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .speak-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* 韓文原文 */
+    .kr-text {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    /* 輔助解析區（只顯示韓文模式時隱藏） */
+    .study-details {
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
+    }
+
+    body.korean-only .study-details {
+      display: none;
+    }
+
+    body.korean-only .section-header .zh-sub {
+      display: none;
+    }
+
+    .liaison-line {
+      font-size: 0.92rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .zh-line {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 10px;
+    }
+
+    .grammar-vocab-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+    }
+
+    .grammar-line {
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    .label-tag {
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .vocab-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .vocab-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 0.87rem;
+      color: #0f172a;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .vocab-chip:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .status-bar {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      min-height: 1.4em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="../../index.html">主頁</a> &gt;
+      <a href="../index.html">韓語 (Korean)</a> &gt;
+      故事閱讀 (C)
+    </div>
+
+    <header>
+      <h1>결혼 첫 밤 新婚初夜</h1>
+      <p>故事閱讀與聽力練習：包含逐行朗讀、連音、中文翻譯、文法解說、字彙發音，以及「只顯示韓文」全文跟讀模式</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="btn-group">
+        <button type="button" class="btn btn-primary" onclick="playFullText(true)">🔊 全文朗讀（只顯示韓文＋標示朗讀段）</button>
+        <button type="button" class="btn btn-stop" onclick="stopSpeech()">⏹ 停止</button>
+        <button type="button" id="toggleModeBtn" class="btn btn-toggle" onclick="toggleKoreanOnly()">📖 只顯示韓文</button>
+      </div>
+      <div class="speed-box">
+        <label for="rateSelect">語速：</label>
+        <select id="rateSelect">
+          <option value="0.92" selected>正常 (0.92x)</option>
+          <option value="0.7">慢速聽讀 (0.7x)</option>
+        </select>
+      </div>
+    </div>
+
+    <main id="storyContainer"></main>
+    <div class="status-bar" id="statusBar">提示：點擊「全文朗讀」會自動切換為純韓文模式並高亮目前朗讀的段落；亦可點擊「只顯示韓文」隨時切換顯示內容。</div>
+  </div>
+
+  <script>
+    const storyData = [
+      // 第一段
+      {
+        secId: 0,
+        secTitleKr: "1. 결혼식 날의 마음",
+        secTitleZh: "（婚禮當天的心情）",
+        num: "第 1 句",
+        kr: "결혼식 날이 너무 빨리 왔어요. 저는 그 날이 오지 않기를 바랐어요.",
+        liaison: "[결혼식 나리 너무 빨리 와써요. 저는 그 나리 오지 안키를 바라써요.]",
+        zh: "婚禮的日子來得太快了。我曾希望那一天不要到來。",
+        grammar: "名詞化 -기（希望……）：動詞詞幹直接接 -기 轉為名詞（不區分收尾音），後接受格助詞 -를（無收尾音接 -를，有收尾音接 -을）。否定 -지 않다（不……）直接接動詞詞幹。",
+        vocabs: [
+          { kr: "결혼식", zh: "婚禮" },
+          { kr: "빨리", zh: "快地" },
+          { kr: "바라다", zh: "希望、期盼" }
+        ]
+      },
+      {
+        secId: 0,
+        num: "第 2 句",
+        kr: "저는 하얀 드레스를 입었어요. 엄마가 저를 위해 드레스를 만들어 주셨어요.",
+        liaison: "[저는 하얀 드레스를 이버써요. 엄마가 저를 위해 드레스를 만드러 주셔써요.]",
+        zh: "我穿上了白色的禮服。媽媽為了我親手做了這件禮服。",
+        grammar: "為某人做 -아/어/해 주다（敬語 -아/어 주시다）：詞幹最後母音為 ㅏ/ㅗ 接 -아，其他接 -어（만들다 → 만들어），하다 變 -해。為……：名詞 + -을/를 위해（有尾音接 -을，無尾音接 -를）。",
+        vocabs: [
+          { kr: "하얗다", zh: "白色的" },
+          { kr: "입다", zh: "穿" },
+          { kr: "만들다", zh: "製作" }
+        ]
+      },
+      {
+        secId: 0,
+        num: "第 3 句",
+        kr: "하지만 저는 예쁘다고 느끼지 못했어요. 저는 마치 인형 같았어요.",
+        liaison: "[하지만 저는 예쁘다고 느끼지 모태써요. 저는 마치 인형 가타써요.]",
+        zh: "但是我並不覺得自己漂亮。我簡直就像個玩偶一樣。",
+        grammar: "間接引述 -다고 느끼다（覺得……）：形容詞詞幹直接接 -다고（不區分收尾音）。無法／沒能 -지 못하다：直接接動詞詞幹。像……一樣：名詞 + 같다（不區分收尾音）。",
+        vocabs: [
+          { kr: "느끼다", zh: "感覺、覺得" },
+          { kr: "마치", zh: "簡直、彷彿" },
+          { kr: "인형", zh: "玩偶、娃娃" }
+        ]
+      },
+
+      // 第二段
+      {
+        secId: 1,
+        secTitleKr: "2. 작은 마을 교회에서",
+        secTitleZh: "（在小小的村莊教堂裡）",
+        num: "第 4 句",
+        kr: "저는 작은 마을 교회에 서 있었어요. 저는 민호라는 남자를 기다렸어요.",
+        liaison: "[저는 자근 마을 교회에 서 이써써요. 저는 민호라는 남자를 기다려써요.]",
+        zh: "我站在小小的村莊教堂裡。我等待著那個名叫敏浩的男人。",
+        grammar: "形容詞現在定語形 -(으)ㄴ：詞幹有收尾音接 -은（작다 → 작은），無收尾音或 ㄹ 尾音（ㄹ 脫落）接 -ㄴ。稱作……的：名詞無收尾音接 -라는（민호라는），有收尾音接 -이라는。",
+        vocabs: [
+          { kr: "마을", zh: "村莊" },
+          { kr: "교회", zh: "教堂" },
+          { kr: "기다리다", zh: "等待" }
+        ]
+      },
+      {
+        secId: 1,
+        num: "第 5 句",
+        kr: "그때 문이 열렸어요. 한 남자가 들어왔어요.",
+        liaison: "[그때 무니 열려써요. 한 남자가 드러와써요.]",
+        zh: "那時門打開了。一個男人走了進來。",
+        grammar: "被動詞 열리다（門被打開）：熱烈的「開」他動詞為 열다，被動形為 열리다；過去式 -었어요 縮寫為 열렸어요（리 + 었 → 렸）。主格助詞 -이/가：有尾音接 -이（문이），無尾音接 -가（남자가）。",
+        vocabs: [
+          { kr: "그때", zh: "那時" },
+          { kr: "열리다", zh: "被打開" },
+          { kr: "들어오다", zh: "進來" }
+        ]
+      },
+      {
+        secId: 1,
+        num: "第 6 句",
+        kr: "그는 키가 컸어요. 어두운 정장을 입고 있었고 진지한 눈을 가지고 있었어요.",
+        liaison: "[그는 키가 커써요. 어두운 정장을 입꼬 이썯꼬 진지한 누늘 가지고 이써써요.]",
+        zh: "他個子很高。穿著深色西裝，有著一雙嚴肅認真的眼睛。",
+        grammar: "ㅂ不規則定語形：어둡다（暗的）遇 -(으)ㄴ 時，ㅂ 變 우 再接 -ㄴ，成為 어두운。持續狀態 -고 있다：動詞詞幹直接接 -고 있다（不區分收尾音）。",
+        vocabs: [
+          { kr: "키가 크다", zh: "個子高" },
+          { kr: "정장", zh: "西裝、正裝" },
+          { kr: "진지하다", zh: "認真的、嚴肅的" }
+        ]
+      },
+
+      // 第三段
+      {
+        secId: 2,
+        secTitleKr: "3. 짧은 결혼식과 반지",
+        secTitleZh: "（簡短的婚禮與戒指）",
+        num: "第 7 句",
+        kr: "그는 웃지 않았어요. 제 옆에 섰지만 저를 보지 않았어요.",
+        liaison: "[그는 욷찌 아나써요. 제 여페 섣찌만 저를 보지 아나써요.]",
+        zh: "他沒有笑。雖然站在我身旁，卻沒有看我。",
+        grammar: "轉折連接詞尾 -지만（雖然……但是……）：直接接在動詞或形容詞詞幹後方（不區分收尾音，서다 + -았- + -지만 → 섰지만）。",
+        vocabs: [
+          { kr: "웃다", zh: "笑" },
+          { kr: "옆", zh: "旁邊" },
+          { kr: "서다", zh: "站立" }
+        ]
+      },
+      {
+        secId: 2,
+        num: "第 8 句",
+        kr: "제 심장이 너무 빨리 뛰는 것을 느낄 수 있었어요. 바로 그 사람이 제 남편이었어요.",
+        liaison: "[제 심장이 너무 빨리 뛰는 거슬 느낄 쑤 이써써요. 바로 그 사라미 제 남편이어써요.]",
+        zh: "我能感覺到自己的心臟跳得飛快。那個人正是我的丈夫。",
+        grammar: "能力 -(으)ㄹ 수 있다（能夠……）：動詞詞幹有收尾音接 -을 수 있다，無收尾音或 ㄹ 尾音（不重複加 ㄹ）接 -ㄹ 수 있다（느끼다 → 느낄 수 있었어요）。",
+        vocabs: [
+          { kr: "심장", zh: "心臟" },
+          { kr: "뛰다", zh: "跳動、奔跑" },
+          { kr: "남편", zh: "丈夫" }
+        ]
+      },
+      {
+        secId: 2,
+        num: "第 9 句",
+        kr: "결혼식은 짧았어요. 제 목소리는 작아서 잘 알아들을 수 없었어요.",
+        liaison: "[결혼시근 짤바써요. 제 목소리는 자가소 잘 아라드를 쑤 업써써요.]",
+        zh: "婚禮很短暫。我的聲音太小，幾乎聽不清楚。",
+        grammar: "自然因果 -아서/어서/해서：詞幹最後母音為 ㅏ/ㅗ 接 -아서（작다 → 작아서），其他接 -어서，하다 變 -해서。ㄷ不規則：알아듣다 遇母音 -을 時，ㄷ 變 ㄹ 成為 알아들을。",
+        vocabs: [
+          { kr: "짧다", zh: "短的" },
+          { kr: "목소리", zh: "聲音、嗓音" },
+          { kr: "알아듣다", zh: "聽懂、聽清楚" }
+        ]
+      },
+      {
+        secId: 2,
+        num: "第 10 句",
+        kr: "그의 목소리는 낮고 안정적이었어요. 그는 차가운 반지를 제 손가락에 끼워 주었어요.",
+        liaison: "[그에 목소리는 낟꼬 안정저기어써요. 그는 차가운 반지를 제 손까라게 끼워 주어써요.]",
+        zh: "他的聲音低沉而穩重。他把冰涼的戒指戴進了我的手指上。",
+        grammar: "並列連接詞尾 -고（又……又……）：直接接在動詞或形容詞詞幹後方（不區分收尾音，낮다 → 낮고）。ㅂ不規則：차갑다（冰涼的）遇 -(으)ㄴ 變成 차가운。",
+        vocabs: [
+          { kr: "낮다", zh: "低的" },
+          { kr: "안정적이다", zh: "穩重的、穩定的" },
+          { kr: "반지", zh: "戒指" },
+          { kr: "손가락", zh: "手指" },
+          { kr: "끼우다", zh: "套上、戴上" }
+        ]
+      },
+
+      // 第四段
+      {
+        secId: 3,
+        secTitleKr: "4. 조용한 결혼 첫 밤",
+        secTitleZh: "（安靜的新婚初夜）",
+        num: "第 11 句",
+        kr: "그렇게 해서 저는 결혼했어요. 그리고 결혼 첫 밤이 찾아왔어요.",
+        liaison: "[그러케 해서 저는 결혼해써요. 그리고 결혼 첫 빠미 차자와써요.]",
+        zh: "就這樣，我結婚了。接著，新婚的第一個夜晚來臨了。",
+        grammar: "承接副詞 그리고（然後、接著）：連接前後兩個事件的順序。名詞 + 過去式 -이었어요/였어요：名詞有收尾音接 -이었어요（남편이었어요），無收尾音接 -였어요。",
+        vocabs: [
+          { kr: "그렇게 해서", zh: "就這樣" },
+          { kr: "첫 밤", zh: "初夜、第一晚" },
+          { kr: "찾아오다", zh: "來臨、找上門" }
+        ]
+      },
+      {
+        secId: 3,
+        num: "第 12 句",
+        kr: "낯선 방 안은 조용했지만, 새로운 삶이 천천히 시작되고 있었어요.",
+        liaison: "[낟썬 방 아는 조용해찌만, 새로운 살미 천처니 시작뙤고 이써써요.]",
+        zh: "陌生的房間裡雖然安靜，但新的人生正緩緩地開始。",
+        grammar: "被動表現 시작되다（被開始）：名詞 시작（開始）加上 -되다 構成被動，搭配進行式 -고 있었어요（正在開始）。方向／位置名詞 안（裡面）後接主題助詞 -은（有尾音接 -은，無尾音接 -는）。",
+        vocabs: [
+          { kr: "낯설다", zh: "陌生的" },
+          { kr: "조용하다", zh: "安靜的" },
+          { kr: "천천히", zh: "慢慢地、緩緩地" },
+          { kr: "시작되다", zh: "開始（被動）" }
+        ]
+      }
+    ];
+
+    const container = document.getElementById("storyContainer");
+    const toggleModeBtn = document.getElementById("toggleModeBtn");
+    const statusBar = document.getElementById("statusBar");
+
+    let isKoreanOnly = false;
+    let isPlayingAll = false;
+    let currentIdx = 0;
+
+    function renderStory() {
+      container.innerHTML = storyData.map((item, idx) => {
+        const sectionHtml = item.secTitleKr
+          ? `<div class="section-header" id="sec-${item.secId}">${item.secTitleKr} <span class="zh-sub">${item.secTitleZh}</span></div>`
+          : "";
+
+        return `
+          ${sectionHtml}
+          <article class="sentence-card" id="sent-${idx}">
+            <div class="card-top">
+              <div class="badge-wrap">
+                <span class="line-num">${item.num}</span>
+                <span class="reading-badge">🔊 正在朗讀中…</span>
+              </div>
+              <button type="button" class="speak-btn" onclick="playSingle(${idx})">🔊 朗讀</button>
+            </div>
+
+            <!-- 韓文原文 -->
+            <div class="kr-text">${item.kr}</div>
+
+            <!-- 連音、翻譯、文法與字彙（只顯示韓文模式時隱藏） -->
+            <div class="study-details">
+              <div class="liaison-line">連音：${item.liaison}</div>
+              <div class="zh-line">${item.zh}</div>
+              <div class="grammar-vocab-box">
+                <div class="grammar-line"><span class="label-tag">文法解說：</span>${item.grammar}</div>
+                <div class="vocab-list">
+                  <span class="label-tag">字彙：</span>
+                  ${item.vocabs.map(v => `
+                    <button type="button" class="vocab-chip" onclick="speakWord('${v.kr.replace(/'/g, "\\'")}')">
+                      <span>🔈</span>
+                      <strong>${v.kr}</strong>
+                      <span>（${v.zh}）</span>
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function setKoreanOnlyMode(enabled) {
+      isKoreanOnly = enabled;
+      document.body.classList.toggle("korean-only", isKoreanOnly);
+      toggleModeBtn.classList.toggle("active", isKoreanOnly);
+      toggleModeBtn.textContent = isKoreanOnly
+        ? "📚 顯示完整解析（連音／翻譯／文法／字彙）"
+        : "📖 只顯示韓文";
+    }
+
+    function toggleKoreanOnly() {
+      setKoreanOnlyMode(!isKoreanOnly);
+    }
+
+    function clearHighlights() {
+      document.querySelectorAll(".sentence-card.reading-active").forEach(el => {
+        el.classList.remove("reading-active");
+      });
+      document.querySelectorAll(".section-header.section-active").forEach(el => {
+        el.classList.remove("section-active");
+      });
+    }
+
+    function highlightItem(idx) {
+      clearHighlights();
+      const item = storyData[idx];
+      if (!item) return;
+
+      const secEl = document.getElementById(`sec-${item.secId}`);
+      if (secEl) {
+        secEl.classList.add("section-active");
+      }
+
+      const cardEl = document.getElementById(`sent-${idx}`);
+      if (cardEl) {
+        cardEl.classList.add("reading-active");
+        cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function speakWord(word) {
+      if (!("speechSynthesis" in window)) {
+        statusBar.textContent = "目前瀏覽器不支援語音朗讀功能，請改用 Chrome、Edge 或 Safari。";
+        return;
+      }
+      isPlayingAll = false;
+      clearHighlights();
+      window.speechSynthesis.cancel();
+
+      const utterance = new SpeechSynthesisUtterance(word);
+      utterance.lang = "ko-KR";
+      utterance.rate = parseFloat(document.getElementById("rateSelect").value);
+      statusBar.textContent = `正在發音字彙：${word}`;
+      utterance.onend = () => {
+        statusBar.textContent = "字彙發音完成。";
+      };
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function playSingle(idx) {
+      if (!("speechSynthesis" in window)) return;
+      isPlayingAll = false;
+      window.speechSynthesis.cancel();
+      highlightItem(idx);
+
+      const utterance = new SpeechSynthesisUtterance(storyData[idx].kr);
+      utterance.lang = "ko-KR";
+      utterance.rate = parseFloat(document.getElementById("rateSelect").value);
+      statusBar.textContent = `正在朗讀：${storyData[idx].num}`;
+      utterance.onend = () => {
+        if (!isPlayingAll) {
+          clearHighlights();
+          statusBar.textContent = "單句朗讀完成。";
+        }
+      };
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // 全文朗讀（自動切換為只顯示韓文模式並特別標示正在朗讀的段落）
+    function playFullText(autoHideDetails = true) {
+      if (!("speechSynthesis" in window)) {
+        statusBar.textContent = "目前瀏覽器不支援語音朗讀功能，請改用 Chrome、Edge 或 Safari。";
+        return;
+      }
+      window.speechSynthesis.cancel();
+      if (autoHideDetails) {
+        setKoreanOnlyMode(true);
+      }
+      isPlayingAll = true;
+      currentIdx = 0;
+      runFullSequence();
+    }
+
+    function runFullSequence() {
+      if (!isPlayingAll || currentIdx >= storyData.length) {
+        isPlayingAll = false;
+        clearHighlights();
+        statusBar.textContent = "全文朗讀完成！可點擊「顯示完整解析」查看連音、翻譯與文法。";
+        return;
+      }
+
+      highlightItem(currentIdx);
+      const item = storyData[currentIdx];
+      statusBar.textContent = `全文朗讀中（純韓文模式）：${item.num}／共 ${storyData.length} 句`;
+
+      const utterance = new SpeechSynthesisUtterance(item.kr);
+      utterance.lang = "ko-KR";
+      utterance.rate = parseFloat(document.getElementById("rateSelect").value);
+
+      utterance.onend = () => {
+        if (isPlayingAll) {
+          currentIdx++;
+          setTimeout(runFullSequence, 320);
+        }
+      };
+
+      utterance.onerror = () => {
+        isPlayingAll = false;
+        clearHighlights();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopSpeech() {
+      isPlayingAll = false;
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      clearHighlights();
+      statusBar.textContent = "已停止朗讀。";
+    }
+
+    renderStory();
+  </script>
+</body>
+</html>
