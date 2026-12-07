@@ -209,12 +209,13 @@
   <iframe id="lesson-frame" class="reader-frame" src="s/s1.html" title="韓文學習內容區"></iframe>
 
   <script>
-    // 以 korean/index.html 所在目錄為基準的相對路徑（如 s/s1.html、g/g1.html、p/...、c/...）
+    // 以 korean/index.html 所在目錄為基準的相對路徑（如 s/s1.html、s/wedding.html、g/g1.html、p/...、c/...）
     const catalogData = {
       s: [
         { title: "한밤중의 온기（深夜的餘溫）", path: "s/s1.html" },
         { title: "《冬天的早晨》", path: "s/s2.html" },
-        { title: "美食相關短文", path: "s/food.html" }
+        { title: "美食相關短文", path: "s/food.html" },
+        { title: "결혼 첫 밤 新婚初夜", path: "s/wedding.html" }
       ],
       g: [
         { title: "G1｜韓語重點文法總整理", path: "g/g1.html" }
@@ -268,9 +269,10 @@
       renderFileList(files, preferredPath);
 
       if (files.length > 0) {
-        const targetIndex = preferredPath
-          ? Math.max(0, files.findIndex((f) => f.path === preferredPath))
+        const matchedIndex = preferredPath
+          ? files.findIndex((f) => f.path === preferredPath)
           : 0;
+        const targetIndex = matchedIndex >= 0 ? matchedIndex : 0;
         selectFile(files[targetIndex].path, targetIndex);
       } else {
         const directLink = document.getElementById("direct-link");
@@ -304,9 +306,10 @@
         return;
       }
 
-      const activeIdx = preferredPath
-        ? Math.max(0, files.findIndex((f) => f.path === preferredPath))
+      const matchedIdx = preferredPath
+        ? files.findIndex((f) => f.path === preferredPath)
         : 0;
+      const activeIdx = matchedIdx >= 0 ? matchedIdx : 0;
 
       files.forEach((item, index) => {
         const btn = document.createElement("button");
