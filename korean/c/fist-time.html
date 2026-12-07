@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>初次見面（첫 만남）| 韓語會話 (C2)</title>
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --primary-light: #eff6ff;
+      --accent: #db2777;
+      --highlight-bg: #fef9c3;
+      --highlight-border: #eab308;
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 60px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Malgun Gothic", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .breadcrumb {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .breadcrumb a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      padding: 24px 28px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(30, 58, 138, 0.16);
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.7rem;
+    }
+
+    header p {
+      margin: 0;
+      color: #dbeafe;
+      font-size: 0.95rem;
+    }
+
+    /* 控制工具列 */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin-bottom: 20px;
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-stop {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-stop:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-toggle {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-toggle.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .speed-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    select {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.9rem;
+      background: #ffffff;
+    }
+
+    /* 主題分段標題 */
+    .topic-divider {
+      margin: 26px 0 12px;
+      padding: 8px 14px;
+      background: #e0e7ff;
+      color: #1e3a8a;
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: 8px;
+      border-left: 4px solid var(--primary);
+    }
+
+    /* 對話卡片 */
+    .dialogue-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    /* 朗讀中特別顯示樣式 */
+    .dialogue-card.reading-active {
+      background-color: var(--highlight-bg);
+      border-color: var(--highlight-border);
+      box-shadow: 0 6px 18px rgba(234, 179, 8, 0.28);
+      transform: scale(1.01);
+    }
+
+    .reading-badge {
+      display: none;
+      background: #ca8a04;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-left: 8px;
+      animation: pulse 1.2s infinite;
+    }
+
+    .dialogue-card.reading-active .reading-badge {
+      display: inline-block;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .speaker-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .speaker-minsu {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .speaker-jiyeon {
+      background: #fce7f3;
+      color: #9d174d;
+    }
+
+    .single-speak-btn {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .single-speak-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* 韓文會話主句 */
+    .kr-line {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    /* 輔助解析區（只顯示會話模式時隱藏） */
+    .extra-details {
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
+    }
+
+    body.dialogue-only .extra-details {
+      display: none;
+    }
+
+    .pron-row {
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .liaison-text {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .roman-text {
+      color: #475569;
+    }
+
+    .zh-line {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 10px;
+    }
+
+    .notes-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+
+    .grammar-row {
+      margin-bottom: 8px;
+      color: #334155;
+    }
+
+    .note-label {
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .vocab-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .vocab-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.86rem;
+      color: #0f172a;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .vocab-chip:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="../../index.html">主頁</a> &gt;
+      <a href="../index.html">韓語 (Korean)</a> &gt;
+      會話 (C)
+    </div>
+
+    <header>
+      <h1>🤝 初次見面（첫 만남）</h1>
+      <p>主題涵蓋：破冰問候、姓名年齡、居住地、家庭婚姻、職業興趣、寵物、出席目的與結語</p>
+    </header>
+
+    <!-- 控制列 -->
+    <div class="toolbar">
+      <div class="btn-group">
+        <button type="button" class="btn btn-primary" onclick="playAllDialogue()">🔊 朗讀全文（同步高亮段落）</button>
+        <button type="button" class="btn btn-stop" onclick="stopAllSpeech()">⏹ 停止朗讀</button>
+        <button type="button" id="modeToggleBtn" class="btn btn-toggle" onclick="toggleDialogueOnly()">📖 只顯示會話內容</button>
+      </div>
+      <div class="speed-box">
+        <label for="rateSelect">語速：</label>
+        <select id="rateSelect">
+          <option value="0.95" selected>正常 (0.95x)</option>
+          <option value="0.72">慢速跟讀 (0.72x)</option>
+        </select>
+      </div>
+    </div>
+
+    <main id="dialogueContainer"></main>
+  </div>
+
+  <script>
+    const dialogueData = [
+      // 1. 破冰與姓名
+      {
+        topic: "1. 破冰與姓名（Icebreaker & Name）",
+        speaker: "민수 (敏洙)",
+        speakerClass: "speaker-minsu",
+        kr: "안녕하세요! 혹시 이 자리 비어 있어요? 저는 민수라고 해요.",
+        liaison: "[안녕하세요! 혹씨 이 자리 비어 이써요? 저는 민수라고 해요.]",
+        roman: "an-nyeong-ha-se-yo! hok-ssi i ja-ri bi-eo i-sseo-yo? jeo-neun min-su-ra-go hae-yo.",
+        zh: "你好！請問這個位子有人坐嗎？我是敏洙。",
+        grammar: "介紹姓名：名詞無收尾音接 -라고 해요（例：민수 → 민수라고 해요）；名詞有收尾音接 -이라고 해요（例：지연 → 지연이라고 해요）。",
+        vocabs: [
+          { kr: "혹시", zh: "請問、或許" },
+          { kr: "자리", zh: "座位、位子" },
+          { kr: "비다", zh: "空著" }
+        ]
+      },
+      {
+        speaker: "지연 (智妍)",
+        speakerClass: "speaker-jiyeon",
+        kr: "아, 안녕하세요 민수 씨. 비어 있어요, 앉으세요. 저는 지연이에요.",
+        liaison: "[아, 안녕하세요 민수 씨. 비어 이써요, 안즈세요. 저는 지여니에요.]",
+        roman: "a, an-nyeong-ha-se-yo min-su ssi. bi-eo i-sseo-yo, an-jeu-se-yo. jeo-neun ji-yeo-ni-e-yo.",
+        zh: "啊，你好，敏洙。沒有人坐，請坐。我是智妍。",
+        grammar: "禮貌命令 -(으)세요（請……）：動詞詞幹有收尾音接 -으세요（앉다 → 앉으세요）；無收尾音或 ㄹ 尾音（ㄹ 脫落）接 -세요（가다 → 가세요）。名詞「是……」：有尾音接 -이에요（지연이에요），無尾音接 -예요。",
+        vocabs: [
+          { kr: "앉다", zh: "坐" },
+          { kr: "씨", zh: "先生／小姐（接在名字後）" }
+        ]
+      },
+
+      // 2. 年齡與目前住處
+      {
+        topic: "2. 年齡與目前住處（Age & Current Residence）",
+        speaker: "민수 (敏洙)",
+        speakerClass: "speaker-minsu",
+        kr: "반가워요, 지연 씨. 실례지만 나이가 어떻게 되세요? 저는 서른두 살이에요.",
+        liaison: "[반가워요, 지연 씨. 실례지만 나이가 어떠케 되세요? 저는 서른두 사리에요.]",
+        roman: "ban-ga-wo-yo, ji-yeon ssi. sil-lye-ji-man na-i-ga eo-tteo-ke doe-se-yo? jeo-neun seo-reun-du sa-ri-e-yo.",
+        zh: "很高興認識你，智妍。冒昧問一下，您幾歲呢？我三十二歲。",
+        grammar: "主格助詞 -이/가：名詞有收尾音接 -이（살이），無收尾音接 -가（나이가）。韓國說年齡「幾歲」固定用固有數詞（서른둘 遇單位詞 살 簡化為 서른두）。",
+        vocabs: [
+          { kr: "반갑다", zh: "高興、喜悅" },
+          { kr: "나이", zh: "年齡" },
+          { kr: "살", zh: "歲（年齡單位）" }
+        ]
+      },
+      {
+        speaker: "지연 (智妍)",
+        speakerClass: "speaker-jiyeon",
+        kr: "저는 스물아홉 살이에요. 지금 서울 마포구에서 혼자 살고 있어요. 민수 씨는 어디 사세요?",
+        liaison: "[저는 스무라홉 사리에요. 지금 서울 마포구에소 혼자 살고 이써요. 민수 씨는 어디 사세요?]",
+        roman: "jeo-neun seu-mu-ra-hop sa-ri-e-yo. ji-geum seo-ul ma-po-gu-e-seo hon-ja sal-go i-sseo-yo. min-su ssi-neun eo-di sa-se-yo?",
+        zh: "我二十九歲。我現在自己住在首爾麻浦區。敏洙你住在哪裡呢？",
+        grammar: "現在進行／持續狀態 -고 있어요：接在動詞詞幹後（살다 → 살고 있어요，表示目前居住中）。살다 + -(으)세요 時，尾音 ㄹ 脫落變成 사세요。",
+        vocabs: [
+          { kr: "스물아홉", zh: "二十九" },
+          { kr: "혼자", zh: "獨自、一個人" },
+          { kr: "살다", zh: "居住、生活" }
+        ]
+      },
+      {
+        speaker: "민수 (敏洙)",
+        speakerClass: "speaker-minsu",
+        kr: "저는 분당에 살고 있어요. 지하철역이랑 가까워서 출퇴근하기 편해요.",
+        liaison: "[저는 분당에 살고 이써요. 지하철려기랑 가까워서 출퇴근하기 편해요.]",
+        roman: "jeo-neun bun-dang-e sal-go i-sseo-yo. ji-ha-cheol-lyeo-gi-rang gak-ka-wo-seo chul-toe-geun-ha-gi pyeon-hae-yo.",
+        zh: "我住在盆唐。離地鐵站很近，上下班很方便。",
+        grammar: "並列助詞 -(이)랑（和、跟）：名詞有收尾音接 -이랑（지하철역이랑），無收尾音接 -랑。ㅂ不規則：가깝다 遇母音 -어서 變成 가까워서（因為很近）。",
+        vocabs: [
+          { kr: "지하철역", zh: "地鐵站" },
+          { kr: "가깝다", zh: "近的" },
+          { kr: "출퇴근하다", zh: "上下班" },
+          { kr: "편하다", zh: "方便、舒適" }
+        ]
+      },
+
+      // 3. 家人、背景、婚姻與子女
+      {
+        topic: "3. 家人、背景、婚姻與子女（Family, Background, Marriage & Children）",
+        speaker: "지연 (智妍)",
+        speakerClass: "speaker-jiyeon",
+        kr: "가족은 어떻게 되세요? 저는 부모님이랑 여동생이 한 명 있어요.",
+        liaison: "[가족은 어떠케 되세요? 저는 부모니미랑 여동생이 한 명 이써요.]",
+        roman: "ga-jo-geun eo-tteo-ke doe-se-yo? jeo-neun bu-mo-ni-mi-rang yeo-dong-saeng-i han myeong i-sseo-yo.",
+        zh: "您的家人有哪些人呢？我有父母和一個妹妹。",
+        grammar: "主題助詞 -은/는：名詞有收尾音接 -은（가족은），無收尾音接 -는（저는）。人數單位詞用 명（한 명 一位）。",
+        vocabs: [
+          { kr: "가족", zh: "家人" },
+          { kr: "부모님", zh: "父母親" },
+          { kr: "여동생", zh: "妹妹" }
+        ]
+      },
+      {
+        speaker: "민수 (敏洙)",
+        speakerClass: "speaker-minsu",
+        kr: "저는 아직 미혼이고, 부모님과는 따로 살고 있어요. 지연 씨는 결혼하셨어요?",
+        liaison: "[저는 아직 미호니고, 부모님과는 따로 살고 이써요. 지연 씨는 결혼하셔써요?]",
+        roman: "jeo-neun a-jik mi-ho-ni-go, bu-mo-nim-gwa-neun tta-ro sal-go i-sseo-yo. ji-yeon ssi-neun gyeol-hon-ha-syeo-sseo-yo?",
+        zh: "我還沒結婚，跟父母分開住。智妍你結婚了嗎？",
+        grammar: "「與／跟」助詞 -과/와：名詞有收尾音接 -과（부모님과），無收尾音接 -와。過去敬語疑問：결혼하다 + -시- + -었어요 → 결혼하셨어요?。",
+        vocabs: [
+          { kr: "미혼", zh: "未婚" },
+          { kr: "따로", zh: "分開、另外" },
+          { kr: "결혼하다", zh: "結婚" }
+        ]
+      },
+      {
+        speaker: "지연 (智妍)",
+        speakerClass: "speaker-jiyeon",
+        kr: "아니요, 아직 싱글이에요. 아이는 당연히 없고요. 원래 고향은 부산인데 대학교 때 올라왔어요.",
+        liaison: "[아니요, 아직 씽그리에요. 아이는 당여니 업꼬요. 원래 고향은 부사닌데 대학교 때 올라와써요.]",
+        roman: "a-ni-yo, a-jik sing-geu-ri-e-yo. a-i-neun dang-yeo-ni eop-kko-yo. won-rae go-hyang-eun bu-sa-nin-de dae-hak-kkyo ttae ol-la-wa-sseo-yo.",
+        zh: "沒有，我還是單身。當然也沒有小孩。我老家本來在釜山，大學時上來首爾的。",
+        grammar: "背景鋪陳 -(으)ㄴ데：名詞「是……」接 -인데（부산인데）；形容詞有收尾音接 -은데，無收尾音接 -ㄴ데；動詞直接接 -는데。",
+        vocabs: [
+          { kr: "싱글", zh: "單身" },
+          { kr: "아이", zh: "小孩、孩子" },
+          { kr: "고향", zh: "故鄉、老家" },
+          { kr: "올라오다", zh: "上來（指到首爾）" }
+        ]
+      },
+
+      // 4. 職業、興趣、嗜好與寵物
+      {
+        topic: "4. 職業、興趣、嗜好與寵物（Occupation, Interests, Hobbies & Pets）",
+        speaker: "민수 (敏洙)",
+        speakerClass: "speaker-minsu",
+        kr: "그렇군요. 무슨 일 하세요? 저는 IT 회사에서 일하고 있어요.",
+        liaison: "[그러쿠뇨. 무슨 닐 하세요? 저는 아이티 회사에소 일하고 이써요.]",
+        roman: "geu-reo-kun-yo. mu-seun nil ha-se-yo? jeo-neun ai-ti hoe-sa-e-seo il-ha-go i-sseo-yo.",
+        zh: "原來如此。您做什麼工作？我在 IT 公司上班。",
+        grammar: "感嘆語尾 -군요：動詞詞幹直接接 -군요（不區分收尾音）；形容詞詞幹直接接 -군요（그렇다 + -군요 → 그렇군요，ㅎ遇ㄱ送氣化讀 [그러쿠뇨]）。",
+        vocabs: [
+          { kr: "무슨", zh: "什麼" },
+          { kr: "회사", zh: "公司" },
+          { kr: "일하다", zh: "工作" }
+        ]
+      },
+      {
+        speaker: "지연 (智妍)",
+        speakerClass: "speaker-jiyeon",
+        kr: "저는 디자이너예요. 주말에는 사진 찍거나 카페 가는 게 취미예요. 혹시 반려동물 키우세요?",
+        liaison: "[저는 디자이너예요. 주마레는 사진 찌꺼나 카페 가는 게 취미예요. 혹씨 반려동물 키우세요?]",
+        roman: "jeo-neun di-ja-i-neo-ye-yo. ju-ma-re-neun sa-jin jji-kkeo-na ka-pe ga-neun ge chwi-mi-ye-yo. hok-ssi ban-ryeo-dong-mul ki-u-se-yo?",
+        zh: "我是設計師。週末的興趣是拍照或去咖啡廳。請問你有養寵物嗎？",
+        grammar: "選擇連接詞尾 -거나（或者……）：直接接在動詞或形容詞詞幹後方（不區分收尾音，찍다 → 찍거나）。動詞現在定語形 -는（가는 것 簡化為 가는 게）。",
+        vocabs: [
+          { kr: "디자이너", zh: "設計師" },
+          { kr: "주말", zh: "週末" },
+          { kr: "취미", zh: "興趣、嗜好" },
+          { kr: "반려동물", zh: "寵物、伴侶動物" },
+          { kr: "키우다", zh: "飼養、養育" }
+        ]
+      },
+      {
+        speaker: "민수 (敏洙)",
+        speakerClass: "speaker-minsu",
+        kr: "네, 고양이 한 마리 키우고 있어요. 이름이 보리예요. 저도 사진 찍는 거랑 여행하는 걸 좋아해요.",
+        liaison: "[네, 고양이 한 마리 키우고 이써요. 이르미 보리예요. 저도 사진 찌근는 거랑 여행하는 걸 조아해요.]",
+        roman: "ne, go-yang-i han ma-ri ki-u-go i-sseo-yo. i-reu-mi bo-ri-ye-yo. jeo-do sa-jin jji-geun-neun geo-rang yeo-haeng-ha-neun geol jo-a-hae-yo.",
+        zh: "有，我養了一隻貓，名字叫波利。我也喜歡拍照和旅行。",
+        grammar: "補助詞 -도（也）：直接接在名詞或代名詞後方，不區分收尾音（저 + 도 → 저도）。動物單位詞用 마리（한 마리 一隻）。",
+        vocabs: [
+          { kr: "고양이", zh: "貓" },
+          { kr: "마리", zh: "隻（動物單位詞）" },
+          { kr: "여행하다", zh: "旅行" },
+          { kr: "좋아하다", zh: "喜歡" }
+        ]
+      },
+
+      // 5. 出席目的與結語
+      {
+        topic: "5. 出席目的與結語（Purpose of Attending & Closing）",
+        speaker: "지연 (智妍)",
+        speakerClass: "speaker-jiyeon",
+        kr: "오, 취미가 비슷하네요! 오늘 모임에는 어떤 목적으로 오셨어요? 저는 새로운 친구도 사귀고 외국어 회화도 연습하려고 왔어요.",
+        liaison: "[오, 취미가 비스타네요! 오늘 모이메는 어떤 목쩌그로 오셔써요? 저는 새로운 친구도 사귀고 외국어 회화도 연스파려고 와써요.]",
+        roman: "o, chwi-mi-ga bi-seu-ta-ne-yo! o-neul mo-i-me-neun eo-tteon mok-jjeo-geu-ro o-syeo-sseo-yo? jeo-neun sae-ro-un chin-gu-do sa-gwi-go oe-gu-geo hoe-hwa-do yeon-seu-pa-ryeo-go wa-sseo-yo.",
+        zh: "喔，我們興趣很像呢！今天是抱著什麼目的來參加聚會的？我是想認識新朋友，也想練習外語會話才來的。",
+        grammar: "意圖／目的 -(으)려고（為了要……）：動詞詞幹有收尾音接 -으려고（먹으려고）；無收尾音或 ㄹ 尾音（保留 ㄹ）接 -려고（연습하다 → 연습하려고、만들다 → 만들려고）。工具／方向助詞 -(으)로：有尾音（非 ㄹ）接 -으로（목적으로），無尾音或 ㄹ 尾音接 -로。",
+        vocabs: [
+          { kr: "비슷하다", zh: "相似的" },
+          { kr: "모임", zh: "聚會" },
+          { kr: "목적", zh: "目的" },
+          { kr: "사귀다", zh: "結交（朋友）" },
+          { kr: "회화", zh: "會話" },
+          { kr: "연습하다", zh: "練習" }
+        ]
+      },
+      {
+        speaker: "민수 (敏洙)",
+        speakerClass: "speaker-minsu",
+        kr: "저도 비슷해요. 한국어랑 다른 언어로 편하게 대화할 수 있는 사람들을 만나고 싶었어요.",
+        liaison: "[저도 비스타해요. 한구거랑 다른 어너로 펴나게 대화할 수 인는 사람드를 만나고 시퍼써요.]",
+        roman: "jeo-do bi-seu-ta-hae-yo. han-gu-geo-rang da-reun eo-neo-ro pyeo-na-ge dae-hwa-hal su in-neun sa-ram-deu-reul man-na-go si-peo-sseo-yo.",
+        zh: "我也差不多。我想認識可以用韓語和其他語言輕鬆聊天的人。",
+        grammar: "能力／可能 -(으)ㄹ 수 있다（能夠……）：動詞詞幹有收尾音接 -을 수 있다（먹을 수 있다）；無收尾音或 ㄹ 尾音（不重複加 ㄹ）接 -ㄹ 수 있다（대화하다 → 대화할 수 있다）。願望 -고 싶다（想……）：直接接動詞詞幹（만나다 → 만나고 싶었어요）。",
+        vocabs: [
+          { kr: "언어", zh: "語言" },
+          { kr: "편하게", zh: "輕鬆地、自在地" },
+          { kr: "대화하다", zh: "對話、聊天" },
+          { kr: "만나다", zh: "見面、認識" }
+        ]
+      },
+      {
+        speaker: "지연 (智妍)",
+        speakerClass: "speaker-jiyeon",
+        kr: "오늘 이야기해서 정말 즐거웠어요. 연락처 교환할까요?",
+        liaison: "[오늘 이야기에소 정말 즐거워써요. 열락처 교환할까요?]",
+        roman: "o-neul i-ya-gi-hae-so jeong-mal jeul-geo-wo-sseo-yo. yeol-lak-cheo gyo-hwan-hal-kka-yo?",
+        zh: "今天聊得很開心。我們要交換聯絡方式嗎？",
+        grammar: "徵詢意見 -(으)ㄹ까요?（我們要不要……呢？）：動詞詞幹有收尾音接 -을까요?（먹을까요?）；無收尾音或 ㄹ 尾音（不重複加 ㄹ）接 -ㄹ까요?（교환하다 → 교환할까요?）。ㅂ不規則：즐겁다 遇母音 -었어요 變成 즐거웠어요。",
+        vocabs: [
+          { kr: "이야기하다", zh: "聊天、談話" },
+          { kr: "즐겁다", zh: "愉快的" },
+          { kr: "연락처", zh: "聯絡方式" },
+          { kr: "교환하다", zh: "交換" }
+        ]
+      },
+      {
+        speaker: "민수 (敏洙)",
+        speakerClass: "speaker-minsu",
+        kr: "좋아요! 다음에 또 뵈어요, 지연 씨. 좋은 하루 보내세요!",
+        liaison: "[조아요! 다음에 또 뵈어요, 지연 씨. 조은 하루 보내세요!]",
+        roman: "jo-a-yo! da-eu-me tto boe-eo-yo, ji-yeon ssi. jo-eun ha-ru bo-nae-se-yo!",
+        zh: "好啊！下次再見，智妍。祝你有美好的一天！",
+        grammar: "形容詞現在定語形 -(으)ㄴ：形容詞詞幹有收尾音接 -은（좋다 → 좋은 하루 美好的一天）；無收尾音或 ㄹ 尾音（ㄹ 脫落）接 -ㄴ（예쁘다 → 예쁜、길다 → 긴）。뵙다（拜見，보다的謙讓語）遇母音 ㅂ 變 ㅜ，縮寫為 뵈어요。",
+        vocabs: [
+          { kr: "다음에", zh: "下次" },
+          { kr: "또", zh: "再、又" },
+          { kr: "뵙다", zh: "拜見、見面（敬語）" },
+          { kr: "하루", zh: "一天" },
+          { kr: "보내다", zh: "度過" }
+        ]
+      }
+    ];
+
+    const container = document.getElementById("dialogueContainer");
+    const modeToggleBtn = document.getElementById("modeToggleBtn");
+    let isDialogueOnly = false;
+    let isPlayingAll = false;
+    let currentIndex = 0;
+
+    // 渲染對話卡片
+    function renderDialogue() {
+      container.innerHTML = dialogueData.map((item, idx) => {
+        const topicHtml = item.topic ? `<div class="topic-divider">${item.topic}</div>` : "";
+        return `
+          ${topicHtml}
+          <article class="dialogue-card" id="card-${idx}">
+            <div class="card-header">
+              <div>
+                <span class="speaker-tag ${item.speakerClass}">${item.speaker}</span>
+                <span class="reading-badge">🔊 正在朗讀中…</span>
+              </div>
+              <button type="button" class="single-speak-btn" onclick="playSingle(${idx})">🔊 朗讀此句</button>
+            </div>
+
+            <!-- 韓文會話句 -->
+            <div class="kr-line">${item.kr}</div>
+
+            <!-- 輔助解析區（只顯示會話模式可隱藏） -->
+            <div class="extra-details">
+              <div class="pron-row">
+                <span class="liaison-text">連音：${item.liaison}</span>
+                <span class="roman-text">拼音：${item.roman}</span>
+              </div>
+              <div class="zh-line">${item.zh}</div>
+              <div class="notes-box">
+                <div class="grammar-row"><span class="note-label">文法說明：</span>${item.grammar}</div>
+                <div class="vocab-row">
+                  <span class="note-label">重要詞彙：</span>
+                  ${item.vocabs.map(v => `
+                    <button type="button" class="vocab-chip" onclick="speakWord('${v.kr.replace(/'/g, "\\'")}')">
+                      <span>🔈</span>
+                      <strong>${v.kr}</strong>
+                      <span>（${v.zh}）</span>
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // 清除所有卡片的高亮狀態
+    function clearHighlights() {
+      document.querySelectorAll(".dialogue-card.reading-active").forEach(card => {
+        card.classList.remove("reading-active");
+      });
+    }
+
+    // 高亮指定索引的卡片並平滑捲動到視野中央
+    function highlightCard(idx) {
+      clearHighlights();
+      const target = document.getElementById(`card-${idx}`);
+      if (target) {
+        target.classList.add("reading-active");
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    // 朗讀單一詞彙
+    function speakWord(text) {
+      if (!("speechSynthesis" in window)) {
+        alert("您的瀏覽器不支援語音朗讀功能。");
+        return;
+      }
+      isPlayingAll = false;
+      clearHighlights();
+      window.speechSynthesis.cancel();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "ko-KR";
+      utterance.rate = parseFloat(document.getElementById("rateSelect").value);
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // 朗讀單一句子（並高亮該句）
+    function playSingle(idx) {
+      if (!("speechSynthesis" in window)) {
+        alert("您的瀏覽器不支援語音朗讀功能。");
+        return;
+      }
+      isPlayingAll = false;
+      window.speechSynthesis.cancel();
+      highlightCard(idx);
+
+      const utterance = new SpeechSynthesisUtterance(dialogueData[idx].kr);
+      utterance.lang = "ko-KR";
+      utterance.rate = parseFloat(document.getElementById("rateSelect").value);
+      utterance.onend = () => {
+        if (!isPlayingAll) clearHighlights();
+      };
+      utterance.onerror = () => clearHighlights();
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // 連續朗讀全文並逐句高亮追蹤
+    function playAllDialogue() {
+      if (!("speechSynthesis" in window)) {
+        alert("您的瀏覽器不支援語音朗讀功能。");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      isPlayingAll = true;
+      currentIndex = 0;
+      speakNextInSequence();
+    }
+
+    function speakNextInSequence() {
+      if (!isPlayingAll || currentIndex >= dialogueData.length) {
+        isPlayingAll = false;
+        clearHighlights();
+        return;
+      }
+
+      highlightCard(currentIndex);
+      const utterance = new SpeechSynthesisUtterance(dialogueData[currentIndex].kr);
+      utterance.lang = "ko-KR";
+      utterance.rate = parseFloat(document.getElementById("rateSelect").value);
+
+      utterance.onend = () => {
+        if (isPlayingAll) {
+          currentIndex++;
+          setTimeout(speakNextInSequence, 320); // 句與句之間自然停頓 0.32 秒
+        }
+      };
+
+      utterance.onerror = () => {
+        isPlayingAll = false;
+        clearHighlights();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // 停止所有朗讀
+    function stopAllSpeech() {
+      isPlayingAll = false;
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      clearHighlights();
+    }
+
+    // 切換「只顯示會話內容」模式
+    function toggleDialogueOnly() {
+      isDialogueOnly = !isDialogueOnly;
+      document.body.classList.toggle("dialogue-only", isDialogueOnly);
+      modeToggleBtn.classList.toggle("active", isDialogueOnly);
+      modeToggleBtn.textContent = isDialogueOnly
+        ? "📚 顯示完整解析（拼音／中文／文法）"
+        : "📖 只顯示會話內容";
+    }
+
+    // 初始化頁面
+    renderDialogue();
+  </script>
+</body>
+</html>
