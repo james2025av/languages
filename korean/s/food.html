@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>韓國美食介紹 | 韓語閱讀與發音練習</title>
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --primary-light: #eff6ff;
+      --accent: #db2777;
+      --highlight-bg: #fef9c3;
+      --highlight-border: #eab308;
+      --section-highlight-bg: #fde68a;
+      --section-highlight-border: #d97706;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 60px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Malgun Gothic", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.75;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .breadcrumb {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .breadcrumb a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      padding: 24px 28px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(30, 58, 138, 0.16);
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.7rem;
+    }
+
+    header p {
+      margin: 0;
+      color: #dbeafe;
+      font-size: 0.95rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin-bottom: 20px;
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-stop {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-stop:hover {
+      background: #e2e8f0;
+    }
+
+    .speed-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    select {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.9rem;
+      background: #ffffff;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .card h2 {
+      margin: 0 0 16px;
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 8px;
+    }
+
+    .section-sub {
+      margin: 20px 0 10px;
+      padding: 8px 14px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.98rem;
+      border-radius: 8px;
+      border-left: 4px solid var(--primary);
+      transition: all 0.2s ease;
+    }
+
+    .section-sub:first-child {
+      margin-top: 0;
+    }
+
+    .section-sub.section-active {
+      background-color: var(--section-highlight-bg);
+      border-left-color: var(--section-highlight-border);
+      color: #78350f;
+      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.2);
+    }
+
+    .sentence-box {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .sentence-box.reading-active {
+      background-color: var(--highlight-bg);
+      border-color: var(--highlight-border);
+      box-shadow: 0 5px 16px rgba(234, 179, 8, 0.28);
+      transform: scale(1.005);
+    }
+
+    .sentence-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .badge-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sentence-index {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: #e0e7ff;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .reading-tag {
+      display: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: #d97706;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .sentence-box.reading-active .reading-tag {
+      display: inline-block;
+    }
+
+    .speak-mini-btn {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .speak-mini-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .kr-text {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .liaison-text {
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .roman-text {
+      font-size: 0.88rem;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+
+    .zh-text {
+      font-size: 0.98rem;
+      color: #1e293b;
+    }
+
+    .grammar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .grammar-item {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .grammar-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .grammar-rule {
+      margin: 6px 0;
+      padding-left: 18px;
+      font-size: 0.94rem;
+      color: #334155;
+    }
+
+    .grammar-ex {
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: #ffffff;
+      border: 1px dashed #93c5fd;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.92rem;
+    }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .vocab-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .vocab-chip:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .v-kr {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .v-pron {
+      font-size: 0.83rem;
+      color: var(--accent);
+      margin: 2px 0;
+    }
+
+    .v-zh {
+      font-size: 0.9rem;
+      color: #334155;
+    }
+
+    .status-bar {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      min-height: 1.4em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="../../index.html">主頁</a> &gt;
+      <a href="../index.html">韓語 (Korean)</a> &gt;
+      會話與短文 (C)
+    </div>
+
+    <header>
+      <h1>韓國美食介紹</h1>
+      <p>涵蓋拌飯、紫菜包飯、烤肉、泡菜、雪濃湯與大醬湯：支援全文朗讀、段落與句子同步高亮、文法解說與詞彙點選發音</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="btn-group">
+        <button type="button" class="btn btn-primary" onclick="playFullStory()">🔊 韓文全文朗讀</button>
+        <button type="button" class="btn btn-stop" onclick="stopSpeech()">⏹ 停止朗讀</button>
+      </div>
+      <div class="speed-box">
+        <label for="rateSelect">朗讀速度：</label>
+        <select id="rateSelect">
+          <option value="0.95" selected>正常速度 (0.95x)</option>
+          <option value="0.72">慢速跟讀 (0.72x)</option>
+        </select>
+      </div>
+    </div>
+
+    <section class="card" aria-label="韓文全文">
+      <h2>韓文全文（含朗讀）</h2>
+      <div id="storyContainer"></div>
+      <div class="status-bar" id="statusBar">提示：點擊「韓文全文朗讀」可連續聽取全文並高亮標示段落與句子，或點擊各句／字彙卡片單獨發音。</div>
+    </section>
+
+    <section class="card" aria-label="文法解說">
+      <h2>文法解說</h2>
+      <div class="grammar-list" id="grammarContainer"></div>
+    </section>
+
+    <section class="card" aria-label="字彙">
+      <h2>重要字彙（點選發音）</h2>
+      <div class="vocab-grid" id="vocabContainer"></div>
+    </section>
+  </div>
+
+  <script>
+    const storyItems = [
+      {
+        sectionId: 0,
+        section: "一、飲食特色、拌飯與紫菜包飯",
+        num: "第 1 句",
+        kr: "한국 음식은 다채로운 색깔과 발효 문화가 특징이에요.",
+        liaison: "[한구 금시근 다채로운 색깔과 발효 문화가 특찡이에요.]",
+        roman: "han-guk eum-si-geun da-chae-ro-un saek-kkal-gwa bal-hyo mun-hwa-ga teuk-jjing-i-e-yo.",
+        zh: "韓國料理以豐富多彩的顏色與發酵文化為特色。"
+      },
+      {
+        sectionId: 0,
+        num: "第 2 句",
+        kr: "비빔밥은 따뜻한 밥 위에 여러 가지 나물과 고기, 달걀을 올리고 고추장에 비벼 먹는 음식이에요.",
+        liaison: "[비빔빠븐 따뜨탄 바뷔에 여러 가지 나물과 고기, 달갸를 올리고 고추장에 비벼 먹는 음시기에요.]",
+        roman: "bi-bim-ppa-beun tta-tteu-tan ba-bwi-e yeo-reo ga-ji na-mul-gwa go-gi, dal-gya-reul ol-li-go go-chu-jang-e bi-byeo meok-neun eum-si-gi-e-yo.",
+        zh: "拌飯是在溫熱的白飯上放上各種涼拌菜、肉類與雞蛋，再拌入辣椒醬享用的料理。"
+      },
+      {
+        sectionId: 0,
+        num: "第 3 句",
+        kr: "김밥은 참기름으로 양념한 밥과 채소, 햄, 달걀 등을 김으로 말아 한입 크기로 썬 음식이라서 소풍 갈 때 자주 먹어요.",
+        liaison: "[김빠븐 참기르므로 양녀만 밥꽈 채소, 햄, 달갸 를 기므로 마라 한닙 크기로 썬 음시기라소 소풍 갈 때 자주 머거요.]",
+        roman: "gim-ppa-beun cham-gi-reu-meu-ro yang-nyeo-man bap-kkwa chae-so, haem, dal-gyal deung-eul gi-meu-ro ma-ra han-nip keu-gi-ro sseon eum-si-gi-ra-seo so-pung gal ttae ja-ju meo-geo-yo.",
+        zh: "紫菜包飯是用芝麻油調味的米飯包入蔬菜、火腿、雞蛋等食材，再用海苔捲起切成一口大小的食物，去野餐時經常吃。"
+      },
+      {
+        sectionId: 1,
+        section: "二、韓國烤肉",
+        num: "第 4 句",
+        kr: "한국식 고기구이로는 노릇노릇하게 구운 삼겹살을 상추나 깻잎에 마늘, 쌈장과 함께 싸 먹는 쌈 문화가 유명해요.",
+        liaison: "[한꾹씩 고기구이로는 노른노르타게 구운 삼겹싸를 상추나 깬니페 마늘, 쌈장과 함깨 싸 먹는 쌈 문화가 유명해요.]",
+        roman: "han-guk-ssik go-gi-gu-i-ro-neun no-reun-no-reu-ta-ge gu-un sam-gyeop-ssa-reul sang-chu-na kkaen-ni-pe ma-neul, ssam-jang-gwa ham-kke ssa meok-neun ssam mun-hwa-ga yu-myeong-hae-yo.",
+        zh: "韓式烤肉方面，將烤得金黃焦香的豬五花肉，搭配大蒜與包飯醬一起包進生菜或紫蘇葉裡吃的「包飯文化」非常有名。"
+      },
+      {
+        sectionId: 1,
+        num: "第 5 句",
+        kr: "또한 간장과 배즙으로 재워 달콤하고 부드러운 불고기도 남녀노소 모두에게 사랑받아요.",
+        liaison: "[또안 간장과 배즈브로 재워 달코마고 부드러운 불고기도 남녀노소 모두에게 사랑바다요.]",
+        roman: "tto-han gan-jang-gwa bae-jeu-beu-ro jae-wo dal-ko-ma-go bu-deu-reo-un bul-go-gi-do nam-nyeo-no-so mo-du-e-ge sa-rang-ba-da-yo.",
+        zh: "此外，用醬油與梨子汁醃漬、口感甜美軟嫩的韓式烤牛肉，也深受男女老少喜愛。"
+      },
+      {
+        sectionId: 2,
+        section: "三、泡菜、雪濃湯與大醬湯",
+        num: "第 6 句",
+        kr: "김치는 배추나 무를 고춧가루, 마늘, 젓갈 등과 함께 발효시킨 반찬으로, 한국 식탁에서 빠질 수 없는 음식이에요.",
+        liaison: "[김치는 배추나 무를 고춧까루, 마늘, 젇깔 등과 함깨 발효시킨 반차느로, 한국 식타게소 빠질 쑤 엄는 음시기에요.]",
+        roman: "gim-chi-neun bae-chu-na mu-reul go-chut-kka-ru, ma-neul, jeot-kkal deung-gwa ham-kke bal-hyo-si-kin ban-cha-neu-ro, han-guk sik-ta-ge-seo ppa-jil ssu eom-neun eum-si-gi-e-yo.",
+        zh: "泡菜是將大白菜或白蘿蔔加入辣椒粉、大蒜、魚露蝦醬等一起發酵而成的小菜，是韓國餐桌上不可或缺的食物。"
+      },
+      {
+        sectionId: 2,
+        num: "第 7 句",
+        kr: "설렁탕은 소뼈와 고기를 오랜 시간 푹 고아 만든 뽀얀 국물 요리로, 소금과 파를 넣어 담백하게 즐겨요.",
+        liaison: "[설렁탕은 소뼈와 고기를 오랜 시간 푹 꼬아 만든 뽀얀 국물 요리로, 소금과 파를 너어 담배카게 즐겨요.]",
+        roman: "seol-leong-tang-eun so-ppyeo-wa go-gi-reul o-raen si-gan puk kko-a man-deun ppo-yan gung-mul yo-ri-ro, so-geum-gwa pa-reul neo-eo dam-bae-ka-ge jeul-gyeo-yo.",
+        zh: "雪濃湯是將牛骨與牛肉長時間熬煮而成的乳白色湯品，加入鹽巴與蔥花後清爽地享用。"
+      },
+      {
+        sectionId: 2,
+        num: "第 8 句",
+        kr: "마지막으로 된장찌개는 구수한 된장 국물에 두부와 애호박, 감자 등을 넣고 끓인 한국의 대표적인 가정식 찌개예요.",
+        liaison: "[마지마그로 된장찌개는 구수한 된장 국무레 두부와 애호박, 감자 등을 너코 끄린 한구게 대표저긴 가정식 찌개예요.]",
+        roman: "ma-ji-ma-geu-ro doen-jang-jji-gae-neun gu-su-han doen-jang gung-mu-re du-bu-wa ae-ho-bak, gam-ja deung-eul neo-ko kkeu-rin han-gu-ge dae-pyo-jeo-gin ga-jeong-sik jji-gae-ye-yo.",
+        zh: "最後，大醬湯是在醇香的黃豆醬湯底中放入豆腐、櫛瓜與馬鈴薯等一起滾煮的韓國代表性家常鍋物。"
+      }
+    ];
+
+    const grammarItems = [
+      {
+        title: "1. -아/어/해 먹다（……來吃）",
+        rules: [
+          "動詞詞幹最後母音為 <strong>ㅏ、ㅗ</strong> → 接 <strong>-아 먹다</strong>",
+          "動詞詞幹最後母音為 <strong>ㅏ、ㅗ 以外</strong> → 接 <strong>-어 먹다</strong>（例：비비다 → 비벼 먹다、싸다 → 싸 먹다）",
+          "<strong>하다 結尾動詞</strong> → 變成 <strong>-해 먹다</strong>"
+        ],
+        exKr: "고추장에 비벼 먹는 음식이에요.",
+        exZh: "是拌入辣椒醬享用的料理。"
+      },
+      {
+        title: "2. -(으)로（作為／用……方式或材料）",
+        rules: [
+          "名詞有收尾音（非 ㄹ）時 → 接 <strong>-으로</strong>（例：반찬 → 반찬으로、참기름 → 참기름으로）",
+          "名詞無收尾音或收尾音為 <strong>ㄹ</strong> 時 → 接 <strong>-로</strong>（例：요리 → 요리로）"
+        ],
+        exKr: "참기름으로 양념한 밥과 채소를 김으로 말아요.",
+        exZh: "用芝麻油調味的米飯與蔬菜用海苔捲起來。"
+      },
+      {
+        title: "3. -(으)ㄹ 수 있다 / 없다（能夠／無法……）",
+        rules: [
+          "動詞詞幹有收尾音時 → 接 <strong>-을 수 있다/없다</strong>",
+          "動詞詞幹無收尾音時 → 接 <strong>-ㄹ 수 있다/없다</strong>",
+          "動詞詞幹收尾音為 <strong>ㄹ</strong> 時 → <strong>直接接 수 있다/없다</strong>（不重複加 ㄹ，例：빠지다 → 빠질 수 없는）"
+        ],
+        exKr: "한국 식탁에서 빠질 수 없는 음식이에요.",
+        exZh: "是韓國餐桌上不可或缺的食物。"
