@@ -11,6 +11,8 @@
       --primary-dark: #1e40af;
       --primary-light: #eff6ff;
       --accent: #db2777;
+      --highlight-bg: #fef9c3;
+      --highlight-border: #eab308;
       --bg-page: #f4f6f9;
       --bg-card: #ffffff;
       --text-main: #0f172a;
@@ -81,7 +83,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px 18px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       position: sticky;
       top: 10px;
       z-index: 100;
@@ -92,7 +94,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex: 1;
     }
 
@@ -101,9 +103,9 @@
       border-radius: 8px;
       border: 1px solid #cbd5e1;
       font-size: 0.9rem;
-      min-width: 200px;
+      min-width: 190px;
       flex: 1;
-      max-width: 300px;
+      max-width: 280px;
     }
 
     .btn {
@@ -114,6 +116,25 @@
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
+    }
+
+    .btn-listen {
+      background: #d97706;
+      color: #ffffff;
+    }
+
+    .btn-listen:hover {
+      background: #b45309;
+    }
+
+    .btn-stop {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-stop:hover {
+      background: #e2e8f0;
     }
 
     .btn-toggle {
@@ -143,21 +164,41 @@
       background: #ffffff;
     }
 
-    .counter-bar {
+    .info-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
       font-size: 0.9rem;
       color: var(--text-muted);
       margin-bottom: 14px;
-      padding-left: 4px;
+      padding: 0 4px;
+    }
+
+    .training-status {
+      font-weight: 600;
+      color: #b45309;
     }
 
     .phrase-card {
       background: var(--bg-card);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       border-left: 5px solid var(--primary);
       border-radius: 12px;
       padding: 18px 20px;
       margin-bottom: 14px;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      transition: all 0.25s ease;
+    }
+
+    /* 聽力訓練朗讀中特別標示 */
+    .phrase-card.training-active {
+      background-color: var(--highlight-bg);
+      border-color: var(--highlight-border);
+      border-left-color: #d97706;
+      box-shadow: 0 6px 20px rgba(234, 179, 8, 0.32);
+      transform: scale(1.008);
     }
 
     .card-top {
@@ -168,6 +209,13 @@
       margin-bottom: 6px;
     }
 
+    .title-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
     .phrase-no {
       font-size: 0.78rem;
       font-weight: 700;
@@ -175,7 +223,26 @@
       background: var(--primary-light);
       padding: 2px 8px;
       border-radius: 999px;
-      margin-right: 8px;
+    }
+
+    .training-badge {
+      display: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: #d97706;
+      padding: 2px 10px;
+      border-radius: 999px;
+      animation: pulse 1.2s infinite;
+    }
+
+    .phrase-card.training-active .training-badge {
+      display: inline-block;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
     }
 
     .kr-main {
@@ -192,10 +259,15 @@
     }
 
     .zh-line {
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 600;
       color: #1e293b;
       margin-bottom: 10px;
+    }
+
+    body.listening-mode .zh-line {
+      margin-bottom: 0;
+      font-size: 1.06rem;
     }
 
     .speak-btn {
@@ -222,6 +294,9 @@
       font-size: 0.92rem;
     }
 
+    /* 聽力訓練模式或精簡模式時：只顯示全部韓文及中文翻譯 */
+    body.listening-mode .detail-box,
+    body.listening-mode .roman-line,
     body.compact-mode .detail-box,
     body.compact-mode .roman-line {
       display: none;
@@ -275,13 +350,15 @@
 
     <header>
       <h1>💬 韓語日常與情緒短句（P2）</h1>
-      <p>共 26 組高頻口語短句：含羅馬拼音、中文翻譯、文法多形態規則、詞彙點選發音與朗讀功能</p>
+      <p>共 26 組高頻口語短句：支援全篇短句（聽力訓練）循環跟讀、自動高亮標示、詞彙發音與精簡模式</p>
     </header>
 
     <div class="toolbar">
       <div class="controls-left">
+        <button type="button" class="btn btn-listen" onclick="startListeningTraining()">🎧 全篇短句（聽力訓練）</button>
+        <button type="button" class="btn btn-stop" onclick="stopTraining()">⏹ 停止</button>
+        <button type="button" id="compactBtn" class="btn btn-toggle" onclick="toggleCompactMode()">📖 只顯示韓文與翻譯</button>
         <input type="search" id="searchInput" class="search-input" placeholder="搜尋韓文、拼音、中文或文法…" oninput="applyFilter()">
-        <button type="button" id="compactBtn" class="btn btn-toggle" onclick="toggleCompactMode()">📖 精簡模式（只看韓文與翻譯）</button>
       </div>
       <div class="speed-box">
         <label for="rateSelect">語速：</label>
@@ -292,7 +369,10 @@
       </div>
     </div>
 
-    <div class="counter-bar" id="counterBar">載入中...</div>
+    <div class="info-bar">
+      <span id="counterBar">載入中...</span>
+      <span id="trainingStatus" class="training-status">聽力訓練規則：每句朗讀「韓文 2 次 → 中文 1 次 → 韓文 2 次」</span>
+    </div>
 
     <main id="phraseContainer"></main>
   </div>
@@ -620,12 +700,28 @@
 
     const container = document.getElementById("phraseContainer");
     const counterBar = document.getElementById("counterBar");
+    const trainingStatus = document.getElementById("trainingStatus");
     const searchInput = document.getElementById("searchInput");
     const compactBtn = document.getElementById("compactBtn");
 
+    let currentList = [...phraseData];
     let isCompact = false;
+    let isListeningTraining = false;
+    let trainingTimer = null;
+
+    function syncDisplayMode() {
+      document.body.classList.toggle("listening-mode", isListeningTraining);
+      document.body.classList.toggle("compact-mode", !isListeningTraining && isCompact);
+
+      compactBtn.classList.toggle("active", isCompact && !isListeningTraining);
+      compactBtn.disabled = isListeningTraining;
+      compactBtn.textContent = isListeningTraining
+        ? "🎧 聽力訓練中（僅顯示韓文與中文）"
+        : (isCompact ? "📚 顯示完整解析" : "📖 只顯示韓文與翻譯");
+    }
 
     function renderPhrases(list) {
+      currentList = list;
       counterBar.textContent = `顯示 ${list.length} / ${phraseData.length} 組短句`;
 
       if (!list.length) {
@@ -633,16 +729,17 @@
         return;
       }
 
-      container.innerHTML = list.map((item) => {
+      container.innerHTML = list.map((item, idx) => {
         const originalIndex = phraseData.indexOf(item) + 1;
         return `
-          <article class="phrase-card">
+          <article class="phrase-card" id="phrase-card-${idx}">
             <div class="card-top">
-              <div>
+              <div class="title-badges">
                 <span class="phrase-no">#${originalIndex}</span>
+                <span class="training-badge">🎧 聽力訓練中…</span>
                 <span class="kr-main">${item.kr}</span>
               </div>
-              <button type="button" class="speak-btn" onclick="speakKorean('${item.speechKr.replace(/'/g, "\\'")}')">🔊 朗讀</button>
+              <button type="button" class="speak-btn" onclick="speakSingleSentence('${item.speechKr.replace(/'/g, "\\'")}', ${idx})">🔊 朗讀</button>
             </div>
 
             <div class="roman-line">${item.roman}</div>
@@ -666,7 +763,25 @@
       }).join("");
     }
 
+    function clearTrainingHighlight() {
+      document.querySelectorAll(".phrase-card.training-active").forEach(el => {
+        el.classList.remove("training-active");
+      });
+    }
+
+    function highlightTrainingCard(idx) {
+      clearTrainingHighlight();
+      const card = document.getElementById(`phrase-card-${idx}`);
+      if (card) {
+        card.classList.add("training-active");
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
     function applyFilter() {
+      if (isListeningTraining) {
+        stopTraining(false);
+      }
       const kw = searchInput.value.trim().toLowerCase();
       if (!kw) {
         renderPhrases(phraseData);
@@ -683,27 +798,127 @@
     }
 
     function toggleCompactMode() {
+      if (isListeningTraining) return;
       isCompact = !isCompact;
-      document.body.classList.toggle("compact-mode", isCompact);
-      compactBtn.classList.toggle("active", isCompact);
-      compactBtn.textContent = isCompact
-        ? "📚 完整模式（顯示拼音／文法／字彙）"
-        : "📖 精簡模式（只看韓文與翻譯）";
+      syncDisplayMode();
     }
 
-    function speakKorean(text) {
+    function speakKorean(text, lang = "ko-KR", rateOverride = null) {
       if (!("speechSynthesis" in window)) {
         alert("您的瀏覽器不支援語音朗讀功能，建議使用 Chrome、Edge 或 Safari。");
         return;
       }
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "ko-KR";
-      utterance.rate = parseFloat(document.getElementById("rateSelect").value);
+      utterance.lang = lang;
+      utterance.rate = rateOverride ?? parseFloat(document.getElementById("rateSelect").value);
       window.speechSynthesis.speak(utterance);
     }
 
+    function speakSingleSentence(text, idx) {
+      if (isListeningTraining) {
+        stopTraining(false);
+      }
+      if (!("speechSynthesis" in window)) {
+        alert("您的瀏覽器不支援語音朗讀功能。");
+        return;
+      }
+      clearTrainingHighlight();
+      highlightTrainingCard(idx);
+      window.speechSynthesis.cancel();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "ko-KR";
+      utterance.rate = parseFloat(document.getElementById("rateSelect").value);
+      utterance.onend = () => {
+        if (!isListeningTraining) clearTrainingHighlight();
+      };
+      utterance.onerror = () => clearTrainingHighlight();
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // 全篇短句（聽力訓練）：只顯示全部韓文及中文翻譯，每句朗讀「韓文2次 + 中文1次 + 韓文2次」，並特別標示目前短句
+    function startListeningTraining() {
+      if (!("speechSynthesis" in window)) {
+        alert("您的瀏覽器不支援語音朗讀功能，建議使用 Chrome、Edge 或 Safari。");
+        return;
+      }
+      if (!currentList.length) {
+        alert("目前沒有可進行聽力訓練的短句。");
+        return;
+      }
+
+      clearTimeout(trainingTimer);
+      window.speechSynthesis.cancel();
+
+      isListeningTraining = true;
+      syncDisplayMode();
+
+      // 每句朗讀序列：韓文1、韓文2、中文1、韓文3、韓文4（韓文2次 + 中文1次 + 韓文2次）
+      const steps = [];
+      currentList.forEach((item, listIdx) => {
+        steps.push({ listIdx, text: item.speechKr, lang: "ko-KR", label: `第 ${listIdx + 1}/${currentList.length} 句｜韓文 (1/2)` });
+        steps.push({ listIdx, text: item.speechKr, lang: "ko-KR", label: `第 ${listIdx + 1}/${currentList.length} 句｜韓文 (2/2)` });
+        steps.push({ listIdx, text: item.zh, lang: "zh-TW", label: `第 ${listIdx + 1}/${currentList.length} 句｜中文翻譯` });
+        steps.push({ listIdx, text: item.speechKr, lang: "ko-KR", label: `第 ${listIdx + 1}/${currentList.length} 句｜再聽韓文 (1/2)` });
+        steps.push({ listIdx, text: item.speechKr, lang: "ko-KR", label: `第 ${listIdx + 1}/${currentList.length} 句｜再聽韓文 (2/2)` });
+      });
+
+      let stepIndex = 0;
+
+      function runStep() {
+        if (!isListeningTraining) return;
+        if (stepIndex >= steps.length) {
+          stopTraining(true);
+          trainingStatus.textContent = "全篇短句聽力訓練已完成！";
+          return;
+        }
+
+        const step = steps[stepIndex];
+        highlightTrainingCard(step.listIdx);
+        trainingStatus.textContent = `🎧 聽力訓練中：${step.label}`;
+
+        const utterance = new SpeechSynthesisUtterance(step.text);
+        utterance.lang = step.lang;
+        utterance.rate = step.lang === "ko-KR"
+          ? parseFloat(document.getElementById("rateSelect").value)
+          : 1.0;
+
+        utterance.onend = () => {
+          if (!isListeningTraining) return;
+          stepIndex++;
+          const nextStep = steps[stepIndex];
+          const pauseMs = nextStep && nextStep.listIdx !== step.listIdx ? 550 : 280;
+          trainingTimer = setTimeout(runStep, pauseMs);
+        };
+
+        utterance.onerror = () => {
+          if (!isListeningTraining) return;
+          stepIndex++;
+          trainingTimer = setTimeout(runStep, 280);
+        };
+
+        window.speechSynthesis.speak(utterance);
+      }
+
+      runStep();
+    }
+
+    function stopTraining(keepListeningView = false) {
+      isListeningTraining = false;
+      clearTimeout(trainingTimer);
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      clearTrainingHighlight();
+      if (!keepListeningView) {
+        syncDisplayMode();
+      }
+      trainingStatus.textContent = "已停止聽力訓練。";
+    }
+
     renderPhrases(phraseData);
+    syncDisplayMode();
   </script>
 </body>
 </html>
