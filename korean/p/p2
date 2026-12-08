@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>韓語日常與情緒短句（P2）| 韓語短句 (P)</title>
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --primary-light: #eff6ff;
+      --accent: #db2777;
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 60px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Malgun Gothic", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .breadcrumb {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .breadcrumb a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      padding: 24px 28px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(30, 58, 138, 0.16);
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.7rem;
+    }
+
+    header p {
+      margin: 0;
+      color: #dbeafe;
+      font-size: 0.95rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin-bottom: 16px;
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    .controls-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .search-input {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.9rem;
+      min-width: 200px;
+      flex: 1;
+      max-width: 300px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-toggle {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-toggle.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .speed-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    select {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.9rem;
+      background: #ffffff;
+    }
+
+    .counter-bar {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      padding-left: 4px;
+    }
+
+    .phrase-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .phrase-no {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 8px;
+    }
+
+    .kr-main {
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .roman-line {
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin: 4px 0;
+    }
+
+    .zh-line {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 10px;
+    }
+
+    .speak-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .speak-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .detail-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+    }
+
+    body.compact-mode .detail-box,
+    body.compact-mode .roman-line {
+      display: none;
+    }
+
+    .grammar-note {
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    .label-tag {
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .vocab-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .vocab-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 0.86rem;
+      color: #0f172a;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .vocab-chip:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="../../index.html">主頁</a> &gt;
+      <a href="../index.html">韓語 (Korean)</a> &gt;
+      短句 (P)
+    </div>
+
+    <header>
+      <h1>💬 韓語日常與情緒短句（P2）</h1>
+      <p>共 26 組高頻口語短句：含羅馬拼音、中文翻譯、文法多形態規則、詞彙點選發音與朗讀功能</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="controls-left">
+        <input type="search" id="searchInput" class="search-input" placeholder="搜尋韓文、拼音、中文或文法…" oninput="applyFilter()">
+        <button type="button" id="compactBtn" class="btn btn-toggle" onclick="toggleCompactMode()">📖 精簡模式（只看韓文與翻譯）</button>
+      </div>
+      <div class="speed-box">
+        <label for="rateSelect">語速：</label>
+        <select id="rateSelect">
+          <option value="0.95" selected>正常 (0.95x)</option>
+          <option value="0.72">慢速跟讀 (0.72x)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="counter-bar" id="counterBar">載入中...</div>
+
+    <main id="phraseContainer"></main>
+  </div>
+
+  <script>
+    const phraseData = [
+      {
+        kr: "오늘 일 많았어요?",
+        speechKr: "오늘 일 많았어요?",
+        roman: "o-neul il man-at-sseo-yo?",
+        zh: "今天事情多嗎？／今天忙嗎？",
+        grammar: "過去式 -았/었/했-：詞幹最後母音為 ㅏ、ㅗ 接 -았-（많다 → 많았어요，連音讀作 [마나써요]）；ㅏ、ㅗ 以外接 -었-；하다 結尾變 -했-。",
+        vocabs: [
+          { kr: "오늘", zh: "今天" },
+          { kr: "일", zh: "事情、工作" },
+          { kr: "많다", zh: "多" }
+        ]
+      },
+      {
+        kr: "그동안 일 많았어요.",
+        speechKr: "그동안 일 많았어요.",
+        roman: "geu-dong-an il man-at-sseo-yo",
+        zh: "這段時間發生了很多事／忙了不少事",
+        grammar: "過去式 -았/었/했-（同上）：많다 最後母音為 ㅏ，接 -았어요 構成禮貌過去式，表示這段期間累積了不少事情或忙碌。",
+        vocabs: [
+          { kr: "그동안", zh: "這段時間、期間" },
+          { kr: "일", zh: "事情、工作" },
+          { kr: "많다", zh: "多" }
+        ]
+      },
+      {
+        kr: "할 말이 많았어요.",
+        speechKr: "할 말이 많았어요.",
+        roman: "hal mal-i man-at-sseo-yo",
+        zh: "其實有很多話想說",
+        grammar: "未來／預定定語形 -(으)ㄹ：動詞詞幹有收尾音接 -을，無收尾音或 ㄹ 尾音（不重複加 ㄹ）接 -ㄹ（하다 → 할 말 要說的話）。主格助詞 -이/가：有尾音接 -이（말이），無收尾音接 -가。",
+        vocabs: [
+          { kr: "말", zh: "話、言語" },
+          { kr: "많다", zh: "多" }
+        ]
+      },
+      {
+        kr: "정말 고생 많았어요.",
+        speechKr: "정말 고생 많았어요.",
+        roman: "jeong-mal go-saeng man-at-sseo-yo",
+        zh: "真的受苦了、辛苦了",
+        grammar: "高頻慰勞句型「고생 많았어요」：고생（辛苦、吃苦）搭配 많았어요（過去式），用於對付出勞力或經歷辛苦過程的人表達關心與肯定。",
+        vocabs: [
+          { kr: "정말", zh: "真的、非常" },
+          { kr: "고생", zh: "辛苦、吃苦" },
+          { kr: "많다", zh: "多" }
+        ]
+      },
+      {
+        kr: "더러워（半語）／ 더러워요（非格式體敬語）",
+        speechKr: "더러워요",
+        roman: "deo-reo-wo / deo-reo-wo-yo",
+        zh: "真髒、好噁心、太過分了／卑鄙",
+        grammar: "ㅂ不規則變化：形容詞 더럽다（髒的、卑鄙的）遇到母音 -어 或 -어요 時，ㅂ 變成 우 並與 -어 合併為 워（더러워 / 더러워요）。",
+        vocabs: [
+          { kr: "더럽다", zh: "髒的、噁心的、卑鄙的" }
+        ]
+      },
+      {
+        kr: "내 딸이 울고 있어.",
+        speechKr: "내 딸이 울고 있어.",
+        roman: "Nae ttal-i ul-go is-seo.",
+        zh: "我的女兒在哭。",
+        grammar: "現在進行式 -고 있어（敬語 -고 있어요）：直接接在動詞詞幹後方（不區分收尾音，울다 → 울고 있어）。主格助詞 -이/가：딸 有收尾音 ㄹ 接 -이（딸이）。",
+        vocabs: [
+          { kr: "내", zh: "我的" },
+          { kr: "딸", zh: "女兒" },
+          { kr: "울다", zh: "哭" }
+        ]
+      },
+      {
+        kr: "수고 많았어요（非格式體敬語）／ 수고 많았어（半語）",
+        speechKr: "수고 많았어요",
+        roman: "su-go man-at-sseo-yo / su-go man-at-sseo",
+        zh: "辛苦了！／今天也忙壞了！",
+        grammar: "禮貌形語尾 -어요 vs. 半語 -어：對一般人或長輩用 수고 많았어요，對朋友或晚輩用 수고 많았어；注意「수고하셨어요」較常用於同事或職場前輩，日常熟人亦常說 수고 많았어요。",
+        vocabs: [
+          { kr: "수고", zh: "辛苦、勞力、費心" },
+          { kr: "많다", zh: "多" }
+        ]
+      },
+      {
+        kr: "고생해요",
+        speechKr: "고생해요",
+        roman: "go-saeng-hae-yo",
+        zh: "辛苦了",
+        grammar: "敬語終結語尾 -아요/-어요/-해요：詞幹最後母音為 ㅏ、ㅗ 接 -아요；ㅏ、ㅗ 以外接 -어요；하다 結尾動詞變 -해요（고생하다 → 고생해요）。",
+        vocabs: [
+          { kr: "고생하다", zh: "辛苦、吃苦、費力" }
+        ]
+      },
+      {
+        kr: "힘내요（或半語 힘내）",
+        speechKr: "힘내요",
+        roman: "him-nae-yo / him-nae",
+        zh: "加油！／撐住！／振作一點！",
+        grammar: "詞幹母音合併與敬語／半語：힘내다 詞幹為 힘내-，接 -어요 時母音 ㅐ 與 ㅓ 合併為 내요（힘내요）；去掉 요 即為半語 힘내。",
+        vocabs: [
+          { kr: "힘내다", zh: "加油、打氣、振作" },
+          { kr: "힘내", zh: "加油（半語）" }
+        ]
+      },
+      {
+        kr: "진정해",
+        speechKr: "진정해",
+        roman: "jin-jeong-hae",
+        zh: "冷靜一點／別激動",
+        grammar: "半語終結語尾 -아/-어/-해：詞幹最後母音為 ㅏ、ㅗ 接 -아；其他接 -어；하다 結尾變 -해（진정하다 → 진정해，最直接常見的安撫半語）。",
+        vocabs: [
+          { kr: "진정하다", zh: "冷靜、平靜" }
+        ]
+      },
+      {
+        kr: "마음 추스르세요",
+        speechKr: "마음 추스르세요",
+        roman: "ma-eum chu-seu-reu-se-yo",
+        zh: "請平復一下心情",
+        grammar: "禮貌請求 -(으)세요：動詞詞幹有收尾音接 -으세요；無收尾音或 ㄹ 尾音（ㄹ 脫落）接 -세요。추스르다 為 ㅡ 脫落不規則動詞，接 -세요 時 ㅡ 脫落為 추스르세요。",
+        vocabs: [
+          { kr: "마음", zh: "心、心情、內心" },
+          { kr: "추스르다", zh: "收拾、整頓、平復（情緒或身體）" }
+        ]
+      },
+      {
+        kr: "늦었어（或敬語形式 늦었어요）",
+        speechKr: "늦었어요",
+        roman: "neu-jeo-sseo / neu-jeo-sseo-yo",
+        zh: "我遲到了／晚了",
+        grammar: "過去式 -았/었/했-：늦다 詞幹最後母音為 ㅡ（非 ㅏ、ㅗ），接 -었- 成為 늦었어（半語）或 늦었어요（敬語），發音連音為 [느저써 / 느저써요]。",
+        vocabs: [
+          { kr: "늦다", zh: "遲到、晚、來不及" }
+        ]
+      },
+      {
+        kr: "다시 전화할게요",
+        speechKr: "다시 전화할게요",
+        roman: "da-si jeon-hwa-hal-kke-yo",
+        zh: "我會再打電話給你／我晚點回撥",
+        grammar: "意志與承諾 -(으)ㄹ게요：動詞詞幹有收尾音接 -을게요；無收尾音或 ㄹ 尾音（不重複加 ㄹ）接 -ㄹ게요（전화하다 → 전화할게요，發音緊音化為 [전화할께요]）。",
+        vocabs: [
+          { kr: "다시", zh: "再一次、重新" },
+          { kr: "전화하다", zh: "打電話" }
+        ]
+      },
+      {
+        kr: "또 밤이 되고",
+        speechKr: "또 밤이 되고",
+        roman: "tto bam-i doe-go",
+        zh: "又到了夜晚",
+        grammar: "並列連接詞尾 -고：直接接在動詞或形容詞詞幹後方（不區分收尾音，되다 → 되고）。밤 有收尾音 ㅁ，接主格助詞 -이（밤이）。",
+        vocabs: [
+          { kr: "또", zh: "又、再" },
+          { kr: "밤", zh: "夜晚、晚上" },
+          { kr: "되다", zh: "成為、到了" }
+        ]
+      },
+      {
+        kr: "밤이 됐고 아침이 됐고",
+        speechKr: "밤이 됐고 아침이 됐고",
+        roman: "bam-i dwaet-go a-chim-i dwaet-go",
+        zh: "到了晚上、又到了早上",
+        grammar: "過去式 + 連接詞尾 -고：되다 的過去式為 됐-（됐다），加上 -고 表示「到了……又到了……」的反覆或延續狀態。",
+        vocabs: [
+          { kr: "밤", zh: "晚上、夜晚" },
+          { kr: "아침", zh: "早上、早晨" },
+          { kr: "됐다", zh: "成了、到了（되다 過去式）" }
+        ]
+      },
+      {
+        kr: "시간이 흐르다／ 시간이 흘렀다",
+        speechKr: "시간이 흘렀다",
+        roman: "si-gan-i heu-reu-da / si-gan-i heul-reot-tta",
+        zh: "時間流逝／時間過去了",
+        grammar: "ㅡ 脫落不規則變化：흐르다 遇母音 -었- 時，詞幹最後母音 ㅡ 脫落並加上 ㄹ 形成 흘렀다（時間過去了）。",
+        vocabs: [
+          { kr: "시간", zh: "時間" },
+          { kr: "흐르다", zh: "流逝、流動" },
+          { kr: "흘렀다", zh: "流逝了、過去了" }
+        ]
+      },
+      {
+        kr: "따님",
+        speechKr: "따님",
+        roman: "tta-nim",
+        zh: "令媛／您的女兒",
+        grammar: "敬稱接尾詞 -님：接在表示人或稱謂的名詞後方表示尊敬（如 부모님 父母親、선생님 老師、따님 令媛）。",
+        vocabs: [
+          { kr: "따님", zh: "令媛、您的女兒" }
+        ]
+      },
+      {
+        kr: "내 딸",
+        speechKr: "내 딸",
+        roman: "nae ttal",
+        zh: "我的女兒",
+        grammar: "代名詞與名詞搭配：내 為「我的」（나의 的縮寫），直接修飾後方名詞 딸（女兒），不需加助詞即可作名詞片語。",
+        vocabs: [
+          { kr: "내", zh: "我的" },
+          { kr: "딸", zh: "女兒" }
+        ]
+      },
+      {
+        kr: "어이없어（或敬語形式 어이없어요）",
+        speechKr: "어이없어요",
+        roman: "eo-i-eop-seo / eo-i-eop-sseo-yo",
+        zh: "太荒謬了／無語了／傻眼到說不出話",
+        grammar: "複合形容詞어이없다：由 어이（頭緒、道理、荒唐之處）＋ 없다（沒有）組成，詞幹最後母音為 ㅓ，接 -어（어이없어）或 -어요（어이없어요）。",
+        vocabs: [
+          { kr: "어이", zh: "頭緒、道理、荒唐之處" },
+          { kr: "어이없다", zh: "荒謬的、無語的、傻眼的" }
+        ]
+      },
+      {
+        kr: "한번만（或分寫的 한 번만）",
+        speechKr: "한번만",
+        roman: "han-beon-man",
+        zh: "只一次／就一次／拜託再一次",
+        grammar: "限定助詞 -만：單一形態，直接接在名詞或數量詞後方（不區分收尾音），表示「只、僅、就」；한 번 為「一次」，加上 -만 強調「只有一次」。",
+        vocabs: [
+          { kr: "한 번", zh: "一次" },
+          { kr: "만", zh: "只、僅、就（限定助詞）" }
+        ]
+      },
+      {
+        kr: "다시",
+        speechKr: "다시",
+        roman: "da-si",
+        zh: "再一次、重新",
+        grammar: "副詞用法：直接放在動詞或句子前方修飾動作，表示重複或重新進行。",
+        vocabs: [
+          { kr: "다시", zh: "再一次、重新" }
+        ]
+      },
+      {
+        kr: "자랑이다",
+        speechKr: "자랑이다",
+        roman: "ja-rang-i-da",
+        zh: "真讓人驕傲／真值得炫耀",
+        grammar: "名詞 + 이다：자랑 具有收尾音 ㅇ，接肯定指定詞 -이다（자랑이다），常搭配「내 자랑이다（是我的驕傲）」使用。",
+        vocabs: [
+          { kr: "자랑", zh: "炫耀、驕傲" }
+        ]
+      },
+      {
+        kr: "자랑해!",
+        speechKr: "자랑해!",
+        roman: "ja-rang-hae!",
+        zh: "快炫耀一下吧！／你這是在炫耀嗎？",
+        grammar: "半語命令／反問 -해：자랑하다 去掉 다 並將 하다 轉為 -해，依語氣可作鼓勵炫耀或帶點調侃的反問。",
+        vocabs: [
+          { kr: "자랑하다", zh: "炫耀、感到自豪" }
+        ]
+      },
+      {
+        kr: "남자친구/여자친구 자랑하다",
+        speechKr: "남자친구 자랑하다",
+        roman: "nam-ja-chin-gu / yeo-ja-chin-gu ja-rang-ha-da",
+        zh: "放閃／炫耀另一半",
+        grammar: "受格助詞 -을/를 省略用法：남자친구（男友）與 여자친구（女友）皆無收尾音，完整形式為 남자친구를 자랑하다，口語中常直接省略 를。",
+        vocabs: [
+          { kr: "남자친구", zh: "男朋友" },
+          { kr: "여자친구", zh: "女朋友" },
+          { kr: "자랑하다", zh: "炫耀" }
+        ]
+      },
+      {
+        kr: "힘들어",
+        speechKr: "힘들어",
+        roman: "him-deul-eo",
+        zh: "好累／好辛苦／吃不消",
+        grammar: "形容詞詞幹接 -어：힘들다 詞幹最後母音為 ㅡ（非 ㅏ、ㅗ），接 -어 構成半語形容詞 힘들어（敬語為 힘들어요），表達身心吃力或撐不住。",
+        vocabs: [
+          { kr: "힘들다", zh: "辛苦的、累的、吃不消的" }
+        ]
+      },
+      {
+        kr: "못 참겠어",
+        speechKr: "못 참겠어",
+        roman: "mot cham-get-sseo",
+        zh: "忍不住了／受不了了",
+        grammar: "能力限制副詞 못 ＋ 推測／意志 -겠- ＋ 過去式 -었-：못 放在動詞前方表「無法、忍不住」；참다 + -겠- + -어 成為 참겠어（敬語為 못 참겠어요）。",
+        vocabs: [
+          { kr: "못", zh: "無法、不能、忍不住" },
+          { kr: "참다", zh: "忍耐、憋住" }
+        ]
+      },
+      {
+        kr: "미치겠어",
+        speechKr: "미치겠어",
+        roman: "mi-chi-get-sseo",
+        zh: "快瘋了／受不了",
+        grammar: "動詞詞幹 + -겠- + -어：미치다 詞幹最後母音為 ㅣ，接 -겠- 與過去／狀態語尾 -어（미치겠어，敬語為 미치겠어요），情緒激動、傻眼、煩躁或心動時都極常使用。",
+        vocabs: [
+          { kr: "미치다", zh: "發瘋、瘋狂、抓狂" }
+        ]
+      },
+      {
+        kr: "내가 못 살아",
+        speechKr: "내가 못 살아",
+        roman: "nae-ga mot sal-a",
+        zh: "我受不了了！／快被搞瘋了！",
+        grammar: "主格助詞 -가 ＋ ㄹ 尾音動詞接 -아：나（我）加上主格助詞 -가 變成 내가；살다 尾音為 ㄹ，接 -아 時保留 ㄹ 並合併為 살아（敬語為 못 살아요）。",
+        vocabs: [
+          { kr: "내가", zh: "我（主格）" },
+          { kr: "못", zh: "無法、受不了" },
+          { kr: "살다", zh: "活著、生活" }
+        ]
+      },
+      {
+        kr: "앉으세요",
+        speechKr: "앉으세요",
+        roman: "an-jeu-se-yo",
+        zh: "請坐",
+        grammar: "禮貌請求 -(으)세요：앉다 詞幹有收尾音 ㅈ，因此接 -으세요 成為 앉으세요（連音讀作 [안즈세요]）。",
+        vocabs: [
+          { kr: "앉다", zh: "坐" }
+        ]
+      }
+    ];
+
+    const container = document.getElementById("phraseContainer");
+    const counterBar = document.getElementById("counterBar");
+    const searchInput = document.getElementById("searchInput");
+    const compactBtn = document.getElementById("compactBtn");
+
+    let isCompact = false;
+
+    function renderPhrases(list) {
+      counterBar.textContent = `顯示 ${list.length} / ${phraseData.length} 組短句`;
+
+      if (!list.length) {
+        container.innerHTML = `<div class="phrase-card">找不到符合「${searchInput.value}」的短句，請嘗試其他關鍵字。</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((item) => {
+        const originalIndex = phraseData.indexOf(item) + 1;
+        return `
+          <article class="phrase-card">
+            <div class="card-top">
+              <div>
+                <span class="phrase-no">#${originalIndex}</span>
+                <span class="kr-main">${item.kr}</span>
+              </div>
+              <button type="button" class="speak-btn" onclick="speakKorean('${item.speechKr.replace(/'/g, "\\'")}')">🔊 朗讀</button>
+            </div>
+
+            <div class="roman-line">${item.roman}</div>
+            <div class="zh-line">${item.zh}</div>
+
+            <div class="detail-box">
+              <div class="grammar-note"><span class="label-tag">文法說明：</span>${item.grammar}</div>
+              <div class="vocab-chips">
+                <span class="label-tag">字彙：</span>
+                ${item.vocabs.map(v => `
+                  <button type="button" class="vocab-chip" onclick="speakKorean('${v.kr.replace(/'/g, "\\'")}')">
+                    <span>🔈</span>
+                    <strong>${v.kr}</strong>
+                    <span>（${v.zh}）</span>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function applyFilter() {
+      const kw = searchInput.value.trim().toLowerCase();
+      if (!kw) {
+        renderPhrases(phraseData);
+        return;
+      }
+      const filtered = phraseData.filter(item =>
+        item.kr.toLowerCase().includes(kw) ||
+        item.roman.toLowerCase().includes(kw) ||
+        item.zh.toLowerCase().includes(kw) ||
+        item.grammar.toLowerCase().includes(kw) ||
+        item.vocabs.some(v => v.kr.toLowerCase().includes(kw) || v.zh.toLowerCase().includes(kw))
+      );
+      renderPhrases(filtered);
+    }
+
+    function toggleCompactMode() {
+      isCompact = !isCompact;
+      document.body.classList.toggle("compact-mode", isCompact);
+      compactBtn.classList.toggle("active", isCompact);
+      compactBtn.textContent = isCompact
+        ? "📚 完整模式（顯示拼音／文法／字彙）"
+        : "📖 精簡模式（只看韓文與翻譯）";
+    }
+
+    function speakKorean(text) {
+      if (!("speechSynthesis" in window)) {
+        alert("您的瀏覽器不支援語音朗讀功能，建議使用 Chrome、Edge 或 Safari。");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "ko-KR";
+      utterance.rate = parseFloat(document.getElementById("rateSelect").value);
+      window.speechSynthesis.speak(utterance);
+    }
+
+    renderPhrases(phraseData);
+  </script>
+</body>
+</html>
