@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>G2｜聖誕新聞核心文法解析 | 韓語文法 (G)</title>
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --primary-light: #eff6ff;
+      --accent: #db2777;
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 60px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Malgun Gothic", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.75;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .breadcrumb {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .breadcrumb a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      padding: 24px 28px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(30, 58, 138, 0.16);
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.7rem;
+    }
+
+    header p {
+      margin: 0;
+      color: #dbeafe;
+      font-size: 0.95rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin-bottom: 18px;
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    .controls-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .search-input {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.9rem;
+      min-width: 210px;
+      flex: 1;
+      max-width: 320px;
+    }
+
+    .btn-toggle {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-toggle.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .speed-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    select {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.9rem;
+      background: #ffffff;
+    }
+
+    .grammar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .grammar-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-right: 8px;
+    }
+
+    .grammar-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .summary-text {
+      font-size: 0.96rem;
+      color: #334155;
+      margin-bottom: 14px;
+    }
+
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+    }
+
+    .rule-table th,
+    .rule-table td {
+      border: 1px solid #cbd5e1;
+      padding: 9px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .rule-table th {
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .examples-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
+
+    .examples-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .example-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .example-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .ex-kr {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .ex-liaison {
+      font-size: 0.86rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .ex-zh {
+      font-size: 0.94rem;
+      color: #334155;
+    }
+
+    body.korean-only .ex-liaison,
+    body.korean-only .ex-zh,
+    body.korean-only .summary-text,
+    body.korean-only .rule-table {
+      display: none;
+    }
+
+    .speak-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 11px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .speak-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .status-bar {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="../../index.html">主頁</a> &gt;
+      <a href="../index.html">韓語 (Korean)</a> &gt;
+      文法 (G)
+    </div>
+
+    <header>
+      <h1>📘 G2｜聖誕新聞核心文法解析</h1>
+      <p>整理自首爾明洞聖誕短新聞的 5 大高頻韓語文法：含收尾音／母音分支規則表、實際連音與例句發音</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="controls-left">
+        <input type="search" id="searchInput" class="search-input" placeholder="搜尋文法、規則或例句…" oninput="filterGrammar()">
+        <button type="button" id="toggleKrBtn" class="btn-toggle" onclick="toggleKoreanOnly()">📖 例句只顯示韓文</button>
+      </div>
+      <div class="speed-box">
+        <label for="rateSelect">語速：</label>
+        <select id="rateSelect">
+          <option value="0.95" selected>正常 (0.95x)</option>
+          <option value="0.72">慢速跟讀 (0.72x)</option>
+        </select>
+      </div>
+    </div>
+
+    <main id="grammarContainer"></main>
+    <div class="status-bar" id="statusBar">點擊各例句右側「🔊 朗讀」可聆聽韓語發音。</div>
+  </div>
+
+  <script>
+    const grammarData = [
+      {
+        id: "G2-1",
+        title: "名詞 + -을/를 앞두고（在……之前／面臨……）",
+        summary: "接在名詞後方，表示某個重要節日、考試、活動或時間點即將到來（新聞與報導極常使用）。",
+        headers: ["前方名詞條件", "接續形態", "範例與說明"],
+        rows: [
+          ["有收尾音（받침）", "-을 앞두고", "연말（年末）→ 연말을 앞두고（在年末來臨前）"],
+          ["無收尾音", "-를 앞두고", "크리스마스（聖誕節）→ 크리스마스를 앞두고（在聖誕節前夕）"]
+        ],
+        examples: [
+          {
+            kr: "서울 명동이 크리스마스를 앞두고 조명을 켰습니다.",
+            liaison: "[서울 명동이 크리스마스를 압뚜고 조명을 켜씀니다.]",
+            zh: "首爾明洞在聖誕節前夕點亮了燈飾。"
+          },
+          {
+            kr: "크리스마스를 앞두고 선물을 샀어요.",
+            liaison: "[크리스마스를 압뚜고 선무를 사써요.]",
+            zh: "在聖誕節前夕買了禮物。"
+          }
+        ]
+      },
+      {
+        id: "G2-2",
+        title: "動詞詞幹 + -(으)러（為了……，表移動目的）",
+        summary: "接在動詞詞幹後方，與 가다（去）、오다（來）、다니다（往來）等移動動詞連用，表示「去做某件事」。",
+        headers: ["動詞詞幹條件", "接續形態", "範例與說明"],
+        rows: [
+          ["有收尾音（非 ㄹ）", "-으러", "찍다（拍）→ 찍으러（去拍）、먹다（吃）→ 먹으러（去吃）"],
+          ["無收尾音 或 ㄹ 尾音（不重複加 ㄹ）", "-러", "보다（看）→ 보러（去看）、놀다（玩）→ 놀러（去玩）"]
+        ],
+        examples: [
+          {
+            kr: "사진을 찍으러 명동에 갔어요.",
+            liaison: "[사지늘 찌그러 명동에 가써요.]",
+            zh: "為了拍照去了明洞。"
+          },
+          {
+            kr: "화려한 조명을 보러 사람들이 모였어요.",
+            liaison: "[화려한 조명을 보러 사람드리 모여써요.]",
+            zh: "人們聚集起來看華麗的燈飾。"
+          }
+        ]
+      },
+      {
+        id: "G2-3",
+        title: "定語形 -(으)ㄴ/ㄴ/는 ＋ 名詞 ＆ 複數 -들",
+        summary: "將動詞或形容詞轉為修飾後方名詞的定語；名詞後方加上 -들 可明確標示「……們」（複數）。",
+        headers: ["詞性與時態條件", "接續形態", "範例與說明"],
+        rows: [
+          ["動詞現在式（正在……／想……）", "-는", "찍으려다 → 찍으려는 시민들（想要拍照的市民們）"],
+          ["動詞過去式／形容詞（有收尾音）", "-은", "많다 → 많은 관광객（許多觀光客）"],
+          ["動詞過去式／形容詞（無尾音或 ㄹ 脫落）", "-ㄴ", "화려하다 → 화려한 조명（華麗的燈飾）"]
+        ],
+        examples: [
+          {
+            kr: "사진을 찍으려는 시민들과 관광객들로 거리가 가득 찼습니다.",
+            liaison: "[사지늘 찌그러는 시민들과 관광객뜰로 거리가 가득 차씀니다.]",
+            zh: "想拍照的市民與觀光客們擠滿了街道。"
+          },
+          {
+            kr: "백화점에 화려한 크리스마스 조명이 켜졌습니다.",
+            liaison: "[배콰점에 화려한 크리스마스 조명이 켜져씀니다.]",
+            zh: "百貨公司點亮了華麗的聖誕燈飾。"
+          }
+        ]
+      },
+      {
+        id: "G2-4",
+        title: "形容詞／狀態動詞 + -아/어/해지다（變得……）",
+        summary: "表示性質或狀態隨時間產生變化，相當於中文的「變得……、轉為……」。",
+        headers: ["詞幹最後母音條件", "接續形態", "範例與說明"],
+        rows: [
+          ["母音為 ㅏ、ㅗ", "-아지다", "좋다（好）→ 좋아지다（變好）、많다 → 많아지다（變多）"],
+          ["母音為 ㅏ、ㅗ 以外", "-어지다", "예쁘다（漂亮）→ 예뻐지다（變漂亮）、춥다 → 추워지다（變冷）"],
+          ["하다 結尾", "-해지다", "화려하다（華麗）→ 화려해지다（變得華麗）"]
+        ],
+        examples: [
+          {
+            kr: "연말이 되면서 거리가 아주 화려해졌습니다.",
+            liaison: "[연마리 되면서 거리가 아주 화려해져씀니다.]",
+            zh: "隨著年末到來，街道變得非常華麗。"
+          },
+          {
+            kr: "날씨가 추워졌지만 사람들이 많이 나왔어요.",
+            liaison: "[날씨가 추워젇찌만 사람드리 마니 나와써요.]",
+            zh: "天氣雖然變冷了，但還是有很多人出來。"
+          }
+        ]
+      },
+      {
+        id: "G2-5",
+        title: "動詞／形容詞詞幹 + -기（名詞化）",
+        summary: "直接接在動詞或形容詞詞幹後方（不區分收尾音），將整個動作或狀態名詞化，方便接助詞（如 -를、-가）作受詞或主詞。",
+        headers: ["詞幹條件", "接續形態", "範例與說明"],
+        rows: [
+          ["所有動詞／形容詞詞幹（不區分收尾音）", "-기", "살아나다（復甦）→ 살아나기를 기대하다（期待復甦）"]
+        ],
+        examples: [
+          {
+            kr: "상인들은 올해 겨울 경기가 살아나기를 기대했습니다.",
+            liaison: "[상인드른 오래 겨울 경기가 사라나기를 기대해씀니다.]",
+            zh: "商家們期待今年冬季景氣能夠復甦。"
+          },
+          {
+            kr: "한국어 뉴스를 읽기가 점점 재미있어졌어요.",
+            liaison: "[한구거 뉴스를 일끼가 점점 재미이써져써요.]",
+            zh: "閱讀韓語新聞變得越來越有趣了。"
+          }
+        ]
+      }
+    ];
+
+    const container = document.getElementById("grammarContainer");
+    const statusBar = document.getElementById("statusBar");
+    const toggleKrBtn = document.getElementById("toggleKrBtn");
+    let isKoreanOnly = false;
+
+    function renderGrammar(list) {
+      if (!list.length) {
+        container.innerHTML = `<div class="grammar-card">找不到符合關鍵字的文法項目，請嘗試其他搜尋詞。</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => `
+        <section class="grammar-card">
+          <div class="card-header">
+            <div>
+              <span class="grammar-badge">${item.id}</span>
+              <span class="grammar-title">${item.title}</span>
+            </div>
+          </div>
+
+          <p class="summary-text">${item.summary}</p>
+
+          <table class="rule-table">
+            <thead>
+              <tr>
+                ${item.headers.map(h => `<th>${h}</th>`).join("")}
+              </tr>
+            </thead>
+            <tbody>
+              ${item.rows.map(row => `
+                <tr>
+                  ${row.map(cell => `<td>${cell}</td>`).join("")}
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+
+          <div class="examples-box">
+            <div class="examples-title">實用例句與發音練習</div>
+            ${item.examples.map(ex => `
+              <div class="example-item">
+                <div>
+                  <div class="ex-kr">${ex.kr}</div>
+                  <div class="ex-liaison">連音：${ex.liaison}</div>
+                  <div class="ex-zh">${ex.zh}</div>
+                </div>
+                <button type="button" class="speak-btn" onclick="speakKorean('${ex.kr.replace(/'/g, "\\'")}')">🔊 朗讀</button>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      `).join("");
+    }
+
+    function filterGrammar() {
+      const kw = document.getElementById("searchInput").value.trim().toLowerCase();
+      if (!kw) {
+        renderGrammar(grammarData);
+        return;
+      }
+      const filtered = grammarData.filter(item =>
+        item.id.toLowerCase().includes(kw) ||
+        item.title.toLowerCase().includes(kw) ||
+        item.summary.toLowerCase().includes(kw) ||
+        item.rows.some(r => r.some(c => c.toLowerCase().includes(kw))) ||
+        item.examples.some(ex => ex.kr.toLowerCase().includes(kw) || ex.zh.toLowerCase().includes(kw))
+      );
+      renderGrammar(filtered);
+    }
+
+    function toggleKoreanOnly() {
+      isKoreanOnly = !isKoreanOnly;
+      document.body.classList.toggle("korean-only", isKoreanOnly);
+      toggleKrBtn.classList.toggle("active", isKoreanOnly);
+      toggleKrBtn.textContent = isKoreanOnly ? "📚 顯示完整文法與翻譯" : "📖 例句只顯示韓文";
+    }
+
+    function speakKorean(text) {
+      if (!("speechSynthesis" in window)) {
+        statusBar.textContent = "目前瀏覽器不支援語音朗讀功能，請使用 Chrome、Edge 或 Safari。";
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "ko-KR";
+      utterance.rate = parseFloat(document.getElementById("rateSelect").value);
+      statusBar.textContent = `正在朗讀：${text}`;
+      utterance.onend = () => {
+        statusBar.textContent = "朗讀完成。";
+      };
+      window.speechSynthesis.speak(utterance);
+    }
+
+    renderGrammar(grammarData);
+  </script>
+</body>
+</html>
