@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Language Hub｜多語系學習總覽</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>韓語學習目錄｜Language Hub</title>
+  <link rel="stylesheet" href="../style.css" />
   <style>
     :root {
       --primary: #2563eb;
@@ -34,12 +34,33 @@
       margin: 0 auto;
     }
 
+    .top-bar {
+      margin-bottom: 16px;
+    }
+
+    .back-link {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .back-link:hover {
+      background: #eff6ff;
+      color: var(--primary-dark);
+    }
+
     header {
       background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
       color: #ffffff;
       padding: 28px;
       border-radius: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       box-shadow: 0 8px 20px rgba(30, 58, 138, 0.15);
     }
 
@@ -53,6 +74,31 @@
       color: #dbeafe;
     }
 
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -64,32 +110,24 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
     }
 
     .card h2 {
-      margin: 0 0 6px;
-      font-size: 1.2rem;
+      margin: 0 0 12px;
+      font-size: 1.15rem;
     }
 
-    .card p {
+    .file-list {
+      list-style: none;
       margin: 0;
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    .links {
+      padding: 0;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-top: 8px;
     }
 
-    .links a {
-      display: inline-block;
+    .file-list a {
+      display: block;
       padding: 8px 12px;
       border-radius: 8px;
       background: #eff6ff;
@@ -99,49 +137,81 @@
       font-size: 0.92rem;
     }
 
-    .links a:hover {
+    .file-list a:hover {
       background: #dbeafe;
     }
   </style>
 </head>
 <body>
   <div class="container">
+    <div class="top-bar">
+      <a href="../index.html" class="back-link">← 返回多語系總覽</a>
+    </div>
+
     <header>
-      <h1>🌐 Language Hub</h1>
-      <p>多語系學習筆記與練習入口整合頁</p>
+      <h1>🇰🇷 韓語學習目錄</h1>
+      <p>包含會話 (c)、文法 (g)、句型與詞彙 (p)、情境短文 (s) 共 14 份練習頁面</p>
     </header>
 
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterSection('all', this)">全部 (14)</button>
+      <button class="filter-btn" onclick="filterSection('c', this)">會話 c/ (3)</button>
+      <button class="filter-btn" onclick="filterSection('g', this)">文法 g/ (2)</button>
+      <button class="filter-btn" onclick="filterSection('p', this)">句型詞彙 p/ (4)</button>
+      <button class="filter-btn" onclick="filterSection('s', this)">情境短文 s/ (5)</button>
+    </div>
+
     <main class="grid">
-      <section class="card">
-        <div>
-          <h2>🇰🇷 韓語專區 (Korean)</h2>
-          <p>韓語學習目錄與課程頁面入口。</p>
-        </div>
-        <div class="links">
-          <a href="korean/index.html">前往韓語目錄 (korean/index.html)</a>
-        </div>
+      <section class="card" data-cat="c">
+        <h2>✈️ 會話專區 (c/)</h2>
+        <ul class="file-list">
+          <li><a href="c/airport.html">c/airport.html</a></li>
+          <li><a href="c/first-time.html">c/first-time.html</a></li>
+          <li><a href="c/taxi.html">c/taxi.html</a></li>
+        </ul>
       </section>
 
-      <section class="card">
-        <div>
-          <h2>🇯🇵 日語專區 (Japanese)</h2>
-          <p>若已建立日語目錄或分頁，可在此加入連結。</p>
-        </div>
-        <div class="links">
-          <a href="japanese/index.html">前往日語目錄 (japanese/index.html)</a>
-        </div>
+      <section class="card" data-cat="g">
+        <h2>📘 文法專區 (g/)</h2>
+        <ul class="file-list">
+          <li><a href="g/g1.html">g/g1.html</a></li>
+          <li><a href="g/g2.html">g/g2.html</a></li>
+        </ul>
       </section>
 
-      <section class="card">
-        <div>
-          <h2>🇪🇸 西語專區 (Spanish)</h2>
-          <p>若已建立西語目錄或分頁，可在此加入連結。</p>
-        </div>
-        <div class="links">
-          <a href="spanish/index.html">前往西語目錄 (spanish/index.html)</a>
-        </div>
+      <section class="card" data-cat="p">
+        <h2>💬 句型與詞彙 (p/)</h2>
+        <ul class="file-list">
+          <li><a href="p/all-phrases.html">p/all-phrases.html</a></li>
+          <li><a href="p/meokda-20.html">p/meokda-20.html</a></li>
+          <li><a href="p/p1.html">p/p1.html</a></li>
+          <li><a href="p/p2.html">p/p2.html</a></li>
+        </ul>
+      </section>
+
+      <section class="card" data-cat="s">
+        <h2>📖 情境短文 (s/)</h2>
+        <ul class="file-list">
+          <li><a href="s/food.html">s/food.html</a></li>
+          <li><a href="s/mom.html">s/mom.html</a></li>
+          <li><a href="s/s1.html">s/s1.html</a></li>
+          <li><a href="s/s2.html">s/s2.html</a></li>
+          <li><a href="s/wedding.html">s/wedding.html</a></li>
+        </ul>
       </section>
     </main>
   </div>
+
+  <script>
+    function filterSection(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.card[data-cat]').forEach(card => {
+        const match = category === 'all' || card.dataset.cat === category;
+        card.style.display = match ? '' : 'none';
+      });
+    }
+  </script>
 </body>
 </html>
