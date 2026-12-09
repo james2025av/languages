@@ -14,9 +14,8 @@
       --muted: #6b7280;
       --border: #e5e7eb;
       --highlight: #eef4ff;
-      --error-bg: #fef2f2;
-      --error-border: #fca5a5;
-      --error-text: #991b1b;
+      --quote-bg: #f8fafc;
+      --accent-soft: #eff6ff;
     }
 
     * {
@@ -28,13 +27,13 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Noto Sans KR", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.7;
+      line-height: 1.75;
     }
 
     .container {
-      max-width: 860px;
+      max-width: 900px;
       margin: 0 auto;
-      padding: 24px 16px 64px;
+      padding: 24px 16px 72px;
     }
 
     .breadcrumb {
@@ -69,7 +68,7 @@
     .hero p {
       margin: 0;
       font-size: 0.95rem;
-      opacity: 0.92;
+      opacity: 0.94;
     }
 
     .toolbar {
@@ -82,7 +81,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .btn-group {
@@ -140,56 +139,72 @@
       font-size: 0.9rem;
     }
 
-    .status-banner {
-      display: none;
-      background: var(--error-bg);
-      border: 1px solid var(--error-border);
-      color: var(--error-text);
-      padding: 12px 16px;
-      border-radius: 10px;
-      margin-bottom: 16px;
-      font-size: 0.92rem;
-    }
-
-    .story-list {
+    .sections-stack {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 24px;
     }
 
-    .sentence-card {
+    .paragraph-block {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 20px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
     }
 
-    .sentence-card.playing {
+    .paragraph-block.playing {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(29, 95, 214, 0.12);
+      box-shadow: 0 0 0 3px rgba(29, 95, 214, 0.14);
     }
 
-    .sentence-header {
+    .paragraph-header {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 12px;
+      margin-bottom: 14px;
     }
 
-    .ko-line {
-      font-size: 1.2rem;
-      font-weight: 600;
-      color: #111827;
+    .paragraph-tag {
+      display: inline-block;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--accent-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .quote-box {
+      background: var(--quote-bg);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+
+    .ko-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .ko-sentence-row {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 6px;
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: #111827;
     }
 
     .token-btn {
       border: none;
       background: transparent;
-      padding: 2px 5px;
+      padding: 2px 6px;
       border-radius: 6px;
       font-size: inherit;
       font-weight: inherit;
@@ -201,70 +216,133 @@
       color: var(--primary);
     }
 
-    .speak-line-btn {
-      flex-shrink: 0;
-      padding: 6px 10px;
-      font-size: 0.85rem;
-    }
-
-    .pron-line {
+    .zh-quote {
       display: none;
-      margin-top: 6px;
-      font-size: 0.92rem;
-      color: var(--primary);
-    }
-
-    .show-pron .pron-line {
-      display: block;
-    }
-
-    .zh-line {
-      display: none;
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
       font-size: 0.98rem;
       color: #374151;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
     }
 
-    .show-zh .zh-line {
+    .show-zh .zh-quote {
       display: block;
     }
 
-    .vocab-section {
-      margin-top: 28px;
-      background: var(--card);
+    .study-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 760px) {
+      .study-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-box {
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 20px;
+      padding: 16px;
+      background: #fcfdff;
     }
 
-    .vocab-section h2 {
-      margin: 0 0 14px;
-      font-size: 1.15rem;
+    .panel-title {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .vocab-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    .grammar-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .grammar-item strong.pattern {
+      color: var(--primary-dark);
+    }
+
+    .grammar-desc {
+      font-size: 0.93rem;
+      color: #374151;
+      margin-top: 2px;
+    }
+
+    .grammar-example {
+      margin-top: 4px;
+      font-size: 0.92rem;
+      color: #1f2937;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-speak-btn {
+      padding: 2px 8px;
+      font-size: 0.8rem;
+      border-radius: 6px;
+    }
+
+    .vocab-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .vocab-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid #edf0f5;
+      font-size: 0.94rem;
     }
 
-    .vocab-item {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      background: #fafafa;
+    .vocab-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
     }
 
     .vocab-ko {
       font-weight: 700;
-      font-size: 1.05rem;
+      color: #111827;
+      cursor: pointer;
+    }
+
+    .vocab-ko:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .vocab-rom {
+      font-style: italic;
+      color: var(--muted);
+      font-size: 0.88rem;
     }
 
     .vocab-zh {
-      font-size: 0.9rem;
-      color: var(--muted);
+      color: #374151;
+    }
+
+    .hidden-study .study-grid {
+      display: none;
     }
   </style>
 </head>
@@ -277,16 +355,16 @@
     </nav>
 
     <header class="hero">
-      <h1 id="page-title">부대 내 고민 상담사｜部隊內的煩惱諮詢師</h1>
-      <p>韓語短文閱讀與聽力練習 (S3) · 點擊單字或段落按鈕即可聆聽韓語發音</p>
+      <h1>부대 내 고민 상담사｜部隊內的煩惱諮詢師</h1>
+      <p>韓語短文閱讀與文法・字彙整理 (S3) · 點擊韓文單字或朗讀按鈕即可聆聽發音</p>
     </header>
 
     <section class="toolbar" aria-label="播放與顯示控制">
       <div class="btn-group">
         <button type="button" id="btn-play-all" class="primary">🔊 朗讀全文</button>
         <button type="button" id="btn-stop">⏹ 停止</button>
-        <button type="button" id="btn-toggle-zh">顯示中文</button>
-        <button type="button" id="btn-toggle-pron">顯示連音標註</button>
+        <button type="button" id="btn-toggle-zh" class="active">隱藏中文</button>
+        <button type="button" id="btn-toggle-study">隱藏文法與字彙</button>
       </div>
 
       <label class="rate-control" for="rate-select">
@@ -300,289 +378,231 @@
       </label>
     </section>
 
-    <div id="status-banner" class="status-banner" role="alert"></div>
-
-    <main id="story-container" class="story-list" aria-live="polite"></main>
-
-    <section id="vocab-section" class="vocab-section" aria-label="關鍵詞彙">
-      <h2>重點詞彙</h2>
-      <div id="vocab-container" class="vocab-grid"></div>
-    </section>
+    <main id="sections-container" class="sections-stack show-zh" aria-live="polite"></main>
   </div>
 
   <script>
-    // 預設資料：若找不到外部 JSON，會自動使用這組資料，確保畫面不會空白
-    const FALLBACK_DATA = {
-      title: "부대 내 고민 상담사｜部隊內的煩惱諮詢師",
-      sentences: [
-        {
-          ko: "군 복무 중에는 새로운 환경 때문에 고민이 생기는 사람이 많습니다.",
-          pron: "[군 붕무 중에는 새로은 환꼉 때무네 고미니 생기는 사라미 만씀니다]",
-          zh: "在服兵役期間，因為新的環境而產生煩惱的人很多。"
-        },
-        {
-          ko: "이럴 때 부대 내 고민 상담사를 찾아가 이야기를 나누면 큰 도움이 됩니다.",
-          pron: "[이럴 때 부대 내 고미니 상단사를 차자가 이야길 나누면 큰 도우미 됨니다]",
-          zh: "這種時候去尋找部隊內的煩惱諮詢師聊聊天，會有很大的幫助。"
-        },
-        {
-          ko: "상담사는 비밀을 지켜 주면서 현실적인 조언을 건네줍니다.",
-          pron: "[상담사는 비미를 지켜 주면서 현실쩌긴 조어늘 건네줌니다]",
-          zh: "諮詢師會替你保守秘密，並給予切合實際的建議。"
-        }
-      ],
-      vocab: [
-        { ko: "군 복무", zh: "服兵役" },
-        { ko: "고민", zh: "煩惱、苦惱" },
-        { ko: "상담사", zh: "諮詢師、輔導員" },
-        { ko: "비밀을 지키다", zh: "保守秘密" },
-        { ko: "조언", zh: "建議、忠告" }
-      ]
-    };
+    const PARAGRAPHS_DATA = [
+      {
+        label: "第一段",
+        koLines: [
+          "부대에 적응하기 힘들어하는 김 일병(20)",
+          "그리고 아들을 면회하러 온 엄마 이은주(40)"
+        ],
+        zhTranslation: "（難以適應部隊的金一兵（20歲）以及前來探望兒子的媽媽李恩珠（40歲））",
+        grammar: [
+          {
+            pattern: "-기 힘들어하다（覺得……很辛苦／難以……）",
+            desc: "動詞名詞化後接 힘들어하다。",
+            exampleKo: "적응하기 힘들어하는",
+            exampleZh: "難以適應的"
+          },
+          {
+            pattern: "-(으)러 오다/가다（為了……而來／去）",
+            desc: "動詞詞幹接 -(으)러 表示移動目的。",
+            exampleKo: "면회하러 온",
+            exampleZh: "為了探望而來的"
+          }
+        ],
+        vocab: [
+          { ko: "부대", rom: "bu-dae", zh: "部隊" },
+          { ko: "적응하다", rom: "jeog-eung-ha-da", zh: "適應" },
+          { ko: "일병", rom: "il-byeong", zh: "一兵（軍階）" },
+          { ko: "면회하다", rom: "myeon-hoe-ha-da", zh: "探望、會面" }
+        ]
+      },
+      {
+        label: "第二段",
+        koLines: [
+          "과부였던 그녀는 음탕하기 짝이 없는 몸매와 미모로 단숨에 부대 내 수컷들의 관심을 샀다."
+        ],
+        zhTranslation: "（身為寡婦的她，憑藉極度挑逗撩人的身材與美貌，立刻吸引了部隊裡男性們的目光。）",
+        grammar: [
+          {
+            pattern: "명사 + -(이)었- + -던（曾是……的）",
+            desc: "過去狀態定語形，修飾後方名詞。",
+            exampleKo: "과부였던",
+            exampleZh: "曾是寡婦的"
+          },
+          {
+            pattern: "-기 짝이 없다（……到極點）",
+            desc: "形容詞名詞化後接 짝이 없다，強調程度極端。",
+            exampleKo: "음탕하기 짝이 없는",
+            exampleZh: "淫蕩到極點的"
+          },
+          {
+            pattern: "-(으)로（憑藉／以……）",
+            desc: "表示手段、依據或原因。",
+            exampleKo: "몸매와 미모로",
+            exampleZh: "憑藉身材與美貌"
+          }
+        ],
+        vocab: [
+          { ko: "과부", rom: "gwa-bu", zh: "寡婦" },
+          { ko: "몸매", rom: "mom-mae", zh: "身材" },
+          { ko: "미모", rom: "mi-mo", zh: "美貌" },
+          { ko: "단숨에", rom: "dan-su-me", zh: "一口氣地、一下子" },
+          { ko: "관심을 사다", rom: "gwan-si-meul sa-da", zh: "吸引關注、博得目光" }
+        ]
+      },
+      {
+        label: "第三段",
+        koLines: [
+          "이후 그녀와 마주친 간부들은, 본 직업이 초등학교 선생님이었던 은주에게 부대 내 고민 상담사로 활동하며- 아들을 포함한 병영 생활에 어려움을 겪는 병사들을 케어해보는 것이 어떠냐 권유한다."
+        ],
+        zhTranslation: "（之後與她碰面的幹部們，向本職是小學老師的恩珠提議，讓她擔任部隊內的煩惱諮詢師，試著照顧包括兒子在內、在軍營生活中遇到困難的士兵們，怎麼樣呢？）",
+        grammar: [
+          {
+            pattern: "-(으)ㄴ/는（定語形）",
+            desc: "將動詞轉為修飾後方名詞的定語。",
+            exampleKo: "마주친 / 겪는",
+            exampleZh: "碰面的 / 正在經歷的"
+          },
+          {
+            pattern: "-아/어 보다（試著……看看）",
+            desc: "接在動詞詞幹後表示嘗試某個動作。",
+            exampleKo: "케어해 보는",
+            exampleZh: "試著照顧的"
+          },
+          {
+            pattern: "-(으)ㄴ/는 것이 어떠냐（……怎麼樣呢？）",
+            desc: "用於提出建議或詢問意見。",
+            exampleKo: "케어해 보는 것이 어떠냐",
+            exampleZh: "試著照顧看看怎麼樣呢？"
+          }
+        ],
+        vocab: [
+          { ko: "이후", rom: "i-hu", zh: "之後" },
+          { ko: "마주치다", rom: "ma-ju-chi-da", zh: "碰面、迎面遇見" },
+          { ko: "간부", rom: "gan-bu", zh: "幹部" },
+          { ko: "본 직업", rom: "bon ji-geop", zh: "本職、原本的職業" },
+          { ko: "고민 상담사", rom: "go-min sang-dam-sa", zh: "煩惱諮詢師" },
+          { ko: "활동하다", rom: "hwal-dong-ha-da", zh: "活動、擔任／從事某角色" },
+          { ko: "병영 생활", rom: "byeong-yeong saeng-hwal", zh: "軍營生活" },
+          { ko: "어려움을 겪다", rom: "eo-ryeo-u-meul gyeok-da", zh: "遭遇困難、經歷難處" },
+          { ko: "케어하다", rom: "ke-eo-ha-da", zh: "照料、關懷" },
+          { ko: "권유하다", rom: "gwon-yu-ha-da", zh: "勸誘、提議" }
+        ]
+      },
+      {
+        label: "第四段",
+        koLines: [
+          "집에서 멀지 않은 거리였기에 일과가 끝난 뒤라면 긍정적으로 생각해보겠다는 은주."
+        ],
+        zhTranslation: "（因為距離家裡並不遠，恩珠表示如果是日間操課／勤務結束之後，她願意往正面方向考慮看看。）",
+        grammar: [
+          {
+            pattern: "-지 않다 + -(으)ㄴ（不……的）",
+            desc: "否定形接定語形修飾名詞。",
+            exampleKo: "멀지 않은",
+            exampleZh: "不遠的"
+          },
+          {
+            pattern: "-았/었- + 기에（因為是……／由於……）",
+            desc: "表示原因或背景說明。",
+            exampleKo: "거리였기에",
+            exampleZh: "因為是……的距離／路程"
+          },
+          {
+            pattern: "-(으)ㄴ/는 뒤라면（如果是……之後的話）",
+            desc: "表示假設條件下的後續時間點。",
+            exampleKo: "끝난 뒤라면",
+            exampleZh: "如果是結束之後的話"
+          },
+          {
+            pattern: "-아/어 보겠다는（說要考慮看看的）",
+            desc: "間接引述縮略定語（생각해 보겠다고 하는 的縮寫）。",
+            exampleKo: "생각해보겠다는 은주",
+            exampleZh: "說要考慮看看的恩珠"
+          }
+        ],
+        vocab: [
+          { ko: "거리", rom: "geo-ri", zh: "距離、路程" },
+          { ko: "일과", rom: "il-gwa", zh: "日課、日常作息／勤務" },
+          { ko: "끝나다", rom: "kkeut-na-da", zh: "結束" },
+          { ko: "긍정적으로", rom: "geung-jeong-jeog-eu-ro", zh: "正面地、積極地" }
+        ]
+      },
+      {
+        label: "第五段",
+        koLines: [
+          "이어서 출입 가능한 부대시설을 안내 받던 그녀는 부대에서 인사하러 온 간부들과 서로 인사하며 함께 술자리를 갖게 된다."
+        ],
+        zhTranslation: "（接著，在聽取可出入的部隊設施導覽時，她與前來致意的部隊幹部們互相問候，並一起參加了酒局。）",
+        grammar: [
+          {
+            pattern: "-던（過去持續／回想定語）",
+            desc: "表示過去正在進行或反覆經歷的動作。",
+            exampleKo: "안내 받던",
+            exampleZh: "正在接受引導／聽取說明的"
+          },
+          {
+            pattern: "-(으)러 오다（為了……而來）",
+            desc: "動詞詞幹接 -(으)러 表示移動目的。",
+            exampleKo: "인사하러 온",
+            exampleZh: "為了打招呼／致意而來的"
+          },
+          {
+            pattern: "-(으)며（一邊……一邊……／並……）",
+            desc: "連接兩個動作或狀態。",
+            exampleKo: "인사하며",
+            exampleZh: "互相問候並……"
+          },
+          {
+            pattern: "-게 되다（變得……／結果成了……）",
+            desc: "表示順著情勢或安排進入某種狀態。",
+            exampleKo: "갖게 된다",
+            exampleZh: "結果一起有了酒局／成了共飲酒局的局面"
+          }
+        ],
+        vocab: [
+          { ko: "이어서", rom: "i-eo-seo", zh: "接著、隨後" },
+          { ko: "출입하다", rom: "chur-ip-ha-da", zh: "出入、進出" },
+          { ko: "부대시설", rom: "bu-dae-si-seol", zh: "部隊設施" },
+          { ko: "안내 받다", rom: "an-nae bat-da", zh: "接受引導、聽取說明" },
+          { ko: "서로", rom: "seo-ro", zh: "互相、彼此" },
+          { ko: "술자리", rom: "sul-ja-ri", zh: "酒局、喝酒的場合" }
+        ]
+      }
+    ];
 
     const state = {
-      showZh: false,
-      showPron: false,
-      isPlayingAll: false,
-      currentIndex: -1,
-      data: FALLBACK_DATA
+      showZh: true,
+      showStudy: true,
+      isPlayingAll: false
     };
 
-    function showError(message) {
-      const banner = document.getElementById("status-banner");
-      if (!banner) return;
-      banner.textContent = message;
-      banner.style.display = "block";
-    }
-
-    function clearError() {
-      const banner = document.getElementById("status-banner");
-      if (!banner) return;
-      banner.textContent = "";
-      banner.style.display = "none";
-    }
-
     function getRate() {
-      const select = document.getElementById("rate-select");
-      const val = select ? parseFloat(select.value) : 0.9;
+      const sel = document.getElementById("rate-select");
+      const val = sel ? parseFloat(sel.value) : 0.9;
       return Number.isFinite(val) ? val : 0.9;
     }
 
     function stopSpeech() {
       state.isPlayingAll = false;
-      state.currentIndex = -1;
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
-      document.querySelectorAll(".sentence-card.playing").forEach((el) => {
+      document.querySelectorAll(".paragraph-block.playing").forEach((el) => {
         el.classList.remove("playing");
       });
     }
 
-    function speakText(text, options = {}) {
-      if (!("speechSynthesis" in window)) {
-        showError("目前瀏覽器不支援語音合成（Web Speech API），仍可正常閱讀文字與詞彙。");
+    function speakText(text, onEnd) {
+      if (!("speechSynthesis" in window) || !text || !text.trim()) {
+        if (typeof onEnd === "function") onEnd();
         return;
       }
-      const cleanText = (text || "").trim();
-      if (!cleanText) return;
-
       window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(cleanText);
+      const utter = new SpeechSynthesisUtterance(text.trim());
       utter.lang = "ko-KR";
       utter.rate = getRate();
-
-      if (typeof options.onStart === "function") utter.onstart = options.onStart;
-      if (typeof options.onEnd === "function") utter.onend = options.onEnd;
-      if (typeof options.onError === "function") utter.onerror = options.onError;
-
+      if (typeof onEnd === "function") {
+        utter.onend = onEnd;
+        utter.onerror = onEnd;
+      }
       window.speechSynthesis.speak(utter);
     }
 
-    function playSentenceAt(index) {
-      const sentences = state.data.sentences || [];
-      if (!state.isPlayingAll || index >= sentences.length) {
-        stopSpeech();
-        return;
-      }
-
-      state.currentIndex = index;
-      document.querySelectorAll(".sentence-card").forEach((card, i) => {
-        card.classList.toggle("playing", i === index);
-      });
-
-      const item = sentences[index];
-      speakText(item.ko, {
-        onEnd: () => {
-          if (state.isPlayingAll) {
-            playSentenceAt(index + 1);
-          }
-        },
-        onError: () => {
-          if (state.isPlayingAll) {
-            playSentenceAt(index + 1);
-          }
-        }
-      });
-    }
-
-    function renderStory() {
-      const container = document.getElementById("story-container");
-      const vocabContainer = document.getElementById("vocab-container");
-      if (!container) {
-        showError("找不到 #story-container 渲染容器，請檢查 HTML 結構。");
-        return;
-      }
-
-      container.innerHTML = "";
-      container.classList.toggle("show-zh", state.showZh);
-      container.classList.toggle("show-pron", state.showPron);
-
-      const sentences = Array.isArray(state.data.sentences) ? state.data.sentences : [];
-      if (sentences.length === 0) {
-        showError("目前短文資料為空（sentences 長度為 0）。");
-        return;
-      }
-
-      sentences.forEach((item, idx) => {
-        const card = document.createElement("article");
-        card.className = "sentence-card";
-        card.dataset.index = String(idx);
-
-        const header = document.createElement("div");
-        header.className = "sentence-header";
-
-        const koDiv = document.createElement("div");
-        koDiv.className = "ko-line";
-
-        const words = (item.ko || "").split(/\s+/).filter(Boolean);
-        words.forEach((word) => {
-          const wordBtn = document.createElement("button");
-          wordBtn.type = "button";
-          wordBtn.className = "token-btn";
-          wordBtn.textContent = word;
-          wordBtn.title = "點擊朗讀此單字/詞組";
-          wordBtn.addEventListener("click", () => {
-            stopSpeech();
-            speakText(word);
-          });
-          koDiv.appendChild(wordBtn);
-        });
-
-        const lineSpeakBtn = document.createElement("button");
-        lineSpeakBtn.type = "button";
-        lineSpeakBtn.className = "speak-line-btn";
-        lineSpeakBtn.textContent = "🔊 朗讀";
-        lineSpeakBtn.addEventListener("click", () => {
-          stopSpeech();
-          card.classList.add("playing");
-          speakText(item.ko, {
-            onEnd: () => card.classList.remove("playing"),
-            onError: () => card.classList.remove("playing")
-          });
-        });
-
-        header.appendChild(koDiv);
-        header.appendChild(lineSpeakBtn);
-        card.appendChild(header);
-
-        if (item.pron) {
-          const pronDiv = document.createElement("div");
-          pronDiv.className = "pron-line";
-          pronDiv.textContent = item.pron;
-          card.appendChild(pronDiv);
-        }
-
-        if (item.zh) {
-          const zhDiv = document.createElement("div");
-          zhDiv.className = "zh-line";
-          zhDiv.textContent = item.zh;
-          card.appendChild(zhDiv);
-        }
-
-        container.appendChild(card);
-      });
-
-      if (vocabContainer && Array.isArray(state.data.vocab)) {
-        vocabContainer.innerHTML = "";
-        state.data.vocab.forEach((v) => {
-          const box = document.createElement("div");
-          box.className = "vocab-item";
-          box.innerHTML = `<div class="vocab-ko">${v.ko}</div><div class="vocab-zh">${v.zh}</div>`;
-          box.style.cursor = "pointer";
-          box.addEventListener("click", () => {
-            stopSpeech();
-            speakText(v.ko);
-          });
-          vocabContainer.appendChild(box);
-        });
-      }
-    }
-
-    async function loadContent() {
-      clearError();
-      // 若同目錄有 mom.json，可自動載入；若不存在則無縫回退至 FALLBACK_DATA
-      try {
-        const res = await fetch("./mom.json", { cache: "no-store" });
-        if (res.ok) {
-          const json = await res.json();
-          if (json && Array.isArray(json.sentences) && json.sentences.length > 0) {
-            state.data = json;
-            if (json.title) {
-              const h1 = document.getElementById("page-title");
-              if (h1) h1.textContent = json.title;
-            }
-          }
-        }
-      } catch (_) {
-        // 靜態單檔模式或無外部 JSON 時使用內建資料
-      }
-      renderStory();
-    }
-
-    function bindEvents() {
-      const playAllBtn = document.getElementById("btn-play-all");
-      const stopBtn = document.getElementById("btn-stop");
-      const zhBtn = document.getElementById("btn-toggle-zh");
-      const pronBtn = document.getElementById("btn-toggle-pron");
-
-      if (playAllBtn) {
-        playAllBtn.addEventListener("click", () => {
-          stopSpeech();
-          state.isPlayingAll = true;
-          playSentenceAt(0);
-        });
-      }
-
-      if (stopBtn) {
-        stopBtn.addEventListener("click", stopSpeech);
-      }
-
-      if (zhBtn) {
-        zhBtn.addEventListener("click", () => {
-          state.showZh = !state.showZh;
-          zhBtn.classList.toggle("active", state.showZh);
-          zhBtn.textContent = state.showZh ? "隱藏中文" : "顯示中文";
-          const container = document.getElementById("story-container");
-          if (container) container.classList.toggle("show-zh", state.showZh);
-        });
-      }
-
-      if (pronBtn) {
-        pronBtn.addEventListener("click", () => {
-          state.showPron = !state.showPron;
-          pronBtn.classList.toggle("active", state.showPron);
-          pronBtn.textContent = state.showPron ? "隱藏連音標註" : "顯示連音標註";
-          const container = document.getElementById("story-container");
-          if (container) container.classList.toggle("show-pron", state.showPron);
-        });
-      }
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      bindEvents();
-      loadContent();
-    });
-  </script>
-</body>
-</html>
+    function playParagraphSequence(index) {
+      if (!state.isPlayingAll ||
