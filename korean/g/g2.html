@@ -353,7 +353,7 @@
 
     <header>
       <h1>📘 G2｜聖誕新聞核心文法解析</h1>
-      <p>整理自首爾明洞聖誕短新聞的 5 大高頻韓語文法：含收尾音／母音分支規則表、實際連音、例句與重要字彙發音</p>
+      <p>整理自首爾明洞聖誕短新聞的 5 大高頻韓語文法：含收尾音／母音分支規則表、實際發音、例句與重要字彙朗讀</p>
     </header>
 
     <div class="toolbar">
@@ -388,7 +388,7 @@
         examples: [
           {
             kr: "서울 명동이 크리스마스를 앞두고 조명을 켰습니다.",
-            liaison: "[서울 명동이 크리스마스를 압뚜고 조명을 켜씀니다.]",
+            liaison: "[서울 명동이 크리스마스를 압뚜고 조명을 켇씀니다.]",
             zh: "首爾明洞在聖誕節前夕點亮了燈飾。"
           },
           {
@@ -473,4 +473,176 @@
         headers: ["詞幹最後母音條件", "接續形態", "範例與說明"],
         rows: [
           ["母音為 ㅏ、ㅗ", "-아지다", "좋다（好）→ 좋아지다（變好）、많다 → 많아지다（變多）"],
-          ["母音為 ㅏ、ㅗ 以外", "-어지다
+          ["母音為 ㅏ、ㅗ 以外", "-어지다", "예쁘다（漂亮）→ 예뻐지다（變漂亮）、춥다 → 추워지다（變冷）"],
+          ["하다 結尾", "-해지다", "화려하다（華麗）→ 화려해지다（變得華麗）"]
+        ],
+        examples: [
+          {
+            kr: "연말이 되면서 거리가 아주 화려해졌습니다.",
+            liaison: "[연마리 되면서 거리가 아주 화려해져씀니다.]",
+            zh: "隨著年末到來，街道變得非常華麗。"
+          },
+          {
+            kr: "날씨가 추워졌지만 사람들이 많이 나왔어요.",
+            liaison: "[날씨가 추워젇찌만 사람드리 마니 나와써요.]",
+            zh: "天氣雖然變冷了，但還是有很多人出來。"
+          }
+        ],
+        vocabularies: [
+          { kr: "되다", pron: "[되다] / doe-da", zh: "成為、變成" },
+          { kr: "아주", pron: "[아주] / a-ju", zh: "非常、很" },
+          { kr: "날씨", pron: "[날씨] / nal-ssi", zh: "天氣" },
+          { kr: "춥다", pron: "[춥따] / chup-da", zh: "冷的" },
+          { kr: "나오다", pron: "[나오다] / na-o-da", zh: "出來、出現" }
+        ]
+      },
+      {
+        id: "G2-5",
+        title: "動詞／形容詞詞幹 + -기（名詞化）",
+        summary: "直接接在動詞或形容詞詞幹後方（不區分收尾音），將整個動作或狀態名詞化，方便接助詞（如 -를、-가）作受詞或主詞。",
+        headers: ["詞幹條件", "接續形態", "範例與說明"],
+        rows: [
+          ["所有動詞／形容詞詞幹（不區分收尾音）", "-기", "살아나다（復甦）→ 살아나기를 기대하다（期待復甦）"]
+        ],
+        examples: [
+          {
+            kr: "상인들은 올해 겨울 경기가 살아나기를 기대했습니다.",
+            liaison: "[상인드른 오래 겨울 경기가 사라나기를 기대해씀니다.]",
+            zh: "商家們期待今年冬季景氣能夠復甦。"
+          },
+          {
+            kr: "한국어 뉴스를 읽기가 점점 재미있어졌어요.",
+            liaison: "[한구거 뉴스를 일끼가 점점 재미이써져써요.]",
+            zh: "閱讀韓語新聞變得越來越有趣了。"
+          }
+        ],
+        vocabularies: [
+          { kr: "상인", pron: "[상인] / sang-in", zh: "商人、商家" },
+          { kr: "겨울", pron: "[겨울] / gyeo-ul", zh: "冬天、冬季" },
+          { kr: "경기", pron: "[경기] / gyeong-gi", zh: "景氣、經濟狀況" },
+          { kr: "살아나다", pron: "[사라나다] / sa-ra-na-da", zh: "復甦、活過來、重新振作" },
+          { kr: "기대하다", pron: "[기대하다] / gi-dae-ha-da", zh: "期待、盼望" },
+          { kr: "점점", pron: "[점점] / jeom-jeom", zh: "漸漸、越來越" }
+        ]
+      }
+    ];
+
+    const container = document.getElementById("grammarContainer");
+    const statusBar = document.getElementById("statusBar");
+    const toggleKrBtn = document.getElementById("toggleKrBtn");
+    let isKoreanOnly = false;
+
+    function renderGrammar(list) {
+      if (!list.length) {
+        container.innerHTML = `<div class="grammar-card">找不到符合關鍵字的文法項目，請嘗試其他搜尋詞。</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => `
+        <section class="grammar-card">
+          <div class="card-header">
+            <div>
+              <span class="grammar-badge">${item.id}</span>
+              <span class="grammar-title">${item.title}</span>
+            </div>
+          </div>
+
+          <p class="summary-text">${item.summary}</p>
+
+          <table class="rule-table">
+            <thead>
+              <tr>
+                ${item.headers.map(h => `<th>${h}</th>`).join("")}
+              </tr>
+            </thead>
+            <tbody>
+              ${item.rows.map(row => `
+                <tr>
+                  ${row.map(cell => `<td>${cell}</td>`).join("")}
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+
+          <div class="examples-box">
+            <div class="examples-title">實用例句與發音練習</div>
+            ${item.examples.map(ex => `
+              <div class="example-item">
+                <div>
+                  <div class="ex-kr">${ex.kr}</div>
+                  <div class="ex-liaison">發音：${ex.liaison}</div>
+                  <div class="ex-zh">${ex.zh}</div>
+                </div>
+                <button type="button" class="speak-btn" data-speak="${encodeURIComponent(ex.kr)}">🔊 朗讀</button>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="vocab-box">
+            <div class="vocab-title">重要字彙（點擊可聽發音）</div>
+            <div class="vocab-grid">
+              ${item.vocabularies.map(v => `
+                <button type="button" class="vocab-chip" data-speak="${encodeURIComponent(v.kr)}">
+                  <span>🔈</span>
+                  <span class="vocab-kr">${v.kr}</span>
+                  <span class="vocab-pron">${v.pron}</span>
+                  <span class="vocab-zh">（${v.zh}）</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+      `).join("");
+
+      container.querySelectorAll("[data-speak]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const text = decodeURIComponent(btn.getAttribute("data-speak") || "");
+          if (text) speakKorean(text);
+        });
+      });
+    }
+
+    function filterGrammar() {
+      const kw = document.getElementById("searchInput").value.trim().toLowerCase();
+      if (!kw) {
+        renderGrammar(grammarData);
+        return;
+      }
+      const filtered = grammarData.filter(item =>
+        item.id.toLowerCase().includes(kw) ||
+        item.title.toLowerCase().includes(kw) ||
+        item.summary.toLowerCase().includes(kw) ||
+        item.rows.some(r => r.some(c => c.toLowerCase().includes(kw))) ||
+        item.examples.some(ex => ex.kr.toLowerCase().includes(kw) || ex.zh.toLowerCase().includes(kw)) ||
+        item.vocabularies.some(v => v.kr.toLowerCase().includes(kw) || v.pron.toLowerCase().includes(kw) || v.zh.toLowerCase().includes(kw))
+      );
+      renderGrammar(filtered);
+    }
+
+    function toggleKoreanOnly() {
+      isKoreanOnly = !isKoreanOnly;
+      document.body.classList.toggle("korean-only", isKoreanOnly);
+      toggleKrBtn.classList.toggle("active", isKoreanOnly);
+      toggleKrBtn.textContent = isKoreanOnly ? "📚 顯示完整文法與翻譯" : "📖 例句只顯示韓文";
+    }
+
+    function speakKorean(text) {
+      if (!("speechSynthesis" in window)) {
+        statusBar.textContent = "目前瀏覽器不支援語音朗讀功能，請使用 Chrome、Edge 或 Safari。";
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "ko-KR";
+      utterance.rate = parseFloat(document.getElementById("rateSelect").value);
+      statusBar.textContent = `正在朗讀：${text}`;
+      utterance.onend = () => {
+        statusBar.textContent = "朗讀完成。";
+      };
+      window.speechSynthesis.speak(utterance);
+    }
+
+    renderGrammar(grammarData);
+  </script>
+</body>
+</html>
