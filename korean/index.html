@@ -18,9 +18,7 @@
       --border: #e2e8f0;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -31,25 +29,15 @@
       line-height: 1.7;
     }
 
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-    }
+    .container { max-width: 960px; margin: 0 auto; }
 
     .breadcrumb {
       font-size: 0.9rem;
       color: var(--text-muted);
       margin-bottom: 10px;
     }
-
-    .breadcrumb a {
-      color: var(--primary);
-      text-decoration: none;
-    }
-
-    .breadcrumb a:hover {
-      text-decoration: underline;
-    }
+    .breadcrumb a { color: var(--primary); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
 
     header {
       background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
@@ -59,17 +47,8 @@
       margin-bottom: 18px;
       box-shadow: 0 8px 20px rgba(30, 58, 138, 0.16);
     }
-
-    header h1 {
-      margin: 0 0 6px;
-      font-size: 1.7rem;
-    }
-
-    header p {
-      margin: 0;
-      color: #dbeafe;
-      font-size: 0.95rem;
-    }
+    header h1 { margin: 0 0 6px; font-size: 1.7rem; }
+    header p { margin: 0; color: #dbeafe; font-size: 0.95rem; }
 
     .filter-bar {
       display: flex;
@@ -83,7 +62,6 @@
       margin-bottom: 20px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
-
     .filter-btn {
       background: #ffffff;
       color: var(--primary-dark);
@@ -95,13 +73,11 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
-
     .filter-btn.active,
     .filter-btn:hover {
       background: var(--primary);
       color: #ffffff;
     }
-
     .search-input {
       flex: 1;
       min-width: 200px;
@@ -119,7 +95,6 @@
       margin-bottom: 18px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
-
     .cat-title {
       margin: 0 0 14px;
       font-size: 1.15rem;
@@ -127,7 +102,6 @@
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
     }
-
     .item-list {
       list-style: none;
       margin: 0;
@@ -136,7 +110,6 @@
       grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
       gap: 12px;
     }
-
     .item-card {
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -144,23 +117,17 @@
       background: #f8fafc;
       transition: all 0.15s ease;
     }
-
     .item-card:hover {
       background: var(--primary-light);
       border-color: var(--primary);
     }
-
     .item-card a {
       text-decoration: none;
       color: var(--text-main);
       font-weight: 700;
       display: block;
     }
-
-    .item-card a:hover {
-      color: var(--primary-dark);
-    }
-
+    .item-card a:hover { color: var(--primary-dark); }
     .item-path {
       display: block;
       font-size: 0.8rem;
@@ -172,9 +139,9 @@
 </head>
 <body>
   <div class="container">
-    <div class="breadcrumb">
+    <nav class="breadcrumb">
       <a href="../index.html">主頁</a> &gt; 韓語 (Korean)
-    </div>
+    </nav>
 
     <header>
       <h1>🇰🇷 韓語學習目錄 (Korean Hub)</h1>
@@ -187,7 +154,7 @@
       <button type="button" class="filter-btn" data-cat="g">文法 (G)</button>
       <button type="button" class="filter-btn" data-cat="p">句型與片語 (P)</button>
       <button type="button" class="filter-btn" data-cat="s">短文 (S)</button>
-      <input type="text" id="searchInput" class="search-input" placeholder="搜尋標題或檔名（例如：food、mom、s1、g2、meokda-20）...">
+      <input type="text" id="searchInput" class="search-input" placeholder="搜尋標題或檔名（例如：food、mom、wedding、s1、g2、meokda-20）...">
     </div>
 
     <main id="catalogContainer"></main>
@@ -213,7 +180,8 @@
         { title: "美食短文 (food.html)", path: "s/food.html" },
         { title: "부대 내 고민 상담사（部隊內的煩惱諮詢師）(mom.html)", path: "s/mom.html" },
         { title: "短文 1 (s1.html)", path: "s/s1.html" },
-        { title: "短文 2 (s2.html)", path: "s/s2.html" }
+        { title: "短文 2 (s2.html)", path: "s/s2.html" },
+        { title: "新婚初夜 (wedding.html)", path: "s/wedding.html" }
       ]
     };
 
@@ -236,8 +204,11 @@
 
       const html = cats.map(catKey => {
         const items = (catalogData[catKey] || []).filter(item =>
-          !q || item.title.toLowerCase().includes(q) || item.path.toLowerCase().includes(q)
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.path.toLowerCase().includes(q)
         );
+
         if (items.length === 0) return "";
 
         return `
