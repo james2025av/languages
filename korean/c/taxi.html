@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>搭乘計程車（택시 타기）| 韓語會話 (C)</title>
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --primary-light: #eff6ff;
+      --accent: #db2777;
+      --highlight-bg: #fef9c3;
+      --highlight-border: #eab308;
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 60px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Malgun Gothic", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+    .container { max-width: 920px; margin: 0 auto; }
+    .breadcrumb { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px; }
+    .breadcrumb a { color: var(--primary); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      padding: 24px 28px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(30, 58, 138, 0.16);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.7rem; }
+    header p { margin: 0; color: #dbeafe; font-size: 0.95rem; }
+    /* 控制工具列 */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin-bottom: 20px;
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
+    }
+    .btn-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-stop { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+    .btn-stop:hover { background: #e2e8f0; }
+    .btn-toggle { background: #ffffff; color: var(--primary); border: 1px solid var(--primary); }
+    .btn-toggle.active { background: var(--primary); color: #ffffff; }
+    .speed-box { display: flex; align-items: center; gap: 6px; font-size: 0.9rem; color: var(--text-muted); }
+    select { padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem; background: #ffffff; }
+    /* 主題分段標題 */
+    .topic-divider {
+      margin: 26px 0 12px;
+      padding: 8px 14px;
+      background: #e0e7ff;
+      color: #1e3a8a;
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: 8px;
+      border-left: 4px solid var(--primary);
+    }
+    /* 對話卡片 */
+    .dialogue-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+    /* 朗讀中特別顯示樣式 */
+    .dialogue-card.reading-active {
+      background-color: var(--highlight-bg);
+      border-color: var(--highlight-border);
+      box-shadow: 0 6px 18px rgba(234, 179, 8, 0.28);
+      transform: scale(1.01);
+    }
+    .reading-badge {
+      display: none;
+      background: #ca8a04;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-left: 8px;
+      animation: pulse 1.2s infinite;
+    }
+    .dialogue-card.reading-active .reading-badge { display: inline-block; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .speaker-tag { display: inline-flex; align-items: center; font-size: 0.88rem; font-weight: 700; padding: 3px 10px; border-radius: 6px; }
+    .speaker-minsu { background: #dbeafe; color: #1e40af; }
+    .speaker-jiyeon { background: #fce7f3; color: #9d174d; }
+    .single-speak-btn {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .single-speak-btn:hover { background: var(--primary); color: #ffffff; }
+    /* 韓文會話主句 */
+    .kr-line { font-size: 1.25rem; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+    /* 輔助解析區（只顯示會話模式時隱藏） */
+    .extra-details { margin-top: 8px; padding-top: 10px; border-top: 1px dashed #cbd5e1; }
+    body.dialogue-only .extra-details { display: none; }
+    .pron-row { font-size: 0.92rem; margin-bottom: 6px; display: flex; flex-wrap: wrap; gap: 14px; }
+    .liaison-text { color: var(--accent); font-weight: 600; }
+    .roman-text { color: #475569; }
+    .zh-line { font-size: 1.02rem; font-weight: 600; color: #1e293b; margin-bottom: 10px; }
+    .notes-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; font-size: 0.9rem; }
+    .grammar-row { margin-bottom: 8px; color: #334155; }
+    .note-label { font-weight: 700; color: var(--primary-dark); }
+    .vocab-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .vocab-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.86rem;
+      color: #0f172a;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .vocab-chip:hover { background: var(--primary-light); border-color: var(--primary); color: var(--primary-dark); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="../../index.html">主頁</a> &gt; <a href="../index.html">韓語 (Korean)</a> &gt; 會話 (C)
+    </div>
+    <header>
+      <h1>🚕 搭乘計程車（택시 타기）</h1>
+      <p>主題涵蓋：上車與目的地、車程與車資、乘車互動與路況、抵達下車與付款</p>
+    </header>
+
+    <!-- 控制列 -->
+    <div class="toolbar">
+      <div class="btn-group">
+        <button type="button" class="btn btn-primary" onclick="playAllDialogue()">🔊 朗讀全文（同步高亮段落）</button>
+        <button type="button" class="btn btn-stop" onclick="stopAllSpeech()">⏹ 停止朗讀</button>
+        <button type="button" id="modeToggleBtn" class="btn btn-toggle" onclick="toggleDialogueOnly()">📖 只顯示會話內容</button>
+      </div>
+      <div class="speed-box">
+        <label for="rateSelect">語速：</label>
+        <select id="rateSelect">
+          <option value="0.95" selected>正常 (0.95x)</option>
+          <option value="0.72">慢速跟讀 (0.72x)</option>
+        </select>
+      </div>
+    </div>
+
+    <main id="dialogueContainer"></main>
+  </div>
+
+  <script>
+    const dialogueData = [
+      // Part 1: Getting Into the Taxi & Destination
+      {
+        topic: "Part 1. 上車與目的地（Getting Into the Taxi & Destination）",
+        speaker: "기사님 (司機)",
+        speakerClass: "speaker-minsu",
+        kr: "안녕하세요. 어디로 가세요?",
+        liaison: "[안녕하세요. 어디로 가세요?]",
+        roman: "an-nyeong-ha-se-yo. eo-di-ro ga-se-yo?",
+        zh: "您好。請問要去哪裡？",
+        grammar: "方向助詞 -(으)로：名詞無收尾音或 ㄹ 尾音接 -로（어디로 往哪裡），有收尾音接 -으로。가세요 是 가다 的敬語問候／請求形。",
+        vocabs: [
+          { kr: "어디", zh: "哪裡" },
+          { kr: "가다", zh: "去" }
+        ]
+      },
+      {
+        speaker: "승객 (乘客)",
+        speakerClass: "speaker-jiyeon",
+        kr: "부산역으로 가 주세요.",
+        liaison: "[부사녀그로 가 주세요.]",
+        roman: "bu-san-yeo-geu-ro ga ju-se-yo.",
+        zh: "請開往釜山站。",
+        grammar: "부산역 連音作 [부사녀그로]。動詞詞幹接 -아/어 주세요 表示「請幫我做……」（가다 → 가 주세요 請開／請去）。",
+        vocabs: [
+          { kr: "부산역", zh: "釜山站" },
+          { kr: "-아/어 주세요", zh: "請幫我……" }
+        ]
+      },
+      {
+        speaker: "기사님 (司機)",
+        speakerClass: "speaker-minsu",
+        kr: "네, 부산역이요. 알겠습니다.",
+        liaison: "[네, 부사녀기요. 알껜씀니다.]",
+        roman: "ne, bu-san-yeo-gi-yo. al-get-sseum-ni-da.",
+        zh: "好的，釜山站。我知道了／明白了。",
+        grammar: "알다（知道）加上過去／確定語氣 -겠- 與正式敬語 -습니다，在口語中常作「我明白了／好的」的回應。",
+        vocabs: [
+          { kr: "알겠습니다", zh: "我知道了、明白了" }
+        ]
+      },
+      {
+        speaker: "승객 (乘客)",
+        speakerClass: "speaker-jiyeon",
+        kr: "기사님, 트렁크 좀 열어 주세요. 짐이 있어요.",
+        liaison: "[기사님, 트렁크 좀 여로 주세요. 지미 이써요.]",
+        roman: "gi-sa-nim, teu-reong-keu jom yeo-reo ju-se-yo. jim-i i-sseo-yo.",
+        zh: "司機先生，請幫我開一下後車廂。我有行李。",
+        grammar: "열다（打開）遇母音 -어 주세요 變成 열어 주세요。副詞 좀 放在祈使句中可讓語氣更自然、客氣，有「一下／稍微」之意。",
+        vocabs: [
+          { kr: "기사님", zh: "司機先生／師傅" },
+          { kr: "트렁크", zh: "後車廂、行李箱" },
+          { kr: "열다", zh: "打開" },
+          { kr: "짐", zh: "行李" }
+        ]
+      },
+      {
+        speaker: "기사님 (司機)",
+        speakerClass: "speaker-minsu",
+        kr: "네, 열었어요. 짐 넣으세요.",
+        liaison: "[네, 여로써요. 짐 너으세요.]",
+        roman: "ne, yeo-reo-sseo-yo. jim neo-eu-se-yo.",
+        zh: "好，打開了。請把行李放進去。",
+        grammar: "열었어요 是過去式「打開了」。넣다（放入）有收尾音 ㅎ，接 -으세요 時 ㅎ 脫落，連音作 [너으세요]。",
+        vocabs: [
+          { kr: "넣다", zh: "放入、放進" }
+        ]
+      },
+      {
+        speaker: "승객 (乘客)",
+        speakerClass: "speaker-jiyeon",
+        kr: "감사합니다.",
+        liaison: "[감삼함니다.]",
+        roman: "gam-sa-ham-ni-da.",
+        zh: "謝謝。",
+        grammar: "감사하다（感謝）的正式敬語形，用於對服務人員或長輩表示感謝。",
+        vocabs: [
+          { kr: "감사하다", zh: "感謝、謝謝" }
+        ]
+      },
+      {
+        speaker: "승객 (乘客)",
+        speakerClass: "speaker-jiyeon",
+        kr: "부산역까지 얼마나 걸려요?",
+        liaison: "[부사녀까지 얼마나 걸려요?]",
+        roman: "bu-san-yeok-kka-지 eol-ma-na geol-ryeo-yo?",
+        zh: "到釜山站大約要花多少時間？",
+        grammar: "助詞 -까지 表示終點「到……為止」。얼마나 詢問程度或時間長度；걸리다 表示「花費（時間）」。",
+        vocabs: [
+          { kr: "-까지", zh: "到……為止" },
+          { kr: "얼마나", zh: "多少、多麼" },
+          { kr: "걸리다", zh: "花費（時間）" }
+        ]
+      },
+      {
+        speaker: "기사님 (司機)",
+        speakerClass: "speaker-minsu",
+        kr: "한 이십 분쯤 걸려요.",
+        liaison: "[한 이십 뿐쯤 걸려요.]",
+        roman: "han i-sip bun-jjeum geol-ryeo-yo.",
+        zh: "大約要花二十分鐘左右。",
+        grammar: "名詞後接 -쯤 表示概數「左右／大約」（이십 분쯤 約二十分鐘）。한 放在數量前也可表「大約／差不多」。",
+        vocabs: [
+          { kr: "분", zh: "分鐘" },
+          { kr: "-쯤", zh: "大約、左右" }
+        ]
+      },
+      {
+        speaker: "승객 (乘客)",
+        speakerClass: "speaker-jiyeon",
+        kr: "요금은 얼마쯤 나와요?",
+        liaison: "[요그믄 얼머쯤 나와요?]",
+        roman: "yo-geu-meun eol-ma-jjeum na-wa-yo?",
+        zh: "車資大約多少錢？",
+        grammar: "얼마 詢問價格或金額；나오다 在此指計程表跳出的金額或花費「出來／約為」。",
+        vocabs: [
+          { kr: "요금", zh: "車資、費用" },
+          { kr: "얼마", zh: "多少（錢）" },
+          { kr: "나오다", zh: "出來、出現（金額）" }
+        ]
+      },
+      {
+        speaker: "기사님 (司機)",
+        speakerClass: "speaker-minsu",
+        kr: "만 오천 원쯤 나와요.",
+        liaison: "[만 오천 원쯤 나와요.]",
+        roman: "man o-cheon won-jjeum na-wa-yo.",
+        zh: "大約一萬五千韓元左右。",
+        grammar: "韓元金額使用漢字數詞搭配 원：만（10,000）+ 오천（5,000）= 만 오천 원（15,000 韓元）。",
+        vocabs: [
+          { kr: "만 오천 원", zh: "一萬五千韓元" },
+          { kr: "원", zh: "韓元" }
+        ]
+      },
+      {
+        speaker: "승객 (乘客)",
+        speakerClass: "speaker-jiyeon",
+        kr: "네, 알겠습니다.",
+        liaison: "[네, 알껜씀니다.]",
+        roman: "ne, al-get-sseum-ni-da.",
+        zh: "好的，我知道了。",
+        grammar: "表示聽懂並接受估算的時間與車資資訊。",
+        vocabs: [
+          { kr: "네", zh: "好的、是的" }
+        ]
+      },
+
+      // Part 2: During the Ride
+      {
+        topic: "Part 2. 乘車互動與路況（During the Ride）",
+        speaker: "기사님 (司機)",
+        speakerClass: "speaker-minsu",
+        kr: "에어컨 괜찮으세요?",
+        liaison: "[에어컨 괜차느세요?]",
+        roman: "e-eo-keon gwaen-cha-neu-se-yo?",
+        zh: "冷氣這樣還可以嗎？",
+        grammar: "괜찮다 加上主體敬語 -(으)세요，用來禮貌詢問對方的感受或狀況是否合適。",
+        vocabs: [
+          { kr: "에어컨", zh: "冷氣、空調" },
+          { kr: "괜찮다", zh: "可以、沒關係、合適" }
+        ]
+      },
+      {
+        speaker: "승객 (乘客)",
+        speakerClass: "speaker-jiyeon",
+        kr: "조금 추워요. 약하게 해 주세요.",
+        liaison: "[조금 추워요. 야카게 해 주세요.]",
+        roman: "jo-geum chu-wo-yo. yak-ha-ge 해 ju-se-yo.",
+        zh: "有點冷。請調弱一點。",
+        grammar: "ㅂ不規則：춥다 遇母音 -어요 變成 추워요。약하다（弱的）接 -게 變成副詞 약하게（弱地），搭配 해 주세요 表示「請調弱」。",
+        vocabs: [
+          { kr: "조금", zh: "一點、稍微" },
+          { kr: "춥다", zh: "冷" },
+          { kr: "약하다", zh: "弱的、微弱的" }
+        ]
+      },
+      {
+        speaker: "기사님 (司機)",
+        speakerClass: "speaker-minsu",
+        kr: "네, 알겠습니다.",
+        liaison: "[네, 알껜씀니다.]",
+        roman: "ne, al-get-sseum-ni-da.",
+        zh: "好的，我知道了。",
+        grammar: "表示收到調整冷氣強度的要求。",
+        vocabs: [
+          { kr: "알겠습니다", zh: "我知道了" }
+        ]
+      },
+      {
+        speaker: "승객 (乘客)",
+        speakerClass: "speaker-jiyeon",
+        kr: "기사님, 창문 좀 열어도 돼요?",
+        liaison: "[기사님, 창문 좀 여러도 돼요?]",
+        roman: "gi-sa-nim, chang-mun jom yeo-reo-do dwae-yo?",
+        zh: "司機先生，我可以開一下窗戶嗎？",
+        grammar: "許可表達 -아/어/여도 되다（可以……嗎？）：열다 變 열어 + -도 돼요，詢問是否允許開窗。",
+        vocabs: [
+          { kr: "창문", zh: "窗戶" },
+          { kr: "-아/어도 되다", zh: "可以……嗎" }
+        ]
+      },
+      {
+        speaker: "기사님 (司機)",
+        speakerClass: "speaker-minsu",
+        kr: "네, 열어도 돼요.",
+        liaison: "[네, 여러도 돼요.]",
+        roman: "ne, yeo-reo-do dwae-yo.",
+        zh: "可以，開窗也可以。",
+        grammar: "直接以 열어도 돼요 回應許可，表示同意乘客開窗。",
+        vocabs: [
+          { kr: "돼요", zh: "可以、行" }
+        ]
+      },
+      {
+        speaker: "승객 (乘客)",
+        speakerClass: "speaker-jiyeon",
+        kr: "감사합니다.",
+        liaison: "[감삼함니다.]",
+        roman: "gam-sa-ham-ni-da.",
+        zh: "謝謝。",
+        grammar: "對司機的同意表示禮貌感謝。",
+        vocabs: [
+          { kr: "감사합니다", zh: "謝謝" }
+        ]
+      },
+      {
+        speaker: "기사님 (司機)",
+        speakerClass: "speaker-minsu",
+        kr: "오늘 길이 좀 막히네요.",
+        liaison: "[오늘 기리 좀 마키네요.]",
+        roman: "o-neul gi-ri jom ma-ki-ne-yo.",
+        zh: "今天路況有點塞車呢。",
+        grammar: "막히다 在此指道路「堵塞、塞車」；感嘆語尾 -네요 用來表達當下觀察到的情況或感受。",
+        vocabs: [
+          { kr: "오늘", zh: "今天" },
+          { kr: "길", zh: "路、道路" },
+          { kr: "막히다", zh: "塞車、堵住" }
+        ]
+      },
+      {
+        speaker: "승객 (乘客)",
+        speakerClass: "speaker-jiyeon",
+        kr: "그래요? 저 약속이 있어서 좀 급해요.",
+        liaison: "[그래요? 저 약쏘기 이써서 좀 그패요.]",
+        roman: "geu-rae-yo? jeo yak-sso-gi i-sseo-seo jom geu-pae-yo.",
+        zh: "是嗎？我有約，所以有點趕。",
+        grammar: "-아/어서 表示原因或理由：약속이 있다 + -아서 變成 약속이 있어서（因為有約）。급하다 表示「急迫、趕時間」。",
+        vocabs: [
+          { kr: "약속", zh: "約定、有約" },
+          { kr: "급하다", zh: "急、趕時間" }
+        ]
+      },
+      {
+        speaker: "기사님 (司機)",
+        speakerClass: "speaker-minsu",
+        kr: "걱정하지 마세요. 다른 길로 갈게요.",
+        liaison: "[걱쩡하지 마세요. 다른 길로 갈께요.]",
+        roman: "geok-jjeong-ha-지 ma-se-yo. da-reun gil-로 gal-kke-yo.",
+        zh: "別擔心。我走別條路過去。",
+        grammar: "否定祈使 -지 마세요 表示「請不要……」（걱정하지 마세요 別擔心）。-ㄹ게요 表達說話者當下的承諾或打算（가다 → 갈게요 我會走……）。",
+        vocabs: [
+          { kr: "걱정하다", zh: "擔心" },
+          { kr: "다른", zh: "其他的、別的" },
+          { kr: "-ㄹ게요", zh: "我會……（承諾／打算）" }
+        ]
+      },
+      {
+        speaker: "승객 (乘客)",
+        speakerClass: "speaker-jiyeon",
+        kr: "네, 감사합니다.",
+        liaison: "[네, 감삼함니다.]",
+        roman: "ne, gam-sa-ham-ni-da.",
+        zh: "好的，謝謝您。",
+        grammar: "對司機願意改道幫忙趕時間表示感謝。",
+        vocabs: [
+          { kr: "감사합니다", zh: "謝謝" }
+        ]
+      },
+      {
+        speaker: "기사님 (司機)",
+        speakerClass: "speaker-minsu",
+        kr: "부산은 처음이세요?",
+        liaison: "[부사는 처으미세요?]",
+        roman: "bu-sa-neun cheo-eu-mi-se-yo?",
+        zh: "您是第一次來釜山嗎？",
+        grammar: "처음（第一次）加上主格／敬語 -이세요，詢問對方是否為初次造訪。",
+        vocabs: [
+          { kr: "처음", zh: "第一次" }
+        ]
+      },
+      {
+        speaker: "승객 (乘客)",
+        speakerClass: "speaker-jiyeon",
+        kr: "아니요, 여러 번 왔어요. 부산이 정말 좋아요.",
+        liaison: "[아니요, 여러 번 와써요. 부사니 정말 조아요.]",
+        roman: "a-ni-yo, yeo-reo beon wa-sseo-yo. bu-san-i jeong-mal jo-a-yo.",
+        zh: "不是，我來過好幾次了。我真的很喜歡釜山。",
+        grammar: "여러 번 表示「好幾次、多次」；오다 的過去式是 왔어요。좋다 在此表達「喜歡、覺得很好」。",
+        vocabs: [
+          { kr: "아니요", zh: "不是、沒有" },
+          { kr: "여러 번", zh: "好幾次" },
+          { kr: "정말", zh: "真的、非常" }
+        ]
+      },
+      {
+        speaker: "기사님 (司機)",
+        speakerClass: "speaker-minsu",
+        kr: "저도 좋아해요. 바다가 예쁘잖아요.",
+        liaison: "[저도 조아해요. 바다가 예쁘자나요.]",
+        roman: "jeo-do jo-a-hae-yo. ba-da-ga ye-ppeu-ja-na-yo.",
+        zh: "我也喜歡。因為海很漂亮嘛。",
+        grammar: "補助詞 -도 表示「也」（저도 我也）。-잖아요 用來提醒對方也知道或認同的理由，「……嘛／不是嗎」。",
+        vocabs: [
+          { kr: "바다", zh: "大海、海邊" },
+          { kr: "예쁘다", zh: "漂亮、美麗" },
+          { kr: "-잖아요", zh: "……嘛、不是嗎" }
+        ]
+      },
+
+      // Part 3: Arriving & Paying
+      {
+        topic: "Part 3. 抵達下車與付款（Arriving & Paying）",
+        speaker: "기사님 (司機)",
+        speakerClass: "speaker-minsu",
+        kr: "거의 다 왔어요. 어디에서 내려 드릴까요?",
+        liaison: "[거의 다 와써요. 어디어소 내려 드릴까요?]",
+        roman: "geo-ui da wa-sseo-yo. eo-di-e-seo nae-ryeo deu-ril-kka-yo?",
+        zh: "快到了。請問要在哪裡讓您下車？",
+        grammar: "내리다（下來）接 -아/어 드리다 表示「為對方做……（敬語）」，變成 내려 드리다；-(으)ㄹ까요? 表徵詢意見「要……嗎？」。",
+        vocabs: [
+          { kr: "거의", zh: "幾乎、快要" },
+          { kr: "다", zh: "都、完全" },
+          { kr: "내리다", zh: "下車、下來" }
+        ]
+      },
+      {
+        speaker: "승객 (乘客)",
+        speakerClass: "speaker-jiyeon",
+        kr: "저기 횡단보도 앞에서 세워 주세요.",
+        liaison: "[저기 횡단보도 아페서 세워 주세요.]",
+        roman: "jeo-gi hoeng-dan-bo-do a-pe-seo se-wo ju-se-yo.",
+        zh: "請在前面那個人行道前面停車。",
+        grammar: "세우다 表示「使停下、停車」，接 -어 주세요 表達請求「請停……」。앞에 表示「在……前面」。",
+        vocabs: [
+          { kr: "횡단보도", zh: "斑馬線、行人穿越道" },
+          { kr: "앞", zh: "前面" },
+          { kr: "세우다", zh: "停車、使停下" }
+        ]
+      },
+      {
+        speaker: "기사님 (司機)",
+        speakerClass: "speaker-minsu",
+        kr: "여기요?",
+        liaison: "[여기요?]",
+        roman: "yeo-gi-yo?",
+        zh: "這裡嗎？",
+        grammar: "代名詞 여기 加上禮貌語尾 -요，用於向乘客確認停車位置。",
+        vocabs: [
+          { kr: "여기", zh: "這裡" }
+        ]
+      },
+      {
+        speaker: "승객 (乘客)",
+        speakerClass: "speaker-jiyeon",
+        kr: "네, 거기요.",
+        liaison: "[네, 거기요.]",
+        roman: "ne, geo-gi-yo.",
+        zh: "對，就是那裡。",
+        grammar: "거기 指離說話者稍遠或對方所指的「那裡」，加 -요 保持禮貌語氣。",
+        vocabs: [
+          { kr: "거기", zh: "那裡" }
+        ]
+      },
+      {
+        speaker: "기사님 (司機)",
+        speakerClass: "speaker-minsu",
+        kr: "만 사천 원이에요.",
+        liaison: "[만 사천 원이에오.]",
+        roman: "man sa-cheon wo-ni-e-yo.",
+        zh: "是一萬四千韓元。",
+        grammar: "만 사천 원（14,000 韓元）尾音為 ㄷ/ㄴ/ㄹ/ㅁ 以外的 원，故接 -이에요（連音作 [워니에요]）。",
+        vocabs: [
+          { kr: "만 사천 원", zh: "一萬四千韓元" }
+        ]
+      },
+      {
+        speaker: "승객 (乘客)",
+        speakerClass: "speaker-jiyeon",
+        kr: "카드로 할게요.",
+        liaison: "[카드로 할께요.]",
+        roman: "ka-deu-로 hal-kke-yo.",
+        zh: "我用刷卡付。",
+        grammar: "카드（卡片／刷卡）接工具助詞 -로 表付款方式，搭配 하다 + -ㄹ게요 變成 할게요（我會用……結帳）。",
+        vocabs: [
+          { kr: "카드", zh: "信用卡、交通卡／刷卡" },
+          { kr: "하다", zh: "做、付（款）" }
+        ]
+      },
+      {
+        speaker: "기사님 (司機)",
+        speakerClass: "speaker-minsu",
+        kr: "네, 카드 여기에 대 주세요.",
+        liaison: "[네, 카드 여기에 대 주세요.]",
+        roman: "ne, ka-deu yeo-gi-e dae ju-se-yo.",
+        zh: "好的，請把卡片靠在這裡感應。",
+        grammar: "대다 在感應付款情境中指「靠上、感應、碰觸」，接 -어 주세요 表示禮貌引導。",
+        vocabs: [
+          { kr: "대다", zh: "靠上、碰觸、感應" }
+        ]
+      },
+      {
+        speaker: "승객 (乘客)",
+        speakerClass: "speaker-jiyeon",
+        kr: "영수증도 주세요.",
+        liaison: "[영수증도 주세요.]",
+        roman: "yeong-su-jeung-do ju-se-yo.",
+        zh: "也請給我收據。",
+        grammar: "영수증（收據）接 -도 表示「也」，뒤에 接 주세요 表示「請給我……」。",
+        vocabs: [
+          { kr: "영수증", zh: "收據" },
+          { kr: "주세요", zh: "請給我" }
+        ]
+      },
+      {
+        speaker: "기사님 (司機)",
+        speakerClass: "speaker-minsu",
+        kr: "여기 있습니다. 짐 내려 드릴게요.",
+        liaison: "[여기 읻씀니다. 짐 내려 드릴께요.]",
+        roman: "yeo-gi it-sseum-ni-da. jim nae-ryeo deu-ril-kke-yo.",
+        zh: "在這裡。我幫您把行李拿下來。",
+        grammar: "여기 있습니다 是遞交物品時的常用敬語；내려 드릴게요 表示「我會幫您拿下來」。",
+        vocabs: [
+          { kr: "여기 있습니다", zh: "在這裡、給您" },
+          { kr: "내려 드리다", zh: "幫（對方）拿下來" }
+        ]
+      },
+      {
+        speaker: "승객 (乘客)",
+        speakerClass: "speaker-jiyeon",
+        kr: "감사합니다. 안녕히 가세요!",
+        liaison: "[감삼함니다. 안녕히 가세요!]",
+        roman: "gam-sa-ham-ni-da. an-nyeong-hi ga-se-yo!",
+        zh: "謝謝您。祝您一路順風／再見！",
+        grammar: "對方離開或自己下車離去時，對正在移動或留在車上的人說 안녕히 가세요（請平安地走／再見）。",
+        vocabs: [
+          { kr: "안녕히 가세요", zh: "再見、一路順風（對離開者）" }
+        ]
+      },
+      {
+        speaker: "기사님 (司機)",
+        speakerClass: "speaker-minsu",
+        kr: "네, 조심해서 가세요.",
+        liaison: "[네, 조시매서 가세요.]",
+        roman: "ne, jo-sim-hae-seo ga-se-yo.",
+        zh: "好的，請小心慢走。",
+        grammar: "조심하다 接 -아서 變成 조심해서（小心地），搭配 가세요 叮嚀對方路上注意安全。",
+        vocabs:
