@@ -1,391 +1,273 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>韓文學習目錄 | Korean Study Index</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>韓語學習目錄｜Language Hub</title>
+  <link rel="stylesheet" href="../style.css">
   <style>
     :root {
-      --bg: #14161b;
-      --surface: #1d2028;
-      --surface-2: #262a34;
-      --border: #2f3441;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #fbbf24;
-      --accent-soft: rgba(251, 191, 36, 0.14);
-      --link: #93c5fd;
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --primary-light: #eff6ff;
+      --accent: #db2777;
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Noto Sans KR", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      height: 100vh;
-      overflow: hidden;
+      margin: 0;
+      padding: 24px 16px 60px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Malgun Gothic", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.7;
     }
 
-    .nav-header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex-shrink: 0;
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
     }
 
-    .header-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+    .breadcrumb {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
     }
 
-    .site-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .current-file-badge {
-      font-size: 0.8rem;
-      color: #d1d5db;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-left: 8px;
-    }
-
-    .open-direct {
-      font-size: 0.8rem;
-      color: var(--link);
+    .breadcrumb a {
+      color: var(--primary);
       text-decoration: none;
-      border: 1px solid #374151;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: #252934;
-      white-space: nowrap;
     }
 
-    .open-direct.disabled {
-      opacity: 0.45;
-      pointer-events: none;
+    .breadcrumb a:hover {
+      text-decoration: underline;
     }
 
-    .category-scroll {
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      padding: 24px 28px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(30, 58, 138, 0.16);
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.7rem;
+    }
+
+    header p {
+      margin: 0;
+      color: #dbeafe;
+      font-size: 0.95rem;
+    }
+
+    .filter-bar {
       display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
       align-items: center;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: thin;
-      cursor: grab;
-      user-select: none;
-      -webkit-overflow-scrolling: touch;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
 
-    .category-scroll:active { cursor: grabbing; }
-
-    .cat-btn {
-      flex-shrink: 0;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid #393f4d;
-      padding: 7px 14px;
-      border-radius: 999px;
+    .filter-btn {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      padding: 6px 13px;
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
-    .cat-btn:hover { border-color: var(--accent); }
-
-    .cat-btn.active {
-      background: var(--accent);
-      color: #14161b;
-      border-color: var(--accent);
-      font-weight: 700;
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
     }
 
-    .file-panel {
-      background: #181b22;
-      border-bottom: 1px solid var(--border);
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      overflow-x: auto;
-      flex-shrink: 0;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .file-label {
-      font-size: 0.8rem;
-      color: var(--muted);
-      white-space: nowrap;
-      margin-right: 4px;
-    }
-
-    .file-btn {
-      flex-shrink: 0;
-      background: var(--surface-2);
-      color: #e5e7eb;
-      border: 1px solid #353b49;
-      padding: 6px 12px;
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 7px 12px;
+      border: 1px solid #cbd5e1;
       border-radius: 8px;
-      font-size: 0.84rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
+      font-size: 0.9rem;
+    }
+
+    .cat-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .cat-title {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .item-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 12px;
+    }
+
+    .item-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 15px;
+      background: #f8fafc;
       transition: all 0.15s ease;
     }
 
-    .file-btn:hover {
-      border-color: var(--accent);
-      background: #2e3442;
+    .item-card:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
     }
 
-    .file-btn .file-path {
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .file-btn.active {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: var(--accent);
+    .item-card a {
+      text-decoration: none;
+      color: var(--text-main);
       font-weight: 700;
+      display: block;
     }
 
-    .file-btn.active .file-path {
-      color: var(--accent);
-      opacity: 0.88;
+    .item-card a:hover {
+      color: var(--primary-dark);
     }
 
-    .empty-tip {
-      font-size: 0.84rem;
-      color: var(--muted);
-      padding: 4px 0;
-    }
-
-    .reader-frame {
-      flex: 1;
-      width: 100%;
-      border: none;
-      background: var(--bg);
+    .item-path {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
   </style>
 </head>
 <body>
-  <header class="nav-header">
-    <div class="header-top">
-      <div>
-        <span class="site-title">🇰🇷 韓文學習目錄</span>
-        <span id="currentFileBadge" class="current-file-badge">s/s1.html</span>
-      </div>
-      <a id="direct-link" class="open-direct" href="s/s1.html" target="_blank" rel="noopener">在新視窗開啟此篇 ↗</a>
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">主頁</a> &gt; 韓語 (Korean)
     </div>
 
-    <div id="categoryScroll" class="category-scroll" aria-label="韓文學習分類">
-      <button type="button" class="cat-btn active" data-cat="s" onclick="selectCategory('s')">短文 (s)</button>
-      <button type="button" class="cat-btn" data-cat="g" onclick="selectCategory('g')">文法 (g)</button>
-      <button type="button" class="cat-btn" data-cat="p" onclick="selectCategory('p')">短句 (p)</button>
-      <button type="button" class="cat-btn" data-cat="c" onclick="selectCategory('c')">會話 (c)</button>
+    <header>
+      <h1>🇰🇷 韓語學習目錄 (Korean Hub)</h1>
+      <p>收錄短文精讀 (S)、文法解析 (G)、實用句型與片語 (P) 及情境會話 (C)</p>
+    </header>
+
+    <div class="filter-bar">
+      <button type="button" class="filter-btn active" data-cat="all">全部顯示</button>
+      <button type="button" class="filter-btn" data-cat="s">短文 (S)</button>
+      <button type="button" class="filter-btn" data-cat="g">文法 (G)</button>
+      <button type="button" class="filter-btn" data-cat="p">句型與片語 (P)</button>
+      <button type="button" class="filter-btn" data-cat="c">情境會話 (C)</button>
+      <input type="text" id="searchInput" class="search-input" placeholder="搜尋標題或檔名（例如：mom、상담사、공항）...">
     </div>
-  </header>
 
-  <div id="filePanel" class="file-panel" aria-label="分類檔案列表"></div>
-
-  <iframe id="lesson-frame" class="reader-frame" src="s/s1.html" title="韓文學習內容區"></iframe>
+    <main id="catalogContainer"></main>
+  </div>
 
   <script>
-    // 以 korean/index.html 所在目錄為基準的相對路徑（如 s/s1.html、s/wedding.html、g/g1.html、g/g2.html、p/p2.html、c/...）
     const catalogData = {
       s: [
-        { title: "한밤중의 온기（深夜的餘溫）", path: "s/s1.html" },
-        { title: "《冬天的早晨》", path: "s/s2.html" },
-        { title: "美食相關短文", path: "s/food.html" },
-        { title: "결혼 첫 밤 新婚初夜", path: "s/wedding.html" }
+        { title: "短文 1 (s1.html)", path: "s/s1.html" },
+        { title: "短文 2 (s2.html)", path: "s/s2.html" },
+        { title: "부대 내 고민 상담사（部隊內的煩惱諮詢師）", path: "s/mom.html" }
       ],
       g: [
-        { title: "G1｜韓語重點文法總整理", path: "g/g1.html" },
-        { title: "G2｜聖誕新聞核心文法解析", path: "g/g2.html" }
+        { title: "文法重點整理 (g1.html)", path: "g/g1.html" }
       ],
       p: [
-        { title: "韓文實用短句與連音文法大全", path: "p/all-phrases.html" },
-        { title: "韓文實用句型單元 1", path: "p/p1.html" },
-        { title: "韓語日常與情緒短句 26", path: "p/p2.html" },
-        { title: "먹다 相關短句 20", path: "p/meokda-20.html" }
+        { title: "實用句型 1 (p1.html)", path: "p/p1.html" },
+        { title: "全部片語總覽 (all-phrases.html)", path: "p/all-phrases.html" }
       ],
       c: [
-        { title: "機場實用韓文對話", path: "c/airport.html" },
-        { title: "初次見面（첫 만남）", path: "c/first-time.html" }
+        { title: "機場情境會話 (airport.html)", path: "c/airport.html" }
       ]
     };
 
-    const categoryNames = {
-      s: "短文 (s)",
-      g: "文法 (g)",
-      p: "短句 (p)",
-      c: "會話 (c)"
+    const categoryLabels = {
+      s: "📖 短文 (S)",
+      g: "🧩 文法 (G)",
+      p: "💬 句型與片語 (P)",
+      c: "✈️ 情境會話 (C)"
     };
 
-    let currentCategory = "s";
+    let activeCategory = "all";
+    let searchQuery = "";
 
-    function resolveLessonUrl(filePath) {
-      if (!filePath) return "";
-      const clean = filePath.replace(/^\.?\//, "");
-      return new URL(clean, window.location.href).href;
-    }
+    const catalogContainer = document.getElementById("catalogContainer");
+    const searchInput = document.getElementById("searchInput");
 
-    function showFrameMessage(title, detail) {
-      const frame = document.getElementById("lesson-frame");
-      frame.removeAttribute("src");
-      frame.srcdoc = `
-        <body style="background:#14161b;color:#9ca3af;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans TC',sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center;padding:20px;">
-          <div>
-            <p style="font-size:1rem;color:#f3f4f6;margin-bottom:8px;">${title}</p>
-            <p style="font-size:0.85rem;">${detail}</p>
-          </div>
-        </body>
-      `;
-    }
+    function renderCatalog() {
+      const q = searchQuery.trim().toLowerCase();
+      const cats = activeCategory === "all" ? Object.keys(catalogData) : [activeCategory];
 
-    function selectCategory(catKey, preferredPath = null) {
-      currentCategory = catKey;
-      document.querySelectorAll(".cat-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.cat === catKey);
-      });
-
-      const files = catalogData[catKey] || [];
-      renderFileList(files, preferredPath);
-
-      if (files.length > 0) {
-        const matchedIndex = preferredPath
-          ? files.findIndex((f) => f.path === preferredPath)
-          : 0;
-        const targetIndex = matchedIndex >= 0 ? matchedIndex : 0;
-        selectFile(files[targetIndex].path, targetIndex);
-      } else {
-        const directLink = document.getElementById("direct-link");
-        const badge = document.getElementById("currentFileBadge");
-        const catLabel = categoryNames[catKey] || catKey;
-
-        badge.textContent = `${catLabel}・尚無檔案`;
-        showFrameMessage(
-          `${catLabel} 目前尚無檔案`,
-          `建立 <code>korean/${catKey}/</code> 內的 HTML 檔案後，於 <code>catalogData.${catKey}</code> 加入即可點選顯示。`
+      const html = cats.map(catKey => {
+        const items = (catalogData[catKey] || []).filter(item =>
+          !q || item.title.toLowerCase().includes(q) || item.path.toLowerCase().includes(q)
         );
-        directLink.href = "#";
-        directLink.classList.add("disabled");
-      }
+        if (items.length === 0) return "";
+
+        return `
+          <section class="cat-section">
+            <h2 class="cat-title">${categoryLabels[catKey] || catKey.toUpperCase()}</h2>
+            <ul class="item-list">
+              ${items.map(item => `
+                <li class="item-card">
+                  <a href="${item.path}">${item.title}</a>
+                  <span class="item-path">${item.path}</span>
+                </li>
+              `).join("")}
+            </ul>
+          </section>
+        `;
+      }).join("");
+
+      catalogContainer.innerHTML = html || `<div class="cat-section"><p>找不到符合條件的學習項目。</p></div>`;
     }
 
-    function renderFileList(files, preferredPath = null) {
-      const panel = document.getElementById("filePanel");
-      panel.innerHTML = "";
-
-      const label = document.createElement("span");
-      label.className = "file-label";
-      label.textContent = "點選檔案：";
-      panel.appendChild(label);
-
-      if (!files.length) {
-        const tip = document.createElement("span");
-        tip.className = "empty-tip";
-        tip.textContent = "尚無可點選的檔案";
-        panel.appendChild(tip);
-        return;
-      }
-
-      const matchedIdx = preferredPath
-        ? files.findIndex((f) => f.path === preferredPath)
-        : 0;
-      const activeIdx = matchedIdx >= 0 ? matchedIdx : 0;
-
-      files.forEach((item, index) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "file-btn" + (index === activeIdx ? " active" : "");
-        btn.innerHTML = `<span>${item.title}</span><span class="file-path">(${item.path})</span>`;
-        btn.onclick = () => selectFile(item.path, index);
-        panel.appendChild(btn);
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.getAttribute("data-cat");
+        renderCatalog();
       });
-    }
+    });
 
-    async function selectFile(filePath, activeIndex) {
-      document.querySelectorAll(".file-btn").forEach((btn, idx) => {
-        btn.classList.toggle("active", idx === activeIndex);
-      });
+    searchInput.addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderCatalog();
+    });
 
-      const frame = document.getElementById("lesson-frame");
-      const directLink = document.getElementById("direct-link");
-      const badge = document.getElementById("currentFileBadge");
-      const resolvedUrl = resolveLessonUrl(filePath);
-
-      badge.textContent = filePath;
-      directLink.href = resolvedUrl;
-      directLink.classList.remove("disabled");
-
-      try {
-        const res = await fetch(resolvedUrl, { method: "HEAD" });
-        if (!res.ok) {
-          showFrameMessage(
-            `找不到檔案：${filePath}`,
-            `請確認 <code>korean/${filePath}</code> 已上傳至 GitHub，且檔名大小寫完全一致。`
-          );
-          return;
-        }
-      } catch (_) {
-        // 本機 file:// 開啟時略過 HEAD 檢查，直接載入 iframe
-      }
-
-      frame.removeAttribute("srcdoc");
-      frame.src = resolvedUrl;
-    }
-
-    (function enableDragScroll(el) {
-      let isDown = false;
-      let startX = 0;
-      let scrollLeft = 0;
-
-      el.addEventListener("mousedown", (e) => {
-        isDown = true;
-        startX = e.pageX - el.offsetLeft;
-        scrollLeft = el.scrollLeft;
-      });
-
-      window.addEventListener("mouseup", () => { isDown = false; });
-
-      el.addEventListener("mousemove", (e) => {
-        if (!isDown) return;
-        e.preventDefault();
-        const x = e.pageX - el.offsetLeft;
-        const walk = (x - startX) * 1.4;
-        el.scrollLeft = scrollLeft - walk;
-      });
-    })(document.getElementById("categoryScroll"));
-
-    const params = new URLSearchParams(window.location.search);
-    const initialFile = params.get("file");
-    const inferredCat = initialFile ? initialFile.split("/")[0] : null;
-    const initialCat = params.get("cat") || inferredCat;
-    const validCats = ["s", "g", "p", "c"];
-
-    selectCategory(
-      validCats.includes(initialCat) ? initialCat : "s",
-      initialFile
-    );
+    renderCatalog();
   </script>
 </body>
 </html>
