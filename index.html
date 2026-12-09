@@ -3,213 +3,380 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>韓語學習目錄｜Language Hub</title>
-  <link rel="stylesheet" href="../style.css" />
+  <title>多語系學習總覽｜Language Hub</title>
   <style>
     :root {
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --bg-page: #f4f6f9;
-      --bg-card: #ffffff;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --border: #e2e8f0;
+      --bg: #121418;
+      --surface: #1a1d24;
+      --surface-2: #222732;
+      --border: #2e3442;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --link-bg: #262c3a;
+      --link-hover: #2f3749;
     }
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      margin: 0;
-      padding: 28px 16px 64px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Noto Sans KR", "Noto Sans JP", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
       line-height: 1.65;
+      padding: 28px 16px 64px;
     }
 
     .container {
-      max-width: 960px;
+      max-width: 1040px;
       margin: 0 auto;
     }
 
-    .top-bar {
-      margin-bottom: 16px;
-    }
-
-    .back-link {
-      display: inline-block;
-      padding: 6px 12px;
-      border-radius: 8px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    .back-link:hover {
-      background: #eff6ff;
-      color: var(--primary-dark);
-    }
-
     header {
-      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
-      color: #ffffff;
-      padding: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 16px;
+      padding: 24px 28px;
       margin-bottom: 20px;
-      box-shadow: 0 8px 20px rgba(30, 58, 138, 0.15);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
 
     header h1 {
-      margin: 0 0 8px;
       font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 6px;
     }
 
     header p {
-      margin: 0;
-      color: #dbeafe;
+      color: var(--muted);
+      font-size: 0.96rem;
     }
 
-    .filter-bar {
+    .lang-tabs {
       display: flex;
-      gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 20px;
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
-    .filter-btn {
-      padding: 8px 14px;
-      border-radius: 999px;
+    .lang-btn {
+      background: var(--surface);
+      color: var(--text);
       border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--text-main);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #121418;
+      border-color: var(--accent);
+    }
+
+    .cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .cat-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
       font-weight: 600;
-      font-size: 0.9rem;
       cursor: pointer;
     }
 
-    .filter-btn.active,
-    .filter-btn:hover {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
+    .cat-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .lang-panel {
+      display: none;
+    }
+
+    .lang-panel.active {
+      display: block;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 16px;
     }
 
     .card {
-      background: var(--bg-card);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 20px;
     }
 
-    .card h2 {
-      margin: 0 0 12px;
-      font-size: 1.15rem;
+    .card.hidden {
+      display: none;
     }
 
-    .file-list {
+    .card h2 {
+      font-size: 1.1rem;
+      color: var(--accent);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lesson-list {
       list-style: none;
-      margin: 0;
-      padding: 0;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .file-list a {
+    .lesson-list a {
       display: block;
-      padding: 8px 12px;
+      padding: 9px 12px;
       border-radius: 8px;
-      background: #eff6ff;
-      color: var(--primary-dark);
+      background: var(--link-bg);
+      color: var(--text);
       text-decoration: none;
+      font-size: 0.94rem;
       font-weight: 600;
-      font-size: 0.92rem;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
     }
 
-    .file-list a:hover {
-      background: #dbeafe;
+    .lesson-list a:hover {
+      background: var(--link-hover);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hint-box {
+      margin-top: 24px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="top-bar">
-      <a href="../index.html" class="back-link">← 返回多語系總覽</a>
-    </div>
-
     <header>
-      <h1>🇰🇷 韓語學習目錄</h1>
-      <p>包含會話 (c)、文法 (g)、句型與詞彙 (p)、情境短文 (s) 共 14 份練習頁面</p>
+      <div class="badge">LANGUAGE HUB</div>
+      <h1>🌐 多語系學習總覽</h1>
+      <p>涵蓋韓文、日文、英文、西班牙文，依「文法 (g)、會話 (c)、短句 (p)、短文 (s)」四項分類整理。</p>
     </header>
 
-    <div class="filter-bar">
-      <button class="filter-btn active" onclick="filterSection('all', this)">全部 (14)</button>
-      <button class="filter-btn" onclick="filterSection('c', this)">會話 c/ (3)</button>
-      <button class="filter-btn" onclick="filterSection('g', this)">文法 g/ (2)</button>
-      <button class="filter-btn" onclick="filterSection('p', this)">句型詞彙 p/ (4)</button>
-      <button class="filter-btn" onclick="filterSection('s', this)">情境短文 s/ (5)</button>
+    <div class="lang-tabs" role="tablist" aria-label="語系切換">
+      <button type="button" class="lang-btn active" onclick="selectLang('korean', this)">🇰🇷 韓文</button>
+      <button type="button" class="lang-btn" onclick="selectLang('japanese', this)">🇯🇵 日文</button>
+      <button type="button" class="lang-btn" onclick="selectLang('english', this)">🇺🇸 英文</button>
+      <button type="button" class="lang-btn" onclick="selectLang('spanish', this)">🇪🇸 西班牙文</button>
     </div>
 
-    <main class="grid">
-      <section class="card" data-cat="c">
-        <h2>✈️ 會話專區 (c/)</h2>
-        <ul class="file-list">
-          <li><a href="c/airport.html">c/airport.html</a></li>
-          <li><a href="c/first-time.html">c/first-time.html</a></li>
-          <li><a href="c/taxi.html">c/taxi.html</a></li>
-        </ul>
-      </section>
+    <div class="cat-tabs" role="tablist" aria-label="分類篩選">
+      <button type="button" class="cat-btn active" onclick="selectCat('all', this)">全部四項</button>
+      <button type="button" class="cat-btn" onclick="selectCat('g', this)">文法</button>
+      <button type="button" class="cat-btn" onclick="selectCat('c', this)">會話</button>
+      <button type="button" class="cat-btn" onclick="selectCat('p', this)">短句</button>
+      <button type="button" class="cat-btn" onclick="selectCat('s', this)">短文</button>
+    </div>
 
-      <section class="card" data-cat="g">
-        <h2>📘 文法專區 (g/)</h2>
-        <ul class="file-list">
-          <li><a href="g/g1.html">g/g1.html</a></li>
-          <li><a href="g/g2.html">g/g2.html</a></li>
-        </ul>
-      </section>
+    <!-- 韓文 -->
+    <section id="panel-korean" class="lang-panel active">
+      <div class="grid">
+        <div class="card" data-cat="g">
+          <h2>文法</h2>
+          <ul class="lesson-list">
+            <li><a href="korean/g/g1.html">韓語基礎文法（一）</a></li>
+            <li><a href="korean/g/g2.html">韓語基礎文法（二）</a></li>
+          </ul>
+        </div>
+        <div class="card" data-cat="c">
+          <h2>會話</h2>
+          <ul class="lesson-list">
+            <li><a href="korean/c/airport.html">機場通關與搭機對話</a></li>
+            <li><a href="korean/c/first-time.html">初次見面自我介紹</a></li>
+            <li><a href="korean/c/taxi.html">搭乘計程車對話</a></li>
+          </ul>
+        </div>
+        <div class="card" data-cat="p">
+          <h2>短句</h2>
+          <ul class="lesson-list">
+            <li><a href="korean/p/all-phrases.html">常用實用短句總集</a></li>
+            <li><a href="korean/p/meokda-20.html">「먹다（吃）」延伸 20 句</a></li>
+            <li><a href="korean/p/p1.html">核心短句練習（一）</a></li>
+            <li><a href="korean/p/p2.html">核心短句練習（二）</a></li>
+          </ul>
+        </div>
+        <div class="card" data-cat="s">
+          <h2>短文</h2>
+          <ul class="lesson-list">
+            <li><a href="korean/s/s1.html">《深夜的餘溫》</a></li>
+            <li><a href="korean/s/s2.html">韓文情境短文（二）</a></li>
+            <li><a href="korean/s/food.html">《美食與餐桌時光》</a></li>
+            <li><a href="korean/s/mom.html">《媽媽的叮嚀》</a></li>
+            <li><a href="korean/s/wedding.html">《婚禮上的祝福》</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-      <section class="card" data-cat="p">
-        <h2>💬 句型與詞彙 (p/)</h2>
-        <ul class="file-list">
-          <li><a href="p/all-phrases.html">p/all-phrases.html</a></li>
-          <li><a href="p/meokda-20.html">p/meokda-20.html</a></li>
-          <li><a href="p/p1.html">p/p1.html</a></li>
-          <li><a href="p/p2.html">p/p2.html</a></li>
-        </ul>
-      </section>
+    <!-- 日文 -->
+    <section id="panel-japanese" class="lang-panel">
+      <div class="grid">
+        <div class="card" data-cat="g">
+          <h2>文法</h2>
+          <ul class="lesson-list">
+            <li><a href="japanese/g/g1.html">日語基礎文法重點</a></li>
+          </ul>
+        </div>
+        <div class="card" data-cat="c">
+          <h2>會話</h2>
+          <ul class="lesson-list">
+            <li><a href="japanese/c/c1.html">日常與旅遊日語會話</a></li>
+          </ul>
+        </div>
+        <div class="card" data-cat="p">
+          <h2>短句</h2>
+          <ul class="lesson-list">
+            <li><a href="japanese/p/p1.html">常用日語短句練習</a></li>
+          </ul>
+        </div>
+        <div class="card" data-cat="s">
+          <h2>短文</h2>
+          <ul class="lesson-list">
+            <li><a href="japanese/s/s1.html">日語情境短文精選</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-      <section class="card" data-cat="s">
-        <h2>📖 情境短文 (s/)</h2>
-        <ul class="file-list">
-          <li><a href="s/food.html">s/food.html</a></li>
-          <li><a href="s/mom.html">s/mom.html</a></li>
-          <li><a href="s/s1.html">s/s1.html</a></li>
-          <li><a href="s/s2.html">s/s2.html</a></li>
-          <li><a href="s/wedding.html">s/wedding.html</a></li>
-        </ul>
-      </section>
-    </main>
+    <!-- 英文 -->
+    <section id="panel-english" class="lang-panel">
+      <div class="grid">
+        <div class="card" data-cat="g">
+          <h2>文法</h2>
+          <ul class="lesson-list">
+            <li><a href="english/g/g1.html">英文核心文法整理</a></li>
+          </ul>
+        </div>
+        <div class="card" data-cat="c">
+          <h2>會話</h2>
+          <ul class="lesson-list">
+            <li><a href="english/c/c1.html">生活與旅遊英語會話</a></li>
+          </ul>
+        </div>
+        <div class="card" data-cat="p">
+          <h2>短句</h2>
+          <ul class="lesson-list">
+            <li><a href="english/p/p1.html">實用英語短句與表達</a></li>
+          </ul>
+        </div>
+        <div class="card" data-cat="s">
+          <h2>短文</h2>
+          <ul class="lesson-list">
+            <li><a href="english/s/s1.html">英文情境短文閱讀</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 西班牙文 -->
+    <section id="panel-spanish" class="lang-panel">
+      <div class="grid">
+        <div class="card" data-cat="g">
+          <h2>文法</h2>
+          <ul class="lesson-list">
+            <li><a href="spanish/g/g1.html">西班牙文文法重點</a></li>
+          </ul>
+        </div>
+        <div class="card" data-cat="c">
+          <h2>會話</h2>
+          <ul class="lesson-list">
+            <li><a href="spanish/c/c1.html">西班牙文日常會話</a></li>
+          </ul>
+        </div>
+        <div class="card" data-cat="p">
+          <h2>短句</h2>
+          <ul class="lesson-list">
+            <li><a href="spanish/p/p1.html">西班牙文常用短句</a></li>
+          </ul>
+        </div>
+        <div class="card" data-cat="s">
+          <h2>短文</h2>
+          <ul class="lesson-list">
+            <li><a href="spanish/s/s1.html">西班牙文情境短文</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="hint-box">
+      若點擊某個連結出現 404，代表儲存庫中尚未建立該對應路徑的 `.html` 檔案；建立檔案並推送後即可正常開啟。
+    </div>
   </div>
 
   <script>
-    function filterSection(category, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    let currentCat = 'all';
+
+    function selectLang(lang, btn) {
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
 
-      document.querySelectorAll('.card[data-cat]').forEach(card => {
-        const match = category === 'all' || card.dataset.cat === category;
-        card.style.display = match ? '' : 'none';
+      document.querySelectorAll('.lang-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === 'panel-' + lang);
+      });
+
+      applyCategoryFilter();
+    }
+
+    function selectCat(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyCategoryFilter();
+    }
+
+    function applyCategoryFilter() {
+      const activePanel = document.querySelector('.lang-panel.active');
+      if (!activePanel) return;
+
+      activePanel.querySelectorAll('.card[data-cat]').forEach(card => {
+        const show = currentCat === 'all' || card.dataset.cat === currentCat;
+        card.classList.toggle('hidden', !show);
       });
     }
   </script>
