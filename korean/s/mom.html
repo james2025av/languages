@@ -1,21 +1,21 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>부대 내 고민 상담사｜部隊內的煩惱諮詢師 | 韓語短文 (S3)</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>부대 내 고민 상담사｜Korean Story &amp; Study</title>
+  <link rel="stylesheet" href="../../style.css">
   <style>
     :root {
-      --primary: #1d5fd6;
-      --primary-dark: #1446a0;
-      --bg: #f5f7fb;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --highlight: #eef4ff;
-      --quote-bg: #f8fafc;
-      --accent-soft: #eff6ff;
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --primary-light: #eff6ff;
+      --accent: #db2777;
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
     }
 
     * {
@@ -24,22 +24,22 @@
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Noto Sans KR", sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      padding: 24px 16px 60px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Malgun Gothic", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
       line-height: 1.75;
     }
 
     .container {
-      max-width: 900px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 24px 16px 72px;
     }
 
     .breadcrumb {
       font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 16px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
     }
 
     .breadcrumb a {
@@ -51,558 +51,320 @@
       text-decoration: underline;
     }
 
-    .hero {
-      background: linear-gradient(135deg, #1d5fd6, #2563eb);
-      color: #fff;
-      border-radius: 14px;
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
       padding: 24px 28px;
-      margin-bottom: 16px;
-      box-shadow: 0 6px 20px rgba(29, 95, 214, 0.15);
+      border-radius: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(30, 58, 138, 0.16);
     }
 
-    .hero h1 {
-      margin: 0 0 8px;
-      font-size: 1.6rem;
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.7rem;
     }
 
-    .hero p {
+    header p {
       margin: 0;
+      color: #dbeafe;
       font-size: 0.95rem;
-      opacity: 0.94;
     }
 
     .toolbar {
-      background: var(--card);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px 18px;
+      padding: 12px 18px;
+      margin-bottom: 18px;
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    .controls-left {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 22px;
+      gap: 10px;
+      flex: 1;
     }
 
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    button {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      padding: 8px 14px;
+    .btn-action {
+      background: var(--primary);
+      color: #ffffff;
+      border: 1px solid var(--primary);
       border-radius: 8px;
-      font-size: 0.92rem;
+      padding: 7px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
-    button:hover {
-      background: var(--highlight);
-      border-color: var(--primary);
-    }
-
-    button.primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    button.primary:hover {
+    .btn-action:hover {
       background: var(--primary-dark);
     }
 
-    button.active {
-      background: var(--highlight);
-      color: var(--primary);
-      border-color: var(--primary);
+    .btn-toggle {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 0.88rem;
       font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
 
-    .rate-control {
+    .btn-toggle.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .speed-box {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       font-size: 0.9rem;
+      color: var(--text-muted);
     }
 
     select {
       padding: 6px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
       font-size: 0.9rem;
+      background: #ffffff;
     }
 
-    .sections-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .paragraph-block {
-      background: var(--card);
+    .para-card {
+      background: var(--bg-card);
       border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
       border-radius: 14px;
-      padding: 22px 24px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
 
-    .paragraph-block.playing {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(29, 95, 214, 0.14);
-    }
-
-    .paragraph-header {
+    .para-header {
       display: flex;
-      align-items: center;
+      flex-wrap: wrap;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .paragraph-tag {
+    .para-badge {
       display: inline-block;
-      font-size: 0.95rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      color: var(--primary);
-      background: var(--accent-soft);
-      padding: 4px 12px;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 3px 12px;
       border-radius: 999px;
     }
 
-    .quote-box {
-      background: var(--quote-bg);
-      border-left: 4px solid var(--primary);
-      border-radius: 0 10px 10px 0;
-      padding: 14px 18px;
-      margin-bottom: 18px;
-    }
-
-    .ko-lines {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .ko-sentence-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      font-size: 1.18rem;
-      font-weight: 600;
-      color: #111827;
-    }
-
-    .token-btn {
+    .speak-btn {
+      background: var(--primary);
+      color: #ffffff;
       border: none;
-      background: transparent;
-      padding: 2px 6px;
       border-radius: 6px;
-      font-size: inherit;
-      font-weight: inherit;
-      color: inherit;
+      padding: 5px 11px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
-    .token-btn:hover {
-      background: var(--highlight);
-      color: var(--primary);
+    .speak-btn:hover {
+      background: var(--primary-dark);
     }
 
-    .zh-quote {
-      display: none;
-      font-size: 0.98rem;
-      color: #374151;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
+    .text-block {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
     }
 
-    .show-zh .zh-quote {
-      display: block;
-    }
-
-    .study-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 18px;
-      margin-top: 10px;
-    }
-
-    @media (max-width: 760px) {
-      .study-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .panel-box {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      background: #fcfdff;
-    }
-
-    .panel-title {
-      margin: 0 0 12px;
-      font-size: 1rem;
+    .kr-text {
+      font-size: 1.12rem;
       font-weight: 700;
-      color: #111827;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      color: #0f172a;
+      white-space: pre-line;
+      margin-bottom: 8px;
+    }
+
+    .zh-text {
+      font-size: 0.96rem;
+      color: #334155;
+      white-space: pre-line;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 8px;
+    }
+
+    .section-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 12px 0 8px;
     }
 
     .grammar-list {
-      margin: 0;
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      margin: 0 0 14px;
+      padding-left: 20px;
+      font-size: 0.94rem;
+      color: #1e293b;
     }
 
-    .grammar-item strong.pattern {
-      color: var(--primary-dark);
-    }
-
-    .grammar-desc {
-      font-size: 0.93rem;
-      color: #374151;
-      margin-top: 2px;
-    }
-
-    .grammar-example {
-      margin-top: 4px;
-      font-size: 0.92rem;
-      color: #1f2937;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .mini-speak-btn {
-      padding: 2px 8px;
-      font-size: 0.8rem;
-      border-radius: 6px;
+    .grammar-list li {
+      margin-bottom: 6px;
     }
 
     .vocab-list {
-      list-style: none;
       margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .vocab-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      background: #fff;
-      border: 1px solid #edf0f5;
+      padding-left: 20px;
       font-size: 0.94rem;
+      color: #1e293b;
     }
 
-    .vocab-main {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 6px;
+    .vocab-list li {
+      margin-bottom: 5px;
     }
 
-    .vocab-ko {
+    .vocab-btn {
+      background: none;
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.92rem;
       font-weight: 700;
-      color: #111827;
+      color: #0f172a;
       cursor: pointer;
+      margin-right: 4px;
     }
 
-    .vocab-ko:hover {
-      color: var(--primary);
-      text-decoration: underline;
+    .vocab-btn:hover {
+      background-color: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
     }
 
     .vocab-rom {
-      font-style: italic;
-      color: var(--muted);
+      color: var(--accent);
+      font-weight: 600;
       font-size: 0.88rem;
     }
 
-    .vocab-zh {
-      color: #374151;
+    body.korean-only .zh-text,
+    body.korean-only .details-section {
+      display: none;
     }
 
-    .hidden-study .study-grid {
-      display: none;
+    .status-bar {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 10px;
     }
   </style>
 </head>
 <body>
-  <div class="container" id="app">
-    <nav class="breadcrumb" aria-label="麵包屑">
-      <a href="../../index.html">首頁</a> ›
-      <a href="../index.html">韓語學習</a> ›
-      <span>韓語短文 (S3)</span>
-    </nav>
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="../../index.html">主頁</a> &gt;
+      <a href="../index.html">韓語 (Korean)</a> &gt;
+      短文 (S)
+    </div>
 
-    <header class="hero">
-      <h1>부대 내 고민 상담사｜部隊內的煩惱諮詢師</h1>
-      <p>韓語短文閱讀與文法・字彙整理 (S3) · 點擊韓文單字或朗讀按鈕即可聆聽發音</p>
+    <header>
+      <h1>📖 韓語短文精讀（韓文・中文翻譯・文法・字彙）</h1>
+      <p>分段呈現韓文原文、中文翻譯、重點文法與單字發音朗讀</p>
     </header>
 
-    <section class="toolbar" aria-label="播放與顯示控制">
-      <div class="btn-group">
-        <button type="button" id="btn-play-all" class="primary">🔊 朗讀全文</button>
-        <button type="button" id="btn-stop">⏹ 停止</button>
-        <button type="button" id="btn-toggle-zh" class="active">隱藏中文</button>
-        <button type="button" id="btn-toggle-study">隱藏文法與字彙</button>
+    <div class="toolbar">
+      <div class="controls-left">
+        <button type="button" class="btn-action" onclick="speakAll()">🔊 朗讀全文</button>
+        <button type="button" class="btn-toggle" onclick="stopSpeech()">⏹ 停止</button>
+        <button type="button" id="toggleKrBtn" class="btn-toggle" onclick="toggleKoreanOnly()">👁️ 只顯示韓文</button>
       </div>
-
-      <label class="rate-control" for="rate-select">
-        語速：
-        <select id="rate-select">
-          <option value="0.75">0.75x (慢速)</option>
-          <option value="0.9" selected>0.9x (適中)</option>
-          <option value="1.0">1.0x (正常)</option>
-          <option value="1.15">1.15x (稍快)</option>
+      <div class="speed-box">
+        <label for="rateSelect">語速：</label>
+        <select id="rateSelect">
+          <option value="0.95" selected>正常 (0.95x)</option>
+          <option value="0.72">慢速 (0.72x)</option>
         </select>
-      </label>
-    </section>
+      </div>
+    </div>
 
-    <main id="sections-container" class="sections-stack show-zh" aria-live="polite"></main>
+    <main id="contentContainer"></main>
+    <div class="status-bar" id="statusBar">點擊各段「🔊 朗讀」或單字按鈕即可聆聽韓語發音。</div>
   </div>
 
   <script>
-    const PARAGRAPHS_DATA = [
+    const paragraphs = [
       {
         label: "第一段",
-        koLines: [
-          "부대에 적응하기 힘들어하는 김 일병(20)",
-          "그리고 아들을 면회하러 온 엄마 이은주(40)"
-        ],
-        zhTranslation: "（難以適應部隊的金一兵（20歲）以及前來探望兒子的媽媽李恩珠（40歲））",
+        korean: "부대에 적응하기 힘들어하는 김 일병(20)\n그리고 아들을 면회하러 온 엄마 이은주(40)",
+        translation: "難以適應部隊生活的金一兵（20歲）\n以及前來探望兒子的媽媽李恩珠（40歲）",
         grammar: [
-          {
-            pattern: "-기 힘들어하다（覺得……很辛苦／難以……）",
-            desc: "動詞名詞化後接 힘들어하다。",
-            exampleKo: "적응하기 힘들어하는",
-            exampleZh: "難以適應的"
-          },
-          {
-            pattern: "-(으)러 오다/가다（為了……而來／去）",
-            desc: "動詞詞幹接 -(으)러 表示移動目的。",
-            exampleKo: "면회하러 온",
-            exampleZh: "為了探望而來的"
-          }
+          "-기 힘들어하다：動詞名詞化後接 힘들어하다，表示「覺得……很辛苦／難以……」（적응하기 힘들어하는 難以適應的）。",
+          "-(으)러 오다/가다：動詞詞幹接 -(으)러 表移動目的（면회하러 온 為了探望而來的）。"
         ],
-        vocab: [
-          { ko: "부대", rom: "bu-dae", zh: "部隊" },
-          { ko: "적응하다", rom: "jeog-eung-ha-da", zh: "適應" },
-          { ko: "일병", rom: "il-byeong", zh: "一兵（軍階）" },
-          { ko: "면회하다", rom: "myeon-hoe-ha-da", zh: "探望、會面" }
+        vocabulary: [
+          { word: "부대", rom: "bu-dae", meaning: "部隊" },
+          { word: "적응하다", rom: "jeog-eung-ha-da", meaning: "適應" },
+          { word: "일병", rom: "il-byeong", meaning: "一兵（軍階）" },
+          { word: "면회하다", rom: "myeon-hoe-ha-da", meaning: "探望、會面" }
         ]
       },
       {
         label: "第二段",
-        koLines: [
-          "과부였던 그녀는 음탕하기 짝이 없는 몸매와 미모로 단숨에 부대 내 수컷들의 관심을 샀다."
-        ],
-        zhTranslation: "（身為寡婦的她，憑藉極度挑逗撩人的身材與美貌，立刻吸引了部隊裡男性們的目光。）",
+        korean: "과부였던 그녀는 음탕하기 짝이 없는 몸매와 미모로 단숨에 부대 내 수컷들의 관심을 샀다.",
+        translation: "身為寡婦的她，憑藉極度挑逗撩人的身材與美貌，立刻吸引了部隊裡男性們的目光。",
         grammar: [
-          {
-            pattern: "명사 + -(이)었- + -던（曾是……的）",
-            desc: "過去狀態定語形，修飾後方名詞。",
-            exampleKo: "과부였던",
-            exampleZh: "曾是寡婦的"
-          },
-          {
-            pattern: "-기 짝이 없다（……到極點）",
-            desc: "形容詞名詞化後接 짝이 없다，強調程度極端。",
-            exampleKo: "음탕하기 짝이 없는",
-            exampleZh: "淫蕩到極點的"
-          },
-          {
-            pattern: "-(으)로（憑藉／以……）",
-            desc: "表示手段、依據或原因。",
-            exampleKo: "몸매와 미모로",
-            exampleZh: "憑藉身材與美貌"
-          }
+          "명사 + -(이)었- + -던：過去狀態定語形，表示「曾是……的」（과부였던 曾是寡婦的）。",
+          "-기 짝이 없다：形容詞名詞化後接 짝이 없다，強調程度極端（음탕하기 짝이 없는 淫蕩到極點的）。",
+          "-(으)로：表示手段、憑藉或原因（몸매와 미모로 憑藉身材與美貌）。"
         ],
-        vocab: [
-          { ko: "과부", rom: "gwa-bu", zh: "寡婦" },
-          { ko: "몸매", rom: "mom-mae", zh: "身材" },
-          { ko: "미모", rom: "mi-mo", zh: "美貌" },
-          { ko: "단숨에", rom: "dan-su-me", zh: "一口氣地、一下子" },
-          { ko: "관심을 사다", rom: "gwan-si-meul sa-da", zh: "吸引關注、博得目光" }
+        vocabulary: [
+          { word: "과부", rom: "gwa-bu", meaning: "寡婦" },
+          { word: "몸매", rom: "mom-mae", meaning: "身材" },
+          { word: "미모", rom: "mi-mo", meaning: "美貌" },
+          { word: "단숨에", rom: "dan-su-me", meaning: "一口氣地、一下子" },
+          { word: "관심을 사다", rom: "gwan-si-meul sa-da", meaning: "吸引關注、博得目光" }
         ]
       },
       {
         label: "第三段",
-        koLines: [
-          "이후 그녀와 마주친 간부들은, 본 직업이 초등학교 선생님이었던 은주에게 부대 내 고민 상담사로 활동하며- 아들을 포함한 병영 생활에 어려움을 겪는 병사들을 케어해보는 것이 어떠냐 권유한다."
-        ],
-        zhTranslation: "（之後與她碰面的幹部們，向本職是小學老師的恩珠提議，讓她擔任部隊內的煩惱諮詢師，試著照顧包括兒子在內、在軍營生活中遇到困難的士兵們，怎麼樣呢？）",
+        korean: "이후 그녀와 마주친 간부들은, 본 직업이 초등학교 선생님이었던 은주에게 부대 내 고민 상담사로 활동하며- 아들을 포함한 병영 생활에 어려움을 겪는 병사들을 케어해보는 것이 어떠냐 권유한다.",
+        translation: "之後與她碰面的幹部們，向本職是小學老師的恩珠提議，讓她擔任部隊內的煩惱諮詢師，試著照顧包括兒子在內、在軍營生活中遇到困難的士兵們，怎麼樣呢？",
         grammar: [
-          {
-            pattern: "-(으)ㄴ/는（定語形）",
-            desc: "將動詞轉為修飾後方名詞的定語。",
-            exampleKo: "마주친 / 겪는",
-            exampleZh: "碰面的 / 正在經歷的"
-          },
-          {
-            pattern: "-아/어 보다（試著……看看）",
-            desc: "接在動詞詞幹後表示嘗試某個動作。",
-            exampleKo: "케어해 보는",
-            exampleZh: "試著照顧的"
-          },
-          {
-            pattern: "-(으)ㄴ/는 것이 어떠냐（……怎麼樣呢？）",
-            desc: "用於提出建議或詢問意見。",
-            exampleKo: "케어해 보는 것이 어떠냐",
-            exampleZh: "試著照顧看看怎麼樣呢？"
-          }
+          "-(으)ㄴ/는（定語形）：修飾後方名詞（마주친 碰面的；겪는 正在經歷的）。",
+          "-아/어 보다：接在動詞後表示「試著……看看」（케어해 보는 試著照顧的）。",
+          "-(으)ㄴ/는 것이 어떠냐：表示「……怎麼樣呢？」的提議／反問語氣。"
         ],
-        vocab: [
-          { ko: "이후", rom: "i-hu", zh: "之後" },
-          { ko: "마주치다", rom: "ma-ju-chi-da", zh: "碰面、迎面遇見" },
-          { ko: "간부", rom: "gan-bu", zh: "幹部" },
-          { ko: "본 직업", rom: "bon ji-geop", zh: "本職、原本的職業" },
-          { ko: "고민 상담사", rom: "go-min sang-dam-sa", zh: "煩惱諮詢師" },
-          { ko: "활동하다", rom: "hwal-dong-ha-da", zh: "活動、擔任／從事某角色" },
-          { ko: "병영 생활", rom: "byeong-yeong saeng-hwal", zh: "軍營生活" },
-          { ko: "어려움을 겪다", rom: "eo-ryeo-u-meul gyeok-da", zh: "遭遇困難、經歷難處" },
-          { ko: "케어하다", rom: "ke-eo-ha-da", zh: "照料、關懷" },
-          { ko: "권유하다", rom: "gwon-yu-ha-da", zh: "勸誘、提議" }
-        ]
-      },
-      {
-        label: "第四段",
-        koLines: [
-          "집에서 멀지 않은 거리였기에 일과가 끝난 뒤라면 긍정적으로 생각해보겠다는 은주."
-        ],
-        zhTranslation: "（因為距離家裡並不遠，恩珠表示如果是日間操課／勤務結束之後，她願意往正面方向考慮看看。）",
-        grammar: [
-          {
-            pattern: "-지 않다 + -(으)ㄴ（不……的）",
-            desc: "否定形接定語形修飾名詞。",
-            exampleKo: "멀지 않은",
-            exampleZh: "不遠的"
-          },
-          {
-            pattern: "-았/었- + 기에（因為是……／由於……）",
-            desc: "表示原因或背景說明。",
-            exampleKo: "거리였기에",
-            exampleZh: "因為是……的距離／路程"
-          },
-          {
-            pattern: "-(으)ㄴ/는 뒤라면（如果是……之後的話）",
-            desc: "表示假設條件下的後續時間點。",
-            exampleKo: "끝난 뒤라면",
-            exampleZh: "如果是結束之後的話"
-          },
-          {
-            pattern: "-아/어 보겠다는（說要考慮看看的）",
-            desc: "間接引述縮略定語（생각해 보겠다고 하는 的縮寫）。",
-            exampleKo: "생각해보겠다는 은주",
-            exampleZh: "說要考慮看看的恩珠"
-          }
-        ],
-        vocab: [
-          { ko: "거리", rom: "geo-ri", zh: "距離、路程" },
-          { ko: "일과", rom: "il-gwa", zh: "日課、日常作息／勤務" },
-          { ko: "끝나다", rom: "kkeut-na-da", zh: "結束" },
-          { ko: "긍정적으로", rom: "geung-jeong-jeog-eu-ro", zh: "正面地、積極地" }
-        ]
-      },
-      {
-        label: "第五段",
-        koLines: [
-          "이어서 출입 가능한 부대시설을 안내 받던 그녀는 부대에서 인사하러 온 간부들과 서로 인사하며 함께 술자리를 갖게 된다."
-        ],
-        zhTranslation: "（接著，在聽取可出入的部隊設施導覽時，她與前來致意的部隊幹部們互相問候，並一起參加了酒局。）",
-        grammar: [
-          {
-            pattern: "-던（過去持續／回想定語）",
-            desc: "表示過去正在進行或反覆經歷的動作。",
-            exampleKo: "안내 받던",
-            exampleZh: "正在接受引導／聽取說明的"
-          },
-          {
-            pattern: "-(으)러 오다（為了……而來）",
-            desc: "動詞詞幹接 -(으)러 表示移動目的。",
-            exampleKo: "인사하러 온",
-            exampleZh: "為了打招呼／致意而來的"
-          },
-          {
-            pattern: "-(으)며（一邊……一邊……／並……）",
-            desc: "連接兩個動作或狀態。",
-            exampleKo: "인사하며",
-            exampleZh: "互相問候並……"
-          },
-          {
-            pattern: "-게 되다（變得……／結果成了……）",
-            desc: "表示順著情勢或安排進入某種狀態。",
-            exampleKo: "갖게 된다",
-            exampleZh: "結果一起有了酒局／成了共飲酒局的局面"
-          }
-        ],
-        vocab: [
-          { ko: "이어서", rom: "i-eo-seo", zh: "接著、隨後" },
-          { ko: "출입하다", rom: "chur-ip-ha-da", zh: "出入、進出" },
-          { ko: "부대시설", rom: "bu-dae-si-seol", zh: "部隊設施" },
-          { ko: "안내 받다", rom: "an-nae bat-da", zh: "接受引導、聽取說明" },
-          { ko: "서로", rom: "seo-ro", zh: "互相、彼此" },
-          { ko: "술자리", rom: "sul-ja-ri", zh: "酒局、喝酒的場合" }
-        ]
-      }
-    ];
-
-    const state = {
-      showZh: true,
-      showStudy: true,
-      isPlayingAll: false
-    };
-
-    function getRate() {
-      const sel = document.getElementById("rate-select");
-      const val = sel ? parseFloat(sel.value) : 0.9;
-      return Number.isFinite(val) ? val : 0.9;
-    }
-
-    function stopSpeech() {
-      state.isPlayingAll = false;
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
-      document.querySelectorAll(".paragraph-block.playing").forEach((el) => {
-        el.classList.remove("playing");
-      });
-    }
-
-    function speakText(text, onEnd) {
-      if (!("speechSynthesis" in window) || !text || !text.trim()) {
-        if (typeof onEnd === "function") onEnd();
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text.trim());
-      utter.lang = "ko-KR";
-      utter.rate = getRate();
-      if (typeof onEnd === "function") {
-        utter.onend = onEnd;
-        utter.onerror = onEnd;
-      }
-      window.speechSynthesis.speak(utter);
-    }
-
-    function playParagraphSequence(index) {
-      if (!state.isPlayingAll ||
+        vocabulary: [
+          { word: "이후", rom: "i-hu", meaning: "之後" },
+          { word: "마주치다", rom: "ma-ju-chi-da", meaning: "碰面、迎面遇見" },
+          { word: "간부", rom: "gan-bu", meaning: "幹部" },
+          { word: "본 직업", rom: "bon ji-geop", meaning: "本職、原本的職業" },
+          { word: "고민 상담사", rom: "go-min sang-dam-sa", meaning: "煩惱諮詢師" },
+          { word: "활동하다", rom: "hwal-dong-ha-da", meaning: "活動、擔任／從事某角色" },
+          { word: "병영 생활", rom: "byeong-yeong saeng-hwal", meaning: "軍營生活" },
+          { word: "어려움을 겪다", rom: "eo-ryeo-u-meul gyeok-da", meaning: "遭遇困難、經歷難處" },
+          { word: "케어하다", rom: "ke-eo-ha-da", meaning: "照料、關懷" },
+          { word: "권유하다", rom: "gwon-yu-ha-
