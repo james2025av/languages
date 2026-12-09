@@ -213,6 +213,7 @@
       border: 1px solid #e2e8f0;
       border-radius: 10px;
       padding: 12px 16px;
+      margin-bottom: 14px;
     }
 
     .examples-title {
@@ -253,10 +254,68 @@
       color: #334155;
     }
 
+    .vocab-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
+
+    .vocab-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    .vocab-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .vocab-chip {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.88rem;
+      color: #0f172a;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+
+    .vocab-chip:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .vocab-kr {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .vocab-pron {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.83rem;
+    }
+
+    .vocab-zh {
+      color: #334155;
+    }
+
     body.korean-only .ex-liaison,
     body.korean-only .ex-zh,
     body.korean-only .summary-text,
-    body.korean-only .rule-table {
+    body.korean-only .rule-table,
+    body.korean-only .vocab-box {
       display: none;
     }
 
@@ -294,12 +353,12 @@
 
     <header>
       <h1>📘 G2｜聖誕新聞核心文法解析</h1>
-      <p>整理自首爾明洞聖誕短新聞的 5 大高頻韓語文法：含收尾音／母音分支規則表、實際連音與例句發音</p>
+      <p>整理自首爾明洞聖誕短新聞的 5 大高頻韓語文法：含收尾音／母音分支規則表、實際連音、例句與重要字彙發音</p>
     </header>
 
     <div class="toolbar">
       <div class="controls-left">
-        <input type="search" id="searchInput" class="search-input" placeholder="搜尋文法、規則或例句…" oninput="filterGrammar()">
+        <input type="search" id="searchInput" class="search-input" placeholder="搜尋文法、規則、例句或字彙…" oninput="filterGrammar()">
         <button type="button" id="toggleKrBtn" class="btn-toggle" onclick="toggleKoreanOnly()">📖 例句只顯示韓文</button>
       </div>
       <div class="speed-box">
@@ -312,7 +371,7 @@
     </div>
 
     <main id="grammarContainer"></main>
-    <div class="status-bar" id="statusBar">點擊各例句右側「🔊 朗讀」可聆聽韓語發音。</div>
+    <div class="status-bar" id="statusBar">點擊各例句或字彙晶片即可聆聽韓語發音。</div>
   </div>
 
   <script>
@@ -337,6 +396,14 @@
             liaison: "[크리스마스를 압뚜고 선무를 사써요.]",
             zh: "在聖誕節前夕買了禮物。"
           }
+        ],
+        vocabularies: [
+          { kr: "앞두다", pron: "[압뚜다] / ap-du-da", zh: "面臨、在……之前、迎接" },
+          { kr: "크리스마스", pron: "[크리스마스] / keu-ri-seu-ma-seu", zh: "聖誕節" },
+          { kr: "연말", pron: "[연말] / yeon-mal", zh: "年末、年底" },
+          { kr: "조명", pron: "[조명] / jo-myeong", zh: "照明、燈飾" },
+          { kr: "켜다", pron: "[켜다] / kyeo-da", zh: "打開、點亮（燈光／電器）" },
+          { kr: "선물", pron: "[선물] / seon-mul", zh: "禮物" }
         ]
       },
       {
@@ -359,6 +426,13 @@
             liaison: "[화려한 조명을 보러 사람드리 모여써요.]",
             zh: "人們聚集起來看華麗的燈飾。"
           }
+        ],
+        vocabularies: [
+          { kr: "사진", pron: "[사진] / sa-jin", zh: "照片" },
+          { kr: "찍다", pron: "[찍따] / jjik-da", zh: "拍攝、按、蓋章" },
+          { kr: "보다", pron: "[보다] / bo-da", zh: "看、觀看" },
+          { kr: "사람", pron: "[사람] / sa-ram", zh: "人" },
+          { kr: "모이다", pron: "[모이다] / mo-i-da", zh: "聚集、集合" }
         ]
       },
       {
@@ -382,6 +456,14 @@
             liaison: "[배콰점에 화려한 크리스마스 조명이 켜져씀니다.]",
             zh: "百貨公司點亮了華麗的聖誕燈飾。"
           }
+        ],
+        vocabularies: [
+          { kr: "시민", pron: "[시민] / si-min", zh: "市民" },
+          { kr: "관광객", pron: "[관광객] / gwan-gwang-gaek", zh: "觀光客" },
+          { kr: "거리", pron: "[거리] / geo-ri", zh: "街道、街頭" },
+          { kr: "가득 차다", pron: "[가득 차다] / ga-deuk cha-da", zh: "擠滿、裝滿" },
+          { kr: "백화점", pron: "[배콰점] / baek-hwa-jeom", zh: "百貨公司" },
+          { kr: "화려하다", pron: "[화려하다] / hwa-ryeo-ha-da", zh: "華麗的、璀璨的" }
         ]
       },
       {
@@ -391,139 +473,4 @@
         headers: ["詞幹最後母音條件", "接續形態", "範例與說明"],
         rows: [
           ["母音為 ㅏ、ㅗ", "-아지다", "좋다（好）→ 좋아지다（變好）、많다 → 많아지다（變多）"],
-          ["母音為 ㅏ、ㅗ 以外", "-어지다", "예쁘다（漂亮）→ 예뻐지다（變漂亮）、춥다 → 추워지다（變冷）"],
-          ["하다 結尾", "-해지다", "화려하다（華麗）→ 화려해지다（變得華麗）"]
-        ],
-        examples: [
-          {
-            kr: "연말이 되면서 거리가 아주 화려해졌습니다.",
-            liaison: "[연마리 되면서 거리가 아주 화려해져씀니다.]",
-            zh: "隨著年末到來，街道變得非常華麗。"
-          },
-          {
-            kr: "날씨가 추워졌지만 사람들이 많이 나왔어요.",
-            liaison: "[날씨가 추워젇찌만 사람드리 마니 나와써요.]",
-            zh: "天氣雖然變冷了，但還是有很多人出來。"
-          }
-        ]
-      },
-      {
-        id: "G2-5",
-        title: "動詞／形容詞詞幹 + -기（名詞化）",
-        summary: "直接接在動詞或形容詞詞幹後方（不區分收尾音），將整個動作或狀態名詞化，方便接助詞（如 -를、-가）作受詞或主詞。",
-        headers: ["詞幹條件", "接續形態", "範例與說明"],
-        rows: [
-          ["所有動詞／形容詞詞幹（不區分收尾音）", "-기", "살아나다（復甦）→ 살아나기를 기대하다（期待復甦）"]
-        ],
-        examples: [
-          {
-            kr: "상인들은 올해 겨울 경기가 살아나기를 기대했습니다.",
-            liaison: "[상인드른 오래 겨울 경기가 사라나기를 기대해씀니다.]",
-            zh: "商家們期待今年冬季景氣能夠復甦。"
-          },
-          {
-            kr: "한국어 뉴스를 읽기가 점점 재미있어졌어요.",
-            liaison: "[한구거 뉴스를 일끼가 점점 재미이써져써요.]",
-            zh: "閱讀韓語新聞變得越來越有趣了。"
-          }
-        ]
-      }
-    ];
-
-    const container = document.getElementById("grammarContainer");
-    const statusBar = document.getElementById("statusBar");
-    const toggleKrBtn = document.getElementById("toggleKrBtn");
-    let isKoreanOnly = false;
-
-    function renderGrammar(list) {
-      if (!list.length) {
-        container.innerHTML = `<div class="grammar-card">找不到符合關鍵字的文法項目，請嘗試其他搜尋詞。</div>`;
-        return;
-      }
-
-      container.innerHTML = list.map(item => `
-        <section class="grammar-card">
-          <div class="card-header">
-            <div>
-              <span class="grammar-badge">${item.id}</span>
-              <span class="grammar-title">${item.title}</span>
-            </div>
-          </div>
-
-          <p class="summary-text">${item.summary}</p>
-
-          <table class="rule-table">
-            <thead>
-              <tr>
-                ${item.headers.map(h => `<th>${h}</th>`).join("")}
-              </tr>
-            </thead>
-            <tbody>
-              ${item.rows.map(row => `
-                <tr>
-                  ${row.map(cell => `<td>${cell}</td>`).join("")}
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
-
-          <div class="examples-box">
-            <div class="examples-title">實用例句與發音練習</div>
-            ${item.examples.map(ex => `
-              <div class="example-item">
-                <div>
-                  <div class="ex-kr">${ex.kr}</div>
-                  <div class="ex-liaison">連音：${ex.liaison}</div>
-                  <div class="ex-zh">${ex.zh}</div>
-                </div>
-                <button type="button" class="speak-btn" onclick="speakKorean('${ex.kr.replace(/'/g, "\\'")}')">🔊 朗讀</button>
-              </div>
-            `).join("")}
-          </div>
-        </section>
-      `).join("");
-    }
-
-    function filterGrammar() {
-      const kw = document.getElementById("searchInput").value.trim().toLowerCase();
-      if (!kw) {
-        renderGrammar(grammarData);
-        return;
-      }
-      const filtered = grammarData.filter(item =>
-        item.id.toLowerCase().includes(kw) ||
-        item.title.toLowerCase().includes(kw) ||
-        item.summary.toLowerCase().includes(kw) ||
-        item.rows.some(r => r.some(c => c.toLowerCase().includes(kw))) ||
-        item.examples.some(ex => ex.kr.toLowerCase().includes(kw) || ex.zh.toLowerCase().includes(kw))
-      );
-      renderGrammar(filtered);
-    }
-
-    function toggleKoreanOnly() {
-      isKoreanOnly = !isKoreanOnly;
-      document.body.classList.toggle("korean-only", isKoreanOnly);
-      toggleKrBtn.classList.toggle("active", isKoreanOnly);
-      toggleKrBtn.textContent = isKoreanOnly ? "📚 顯示完整文法與翻譯" : "📖 例句只顯示韓文";
-    }
-
-    function speakKorean(text) {
-      if (!("speechSynthesis" in window)) {
-        statusBar.textContent = "目前瀏覽器不支援語音朗讀功能，請使用 Chrome、Edge 或 Safari。";
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "ko-KR";
-      utterance.rate = parseFloat(document.getElementById("rateSelect").value);
-      statusBar.textContent = `正在朗讀：${text}`;
-      utterance.onend = () => {
-        statusBar.textContent = "朗讀完成。";
-      };
-      window.speechSynthesis.speak(utterance);
-    }
-
-    renderGrammar(grammarData);
-  </script>
-</body>
-</html>
+          ["母音為 ㅏ、ㅗ 以外", "-어지다
