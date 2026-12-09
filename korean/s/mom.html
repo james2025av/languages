@@ -1,305 +1,588 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>부대 내 고민 상담사｜部隊內的煩惱諮詢師 | 韓語短文 (S3)</title>
-  <link rel="stylesheet" href="../../style.css">
   <style>
     :root {
-      --primary: #2563eb;
-      --primary-dark: #1e40af;
-      --primary-light: #eff6ff;
-      --accent: #db2777;
-      --bg-page: #f4f6f9;
-      --bg-card: #ffffff;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --border: #e2e8f0;
+      --primary: #1d5fd6;
+      --primary-dark: #1446a0;
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --highlight: #eef4ff;
+      --error-bg: #fef2f2;
+      --error-border: #fca5a5;
+      --error-text: #991b1b;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
-      padding: 24px 16px 60px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Malgun Gothic", sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      line-height: 1.75;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
     }
 
-    .container { max-width: 960px; margin: 0 auto; }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
 
     .breadcrumb {
       font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 10px;
+      color: var(--muted);
+      margin-bottom: 16px;
     }
-    .breadcrumb a { color: var(--primary); text-decoration: none; }
-    .breadcrumb a:hover { text-decoration: underline; }
 
-    header {
-      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
-      color: #ffffff;
-      padding: 24px 28px;
-      border-radius: 16px;
-      margin-bottom: 18px;
-      box-shadow: 0 8px 20px rgba(30, 58, 138, 0.16);
+    .breadcrumb a {
+      color: var(--primary);
+      text-decoration: none;
     }
-    header h1 { margin: 0 0 6px; font-size: 1.7rem; }
-    header p { margin: 0; color: #dbeafe; font-size: 0.95rem; }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1d5fd6, #2563eb);
+      color: #fff;
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(29, 95, 214, 0.15);
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.6rem;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
 
     .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      background: var(--bg-card);
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 18px;
-      margin-bottom: 18px;
-      position: sticky;
-      top: 10px;
-      z-index: 100;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
-    }
-    .controls-left { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; flex: 1; }
-
-    .btn-action {
-      background: var(--primary);
-      color: #ffffff;
-      border: 1px solid var(--primary);
-      border-radius: 8px;
-      padding: 7px 14px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .btn-action:hover { background: var(--primary-dark); }
-
-    .btn-toggle {
-      background: #ffffff;
-      color: var(--primary-dark);
-      border: 1px solid var(--primary);
-      border-radius: 8px;
-      padding: 7px 13px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .btn-toggle.active {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .speed-box { display: flex; align-items: center; gap: 6px; font-size: 0.9rem; color: var(--text-muted); }
-    select { padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem; background: #ffffff; }
-
-    .full-text-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px 24px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       margin-bottom: 20px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
-    .section-heading {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-      margin: 0 0 12px;
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      background: var(--highlight);
+      border-color: var(--primary);
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    button.primary:hover {
+      background: var(--primary-dark);
+    }
+
+    button.active {
+      background: var(--highlight);
+      color: var(--primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .rate-control {
       display: flex;
       align-items: center;
       gap: 8px;
-    }
-    .full-kr {
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: #0f172a;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 14px 18px;
-      margin-bottom: 12px;
-      white-space: pre-line;
-    }
-    .full-zh {
-      font-size: 0.96rem;
-      color: #334155;
-      padding: 0 4px;
-      white-space: pre-line;
+      font-size: 0.9rem;
     }
 
-    .para-card {
-      background: var(--bg-card);
+    select {
+      padding: 6px 10px;
+      border-radius: 8px;
       border: 1px solid var(--border);
-      border-left: 5px solid var(--primary);
-      border-radius: 14px;
-      padding: 20px 24px;
-      margin-bottom: 18px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.9rem;
     }
-    .para-header {
+
+    .status-banner {
+      display: none;
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+    }
+
+    .story-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sentence-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .sentence-card.playing {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 95, 214, 0.12);
+    }
+
+    .sentence-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .ko-line {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #111827;
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-    .para-badge {
-      display: inline-block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-      background: var(--primary-light);
-      padding: 3px 11px;
-      border-radius: 999px;
-    }
-    .speak-btn {
-      background: var(--primary);
-      color: #ffffff;
-      border: none;
-      border-radius: 6px;
-      padding: 5px 11px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .speak-btn:hover { background: var(--primary-dark); }
-
-    .sentence-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 13px 16px;
-      margin-bottom: 14px;
-    }
-    .sent-kr {
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 4px;
-      white-space: pre-line;
-    }
-    .sent-liaison {
-      font-size: 0.88rem;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-    .sent-zh {
-      font-size: 0.96rem;
-      color: #334155;
-      white-space: pre-line;
-    }
-
-    .sub-block { margin-top: 12px; }
-    .sub-title {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-      margin-bottom: 8px;
-    }
-    .grammar-list {
-      margin: 0 0 12px;
-      padding-left: 20px;
-      font-size: 0.94rem;
-      color: #1e293b;
-    }
-    .grammar-list li { margin-bottom: 6px; }
-    .grammar-tag { font-weight: 700; color: var(--primary-dark); }
-    .grammar-ex {
-      display: inline-block;
-      margin-top: 2px;
-      background: #eff6ff;
-      color: #1e3a8a;
-      padding: 1px 8px;
-      border-radius: 6px;
-      font-size: 0.88rem;
-    }
-
-    .vocab-grid { display: flex; flex-wrap: wrap; gap: 8px; }
-    .vocab-chip {
-      display: inline-flex;
-      align-items: center;
-      flex-wrap: wrap;
       gap: 6px;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 6px 11px;
-      font-size: 0.88rem;
-      color: #0f172a;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      text-align: left;
-    }
-    .vocab-chip:hover {
-      background: var(--primary-light);
-      border-color: var(--primary);
-      color: var(--primary-dark);
-    }
-    .vocab-kr { font-weight: 700; font-size: 0.95rem; }
-    .vocab-pron { color: var(--accent); font-weight: 600; font-size: 0.84rem; }
-    .vocab-zh { color: var(--text-muted); }
-
-    .hidden-zh .full-zh,
-    .hidden-zh .sent-zh {
-      display: none;
-    }
-    .hidden-pron .sent-liaison,
-    .hidden-pron .vocab-pron {
-      display: none;
     }
 
-    footer {
-      text-align: center;
+    .token-btn {
+      border: none;
+      background: transparent;
+      padding: 2px 5px;
+      border-radius: 6px;
+      font-size: inherit;
+      font-weight: inherit;
+      color: inherit;
+    }
+
+    .token-btn:hover {
+      background: var(--highlight);
+      color: var(--primary);
+    }
+
+    .speak-line-btn {
+      flex-shrink: 0;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+    }
+
+    .pron-line {
+      display: none;
+      margin-top: 6px;
+      font-size: 0.92rem;
+      color: var(--primary);
+    }
+
+    .show-pron .pron-line {
+      display: block;
+    }
+
+    .zh-line {
+      display: none;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.98rem;
+      color: #374151;
+    }
+
+    .show-zh .zh-line {
+      display: block;
+    }
+
+    .vocab-section {
       margin-top: 28px;
-      font-size: 0.88rem;
-      color: var(--text-muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
     }
-    footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
-    footer a:hover { text-decoration: underline; }
+
+    .vocab-section h2 {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+    }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .vocab-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #fafafa;
+    }
+
+    .vocab-ko {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .vocab-zh {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
-  <div class="container" id="appContainer">
-    <nav class="breadcrumb">
-      <a href="../../index.html">首頁</a> &rsaquo;
-      <a href="../index.html">韓語學習</a> &rsaquo;
+  <div class="container" id="app">
+    <nav class="breadcrumb" aria-label="麵包屑">
+      <a href="../../index.html">首頁</a> ›
+      <a href="../index.html">韓語學習</a> ›
       <span>韓語短文 (S3)</span>
     </nav>
 
-    <header>
-      <h1>부대 내 고민 상담사｜部隊內的煩惱諮詢師</h1>
+    <header class="hero">
+      <h1 id="page-title">부대 내 고민 상담사｜部隊內的煩惱諮詢師</h1>
       <p>韓語短文閱讀與聽力練習 (S3) · 點擊單字或段落按鈕即可聆聽韓語發音</p>
     </header>
 
-    <div class="toolbar">
-      <div class="controls-left">
-        <button type="button" class="btn-action" id="playAllBtn">🔊 朗讀全文</button>
-        <button type="button" class="btn-action" id="stopBtn" style="background:#475569; border-color:#475569;">⏹ 停止</button>
-        <button type="button" class="btn-toggle active" id="toggleZhBtn">顯示中文</button>
-        <button type="button" class="btn-toggle active" id="togglePronBtn">顯示連音標註</button>
+    <section class="toolbar" aria-label="播放與顯示控制">
+      <div class="btn-group">
+        <button type="button" id="btn-play-all" class="primary">🔊 朗讀全文</button>
+        <button type="button" id="btn-stop">⏹ 停止</button>
+        <button type="button" id="btn-toggle-zh">顯示中文</button>
+        <button type="button" id="btn-toggle-pron">顯示連音標註</button>
       </div>
-      <div class="speed-box">
-        <label for="rateSelect">語速：</label>
-        <select id="rateSelect">
+
+      <label class="rate-control" for="rate-select">
+        語速：
+        <select id="rate-select">
           <option value="0.75">0.75x (慢速)</option>
           <option value="0.9" selected>0.9x (適中)</option>
           <option value="1.0">1.0x (正常)</option>
           <option value="1.15">1.15x (稍快)</option>
         </select>
-      </div>
-    </div>
+      </label>
+    </section>
 
-    <section class="full
+    <div id="status-banner" class="status-banner" role="alert"></div>
+
+    <main id="story-container" class="story-list" aria-live="polite"></main>
+
+    <section id="vocab-section" class="vocab-section" aria-label="關鍵詞彙">
+      <h2>重點詞彙</h2>
+      <div id="vocab-container" class="vocab-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    // 預設資料：若找不到外部 JSON，會自動使用這組資料，確保畫面不會空白
+    const FALLBACK_DATA = {
+      title: "부대 내 고민 상담사｜部隊內的煩惱諮詢師",
+      sentences: [
+        {
+          ko: "군 복무 중에는 새로운 환경 때문에 고민이 생기는 사람이 많습니다.",
+          pron: "[군 붕무 중에는 새로은 환꼉 때무네 고미니 생기는 사라미 만씀니다]",
+          zh: "在服兵役期間，因為新的環境而產生煩惱的人很多。"
+        },
+        {
+          ko: "이럴 때 부대 내 고민 상담사를 찾아가 이야기를 나누면 큰 도움이 됩니다.",
+          pron: "[이럴 때 부대 내 고미니 상단사를 차자가 이야길 나누면 큰 도우미 됨니다]",
+          zh: "這種時候去尋找部隊內的煩惱諮詢師聊聊天，會有很大的幫助。"
+        },
+        {
+          ko: "상담사는 비밀을 지켜 주면서 현실적인 조언을 건네줍니다.",
+          pron: "[상담사는 비미를 지켜 주면서 현실쩌긴 조어늘 건네줌니다]",
+          zh: "諮詢師會替你保守秘密，並給予切合實際的建議。"
+        }
+      ],
+      vocab: [
+        { ko: "군 복무", zh: "服兵役" },
+        { ko: "고민", zh: "煩惱、苦惱" },
+        { ko: "상담사", zh: "諮詢師、輔導員" },
+        { ko: "비밀을 지키다", zh: "保守秘密" },
+        { ko: "조언", zh: "建議、忠告" }
+      ]
+    };
+
+    const state = {
+      showZh: false,
+      showPron: false,
+      isPlayingAll: false,
+      currentIndex: -1,
+      data: FALLBACK_DATA
+    };
+
+    function showError(message) {
+      const banner = document.getElementById("status-banner");
+      if (!banner) return;
+      banner.textContent = message;
+      banner.style.display = "block";
+    }
+
+    function clearError() {
+      const banner = document.getElementById("status-banner");
+      if (!banner) return;
+      banner.textContent = "";
+      banner.style.display = "none";
+    }
+
+    function getRate() {
+      const select = document.getElementById("rate-select");
+      const val = select ? parseFloat(select.value) : 0.9;
+      return Number.isFinite(val) ? val : 0.9;
+    }
+
+    function stopSpeech() {
+      state.isPlayingAll = false;
+      state.currentIndex = -1;
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      document.querySelectorAll(".sentence-card.playing").forEach((el) => {
+        el.classList.remove("playing");
+      });
+    }
+
+    function speakText(text, options = {}) {
+      if (!("speechSynthesis" in window)) {
+        showError("目前瀏覽器不支援語音合成（Web Speech API），仍可正常閱讀文字與詞彙。");
+        return;
+      }
+      const cleanText = (text || "").trim();
+      if (!cleanText) return;
+
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      utter.lang = "ko-KR";
+      utter.rate = getRate();
+
+      if (typeof options.onStart === "function") utter.onstart = options.onStart;
+      if (typeof options.onEnd === "function") utter.onend = options.onEnd;
+      if (typeof options.onError === "function") utter.onerror = options.onError;
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    function playSentenceAt(index) {
+      const sentences = state.data.sentences || [];
+      if (!state.isPlayingAll || index >= sentences.length) {
+        stopSpeech();
+        return;
+      }
+
+      state.currentIndex = index;
+      document.querySelectorAll(".sentence-card").forEach((card, i) => {
+        card.classList.toggle("playing", i === index);
+      });
+
+      const item = sentences[index];
+      speakText(item.ko, {
+        onEnd: () => {
+          if (state.isPlayingAll) {
+            playSentenceAt(index + 1);
+          }
+        },
+        onError: () => {
+          if (state.isPlayingAll) {
+            playSentenceAt(index + 1);
+          }
+        }
+      });
+    }
+
+    function renderStory() {
+      const container = document.getElementById("story-container");
+      const vocabContainer = document.getElementById("vocab-container");
+      if (!container) {
+        showError("找不到 #story-container 渲染容器，請檢查 HTML 結構。");
+        return;
+      }
+
+      container.innerHTML = "";
+      container.classList.toggle("show-zh", state.showZh);
+      container.classList.toggle("show-pron", state.showPron);
+
+      const sentences = Array.isArray(state.data.sentences) ? state.data.sentences : [];
+      if (sentences.length === 0) {
+        showError("目前短文資料為空（sentences 長度為 0）。");
+        return;
+      }
+
+      sentences.forEach((item, idx) => {
+        const card = document.createElement("article");
+        card.className = "sentence-card";
+        card.dataset.index = String(idx);
+
+        const header = document.createElement("div");
+        header.className = "sentence-header";
+
+        const koDiv = document.createElement("div");
+        koDiv.className = "ko-line";
+
+        const words = (item.ko || "").split(/\s+/).filter(Boolean);
+        words.forEach((word) => {
+          const wordBtn = document.createElement("button");
+          wordBtn.type = "button";
+          wordBtn.className = "token-btn";
+          wordBtn.textContent = word;
+          wordBtn.title = "點擊朗讀此單字/詞組";
+          wordBtn.addEventListener("click", () => {
+            stopSpeech();
+            speakText(word);
+          });
+          koDiv.appendChild(wordBtn);
+        });
+
+        const lineSpeakBtn = document.createElement("button");
+        lineSpeakBtn.type = "button";
+        lineSpeakBtn.className = "speak-line-btn";
+        lineSpeakBtn.textContent = "🔊 朗讀";
+        lineSpeakBtn.addEventListener("click", () => {
+          stopSpeech();
+          card.classList.add("playing");
+          speakText(item.ko, {
+            onEnd: () => card.classList.remove("playing"),
+            onError: () => card.classList.remove("playing")
+          });
+        });
+
+        header.appendChild(koDiv);
+        header.appendChild(lineSpeakBtn);
+        card.appendChild(header);
+
+        if (item.pron) {
+          const pronDiv = document.createElement("div");
+          pronDiv.className = "pron-line";
+          pronDiv.textContent = item.pron;
+          card.appendChild(pronDiv);
+        }
+
+        if (item.zh) {
+          const zhDiv = document.createElement("div");
+          zhDiv.className = "zh-line";
+          zhDiv.textContent = item.zh;
+          card.appendChild(zhDiv);
+        }
+
+        container.appendChild(card);
+      });
+
+      if (vocabContainer && Array.isArray(state.data.vocab)) {
+        vocabContainer.innerHTML = "";
+        state.data.vocab.forEach((v) => {
+          const box = document.createElement("div");
+          box.className = "vocab-item";
+          box.innerHTML = `<div class="vocab-ko">${v.ko}</div><div class="vocab-zh">${v.zh}</div>`;
+          box.style.cursor = "pointer";
+          box.addEventListener("click", () => {
+            stopSpeech();
+            speakText(v.ko);
+          });
+          vocabContainer.appendChild(box);
+        });
+      }
+    }
+
+    async function loadContent() {
+      clearError();
+      // 若同目錄有 mom.json，可自動載入；若不存在則無縫回退至 FALLBACK_DATA
+      try {
+        const res = await fetch("./mom.json", { cache: "no-store" });
+        if (res.ok) {
+          const json = await res.json();
+          if (json && Array.isArray(json.sentences) && json.sentences.length > 0) {
+            state.data = json;
+            if (json.title) {
+              const h1 = document.getElementById("page-title");
+              if (h1) h1.textContent = json.title;
+            }
+          }
+        }
+      } catch (_) {
+        // 靜態單檔模式或無外部 JSON 時使用內建資料
+      }
+      renderStory();
+    }
+
+    function bindEvents() {
+      const playAllBtn = document.getElementById("btn-play-all");
+      const stopBtn = document.getElementById("btn-stop");
+      const zhBtn = document.getElementById("btn-toggle-zh");
+      const pronBtn = document.getElementById("btn-toggle-pron");
+
+      if (playAllBtn) {
+        playAllBtn.addEventListener("click", () => {
+          stopSpeech();
+          state.isPlayingAll = true;
+          playSentenceAt(0);
+        });
+      }
+
+      if (stopBtn) {
+        stopBtn.addEventListener("click", stopSpeech);
+      }
+
+      if (zhBtn) {
+        zhBtn.addEventListener("click", () => {
+          state.showZh = !state.showZh;
+          zhBtn.classList.toggle("active", state.showZh);
+          zhBtn.textContent = state.showZh ? "隱藏中文" : "顯示中文";
+          const container = document.getElementById("story-container");
+          if (container) container.classList.toggle("show-zh", state.showZh);
+        });
+      }
+
+      if (pronBtn) {
+        pronBtn.addEventListener("click", () => {
+          state.showPron = !state.showPron;
+          pronBtn.classList.toggle("active", state.showPron);
+          pronBtn.textContent = state.showPron ? "隱藏連音標註" : "顯示連音標註";
+          const container = document.getElementById("story-container");
+          if (container) container.classList.toggle("show-pron", state.showPron);
+        });
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      bindEvents();
+      loadContent();
+    });
+  </script>
+</body>
+</html>
