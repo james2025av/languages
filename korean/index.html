@@ -17,9 +17,7 @@
       --text-muted: #475569;
       --border: #e2e8f0;
     }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
       padding: 24px 16px 60px;
@@ -28,17 +26,10 @@
       color: var(--text-main);
       line-height: 1.7;
     }
-
     .container { max-width: 960px; margin: 0 auto; }
-
-    .breadcrumb {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
+    .breadcrumb { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px; }
     .breadcrumb a { color: var(--primary); text-decoration: none; }
     .breadcrumb a:hover { text-decoration: underline; }
-
     header {
       background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
       color: #ffffff;
@@ -49,7 +40,6 @@
     }
     header h1 { margin: 0 0 6px; font-size: 1.7rem; }
     header p { margin: 0; color: #dbeafe; font-size: 0.95rem; }
-
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -59,191 +49,4 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px 16px;
-      margin-bottom: 20px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-    .filter-btn {
-      background: #ffffff;
-      color: var(--primary-dark);
-      border: 1px solid var(--primary);
-      border-radius: 8px;
-      padding: 6px 13px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .filter-btn.active,
-    .filter-btn:hover {
-      background: var(--primary);
-      color: #ffffff;
-    }
-    .search-input {
-      flex: 1;
-      min-width: 200px;
-      padding: 7px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.9rem;
-    }
-
-    .cat-section {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px 24px;
-      margin-bottom: 18px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-    .cat-title {
-      margin: 0 0 14px;
-      font-size: 1.15rem;
-      color: var(--primary-dark);
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-    }
-    .item-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 12px;
-    }
-    .item-card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 15px;
-      background: #f8fafc;
-      transition: all 0.15s ease;
-    }
-    .item-card:hover {
-      background: var(--primary-light);
-      border-color: var(--primary);
-    }
-    .item-card a {
-      text-decoration: none;
-      color: var(--text-main);
-      font-weight: 700;
-      display: block;
-    }
-    .item-card a:hover { color: var(--primary-dark); }
-    .item-path {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <nav class="breadcrumb">
-      <a href="../index.html">主頁</a> &gt; 韓語 (Korean)
-    </nav>
-
-    <header>
-      <h1>🇰🇷 韓語學習目錄 (Korean Hub)</h1>
-      <p>收錄情境會話 (C)、文法解析 (G)、句型與片語 (P) 及短文精讀 (S)</p>
-    </header>
-
-    <div class="filter-bar">
-      <button type="button" class="filter-btn active" data-cat="all">全部顯示</button>
-      <button type="button" class="filter-btn" data-cat="c">情境會話 (C)</button>
-      <button type="button" class="filter-btn" data-cat="g">文法 (G)</button>
-      <button type="button" class="filter-btn" data-cat="p">句型與片語 (P)</button>
-      <button type="button" class="filter-btn" data-cat="s">短文 (S)</button>
-      <input type="text" id="searchInput" class="search-input" placeholder="搜尋標題或檔名（例如：food、mom、wedding、s1、g2、meokda-20）...">
-    </div>
-
-    <main id="catalogContainer"></main>
-  </div>
-
-  <script>
-    const catalogData = {
-      c: [
-        { title: "機場情境會話 (airport.html)", path: "c/airport.html" },
-        { title: "初次見面情境會話 (first-time.html)", path: "c/first-time.html" }
-      ],
-      g: [
-        { title: "文法 1 (g1.html)", path: "g/g1.html" },
-        { title: "G2｜聖誕新聞核心文法解析 (g2.html)", path: "g/g2.html" }
-      ],
-      p: [
-        { title: "全部片語總覽 (all-phrases.html)", path: "p/all-phrases.html" },
-        { title: "먹다 20 種用法 (meokda-20.html)", path: "p/meokda-20.html" },
-        { title: "實用句型 1 (p1.html)", path: "p/p1.html" },
-        { title: "實用句型 2 (p2.html)", path: "p/p2.html" }
-      ],
-      s: [
-        { title: "美食短文 (food.html)", path: "s/food.html" },
-        { title: "부대 내 고민 상담사（部隊內的煩惱諮詢師）(mom.html)", path: "s/mom.html" },
-        { title: "短文 1 (s1.html)", path: "s/s1.html" },
-        { title: "短文 2 (s2.html)", path: "s/s2.html" },
-        { title: "新婚初夜 (wedding.html)", path: "s/wedding.html" }
-      ]
-    };
-
-    const categoryLabels = {
-      c: "✈️ 情境會話 (C)",
-      g: "🧩 文法 (G)",
-      p: "💬 句型與片語 (P)",
-      s: "📖 短文 (S)"
-    };
-
-    let activeCategory = "all";
-    let searchQuery = "";
-
-    const catalogContainer = document.getElementById("catalogContainer");
-    const searchInput = document.getElementById("searchInput");
-
-    function renderCatalog() {
-      const q = searchQuery.trim().toLowerCase();
-      const cats = activeCategory === "all" ? Object.keys(catalogData) : [activeCategory];
-
-      const html = cats.map(catKey => {
-        const items = (catalogData[catKey] || []).filter(item =>
-          !q ||
-          item.title.toLowerCase().includes(q) ||
-          item.path.toLowerCase().includes(q)
-        );
-
-        if (items.length === 0) return "";
-
-        return `
-          <section class="cat-section">
-            <h2 class="cat-title">${categoryLabels[catKey] || catKey.toUpperCase()}</h2>
-            <ul class="item-list">
-              ${items.map(item => `
-                <li class="item-card">
-                  <a href="${item.path}">${item.title}</a>
-                  <span class="item-path">${item.path}</span>
-                </li>
-              `).join("")}
-            </ul>
-          </section>
-        `;
-      }).join("");
-
-      catalogContainer.innerHTML = html || `<div class="cat-section"><p>找不到符合條件的學習項目。</p></div>`;
-    }
-
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeCategory = btn.getAttribute("data-cat");
-        renderCatalog();
-      });
-    });
-
-    searchInput.addEventListener("input", e => {
-      searchQuery = e.target.value;
-      renderCatalog();
-    });
-
-    renderCatalog();
-  </script>
-</body>
-</html>
+      margin-bottom: 20
