@@ -18,9 +18,7 @@
       --border: #e2e8f0;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -31,25 +29,15 @@
       line-height: 1.75;
     }
 
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-    }
+    .container { max-width: 960px; margin: 0 auto; }
 
     .breadcrumb {
       font-size: 0.9rem;
       color: var(--text-muted);
       margin-bottom: 10px;
     }
-
-    .breadcrumb a {
-      color: var(--primary);
-      text-decoration: none;
-    }
-
-    .breadcrumb a:hover {
-      text-decoration: underline;
-    }
+    .breadcrumb a { color: var(--primary); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
 
     header {
       background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
@@ -59,17 +47,8 @@
       margin-bottom: 18px;
       box-shadow: 0 8px 20px rgba(30, 58, 138, 0.16);
     }
-
-    header h1 {
-      margin: 0 0 6px;
-      font-size: 1.7rem;
-    }
-
-    header p {
-      margin: 0;
-      color: #dbeafe;
-      font-size: 0.95rem;
-    }
+    header h1 { margin: 0 0 6px; font-size: 1.7rem; }
+    header p { margin: 0; color: #dbeafe; font-size: 0.95rem; }
 
     .toolbar {
       display: flex;
@@ -87,14 +66,7 @@
       z-index: 100;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
     }
-
-    .controls-left {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      flex: 1;
-    }
+    .controls-left { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; flex: 1; }
 
     .btn-action {
       background: var(--primary);
@@ -107,10 +79,7 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
-
-    .btn-action:hover {
-      background: var(--primary-dark);
-    }
+    .btn-action:hover { background: var(--primary-dark); }
 
     .btn-toggle {
       background: #ffffff;
@@ -123,27 +92,13 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
-
     .btn-toggle.active {
       background: var(--primary);
       color: #ffffff;
     }
 
-    .speed-box {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    select {
-      padding: 6px 10px;
-      border-radius: 6px;
-      border: 1px solid #cbd5e1;
-      font-size: 0.9rem;
-      background: #ffffff;
-    }
+    .speed-box { display: flex; align-items: center; gap: 6px; font-size: 0.9rem; color: var(--text-muted); }
+    select { padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem; background: #ffffff; }
 
     .full-text-card {
       background: var(--bg-card);
@@ -153,7 +108,6 @@
       margin-bottom: 20px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
-
     .section-heading {
       font-size: 1.08rem;
       font-weight: 700;
@@ -163,7 +117,6 @@
       align-items: center;
       gap: 8px;
     }
-
     .full-kr {
       font-size: 1.1rem;
       font-weight: 600;
@@ -175,7 +128,6 @@
       margin-bottom: 12px;
       white-space: pre-line;
     }
-
     .full-zh {
       font-size: 0.96rem;
       color: #334155;
@@ -192,7 +144,6 @@
       margin-bottom: 18px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
-
     .para-header {
       display: flex;
       flex-wrap: wrap;
@@ -203,7 +154,6 @@
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
-
     .para-badge {
       display: inline-block;
       font-size: 0.82rem;
@@ -213,7 +163,6 @@
       padding: 3px 11px;
       border-radius: 999px;
     }
-
     .speak-btn {
       background: var(--primary);
       color: #ffffff;
@@ -225,10 +174,7 @@
       cursor: pointer;
       white-space: nowrap;
     }
-
-    .speak-btn:hover {
-      background: var(--primary-dark);
-    }
+    .speak-btn:hover { background: var(--primary-dark); }
 
     .sentence-box {
       background: #f8fafc;
@@ -237,7 +183,6 @@
       padding: 13px 16px;
       margin-bottom: 14px;
     }
-
     .sent-kr {
       font-size: 1.12rem;
       font-weight: 700;
@@ -245,47 +190,33 @@
       margin-bottom: 4px;
       white-space: pre-line;
     }
-
     .sent-liaison {
       font-size: 0.88rem;
       color: var(--accent);
       font-weight: 600;
       margin-bottom: 6px;
     }
-
     .sent-zh {
       font-size: 0.96rem;
       color: #334155;
       white-space: pre-line;
     }
 
-    .sub-block {
-      margin-top: 12px;
-    }
-
+    .sub-block { margin-top: 12px; }
     .sub-title {
       font-size: 0.9rem;
       font-weight: 700;
       color: var(--primary-dark);
       margin-bottom: 8px;
     }
-
     .grammar-list {
       margin: 0 0 12px;
       padding-left: 20px;
       font-size: 0.94rem;
       color: #1e293b;
     }
-
-    .grammar-list li {
-      margin-bottom: 6px;
-    }
-
-    .grammar-tag {
-      font-weight: 700;
-      color: var(--primary-dark);
-    }
-
+    .grammar-list li { margin-bottom: 6px; }
+    .grammar-tag { font-weight: 700; color: var(--primary-dark); }
     .grammar-ex {
       display: inline-block;
       margin-top: 2px;
@@ -296,12 +227,7 @@
       font-size: 0.88rem;
     }
 
-    .vocab-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
+    .vocab-grid { display: flex; flex-wrap: wrap; gap: 8px; }
     .vocab-chip {
       display: inline-flex;
       align-items: center;
@@ -317,18 +243,63 @@
       transition: all 0.15s ease;
       text-align: left;
     }
-
     .vocab-chip:hover {
       background: var(--primary-light);
       border-color: var(--primary);
       color: var(--primary-dark);
     }
+    .vocab-kr { font-weight: 700; font-size: 0.95rem; }
+    .vocab-pron { color: var(--accent); font-weight: 600; font-size: 0.84rem; }
+    .vocab-zh { color: var(--text-muted); }
 
-    .vocab-kr {
-      font-weight: 700;
-      font-size: 0.95rem;
+    .hidden-zh .full-zh,
+    .hidden-zh .sent-zh {
+      display: none;
+    }
+    .hidden-pron .sent-liaison,
+    .hidden-pron .vocab-pron {
+      display: none;
     }
 
-    .vocab-pron {
-      color: var(--accent);
-      font-weight: 600
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container" id="appContainer">
+    <nav class="breadcrumb">
+      <a href="../../index.html">首頁</a> &rsaquo;
+      <a href="../index.html">韓語學習</a> &rsaquo;
+      <span>韓語短文 (S3)</span>
+    </nav>
+
+    <header>
+      <h1>부대 내 고민 상담사｜部隊內的煩惱諮詢師</h1>
+      <p>韓語短文閱讀與聽力練習 (S3) · 點擊單字或段落按鈕即可聆聽韓語發音</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="controls-left">
+        <button type="button" class="btn-action" id="playAllBtn">🔊 朗讀全文</button>
+        <button type="button" class="btn-action" id="stopBtn" style="background:#475569; border-color:#475569;">⏹ 停止</button>
+        <button type="button" class="btn-toggle active" id="toggleZhBtn">顯示中文</button>
+        <button type="button" class="btn-toggle active" id="togglePronBtn">顯示連音標註</button>
+      </div>
+      <div class="speed-box">
+        <label for="rateSelect">語速：</label>
+        <select id="rateSelect">
+          <option value="0.75">0.75x (慢速)</option>
+          <option value="0.9" selected>0.9x (適中)</option>
+          <option value="1.0">1.0x (正常)</option>
+          <option value="1.15">1.15x (稍快)</option>
+        </select>
+      </div>
+    </div>
+
+    <section class="full
