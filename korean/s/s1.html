@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>한밤중의 온기（深夜的餘溫）</title>
+  <title>Language Hub｜多語系學習總覽</title>
   <style>
     :root {
       --bg: #121418;
@@ -14,7 +14,8 @@
       --muted: #9ca3af;
       --accent: #f59e0b;
       --accent-soft: rgba(245, 158, 11, 0.14);
-      --ok: #34d399;
+      --link-bg: #262c3a;
+      --link-hover: #2f3749;
     }
 
     * {
@@ -24,24 +25,24 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Noto Sans KR", sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Noto Sans KR", "Noto Sans JP", sans-serif;
+      background-color: var(--bg);
       color: var(--text);
-      line-height: 1.75;
-      padding: 24px 16px 64px;
+      line-height: 1.65;
+      padding: 28px 16px 64px;
     }
 
     .container {
-      max-width: 820px;
+      max-width: 1040px;
       margin: 0 auto;
     }
 
-    .story-header {
+    header {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-      margin-bottom: 18px;
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
     }
 
     .badge {
@@ -56,378 +57,314 @@
       margin-bottom: 10px;
     }
 
-    h1.title-kr {
+    header h1 {
       font-size: 1.75rem;
       font-weight: 800;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
-    .title-zh {
-      font-size: 1.05rem;
+    header p {
       color: var(--muted);
-      margin-bottom: 16px;
+      font-size: 0.96rem;
     }
 
-    .toolbar {
+    .lang-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
+      margin-bottom: 14px;
     }
 
-    .btn {
+    .lang-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #121418;
+      border-color: var(--accent);
+    }
+
+    .cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .cat-btn {
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 7px 14px;
+      padding: 6px 14px;
       border-radius: 8px;
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .btn.active {
-      background: var(--accent);
-      color: #121316;
-      border-color: var(--accent);
-    }
-
-    .section-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      margin-bottom: 18px;
-    }
-
-    .section-heading {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 14px;
-    }
-
-    .line-item {
-      padding: 14px 16px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      margin-bottom: 10px;
-      background: var(--surface-2);
-      cursor: pointer;
-    }
-
-    .line-item.playing {
-      border-color: var(--accent);
+    .cat-btn.active {
       background: var(--accent-soft);
-    }
-
-    .line-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .kr-text {
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: #ffffff;
-    }
-
-    .speak-btn {
-      flex-shrink: 0;
-      background: transparent;
       color: var(--accent);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      border-radius: 6px;
-      padding: 4px 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
+      border-color: var(--accent);
     }
 
-    .rom-text {
-      font-size: 0.88rem;
-      color: var(--ok);
-      margin-top: 4px;
+    .lang-panel {
       display: none;
     }
 
-    .zh-text {
-      font-size: 0.95rem;
-      color: #d1d5db;
-      margin-top: 4px;
-    }
-
-    .show-rom .rom-text {
+    .lang-panel.active {
       display: block;
     }
 
-    .hide-zh .zh-text {
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .card.hidden {
       display: none;
     }
 
-    .vocab-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
+    .card h2 {
+      font-size: 1.1rem;
+      color: var(--accent);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .vocab-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
-      user-select: none;
-    }
-
-    .vocab-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    .vocab-card:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .vocab-card.playing {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .vocab-kr {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #ffffff;
+    .lesson-list {
+      list-style: none;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 8px;
     }
 
-    .vocab-card.playing .vocab-kr {
+    .lesson-list a {
+      display: block;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--link-bg);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .lesson-list a:hover {
+      background: var(--link-hover);
+      border-color: var(--accent);
       color: var(--accent);
-    }
-
-    .vocab-speak-icon {
-      font-size: 0.85rem;
-      color: var(--accent);
-    }
-
-    .vocab-rom {
-      font-size: 0.82rem;
-      color: var(--ok);
-      margin: 2px 0;
-    }
-
-    .vocab-zh {
-      font-size: 0.9rem;
-      color: #d1d5db;
-    }
-
-    .note-list {
-      padding-left: 20px;
-      color: #d1d5db;
-    }
-
-    .note-list li {
-      margin-bottom: 8px;
-    }
-
-    .hint {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 10px;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <header class="story-header">
-      <div class="badge">KOREAN READING · 01</div>
-      <h1 class="title-kr">한밤중의 온기</h1>
-      <div class="title-zh">深夜的餘溫</div>
-      <div class="toolbar">
-        <button id="toggleRomBtn" class="btn" onclick="toggleRom()">顯示羅馬拼音</button>
-        <button id="toggleZhBtn" class="btn active" onclick="toggleZh()">隱藏中文翻譯</button>
-        <button class="btn" onclick="stopSpeech()">停止朗讀</button>
-      </div>
-      <p class="hint">點擊任一句韓文、「聽發音」或下方重點詞彙即可朗讀（需裝置支援韓文語音 ko-KR）。</p>
+    <header>
+      <div class="badge">LANGUAGE HUB</div>
+      <h1>🌐 多語系學習總覽</h1>
+      <p>支援韓文、日文、英文、西班牙文四大語系，依「文法、會話、短句、短文」整理。</p>
     </header>
 
-    <section class="section-card">
-      <div class="section-heading">📖 故事正文</div>
-      <div id="storyLines" class="hide-zh"></div>
-    </section>
+    <div class="lang-tabs" role="tablist" aria-label="語系切換">
+      <button type="button" class="lang-btn active" onclick="selectLang('korean', this)">🇰🇷 韓文</button>
+      <button type="button" class="lang-btn" onclick="selectLang('japanese', this)">🇯🇵 日文</button>
+      <button type="button" class="lang-btn" onclick="selectLang('english', this)">🇺🇸 英文</button>
+      <button type="button" class="lang-btn" onclick="selectLang('spanish', this)">🇪🇸 西班牙文</button>
+    </div>
 
-    <section class="section-card">
-      <div class="section-heading">📝 重點詞彙</div>
-      <div class="vocab-grid">
-        <div class="vocab-card" data-speak="한밤중" role="button" tabindex="0">
-          <div class="vocab-kr"><span>한밤중</span><span class="vocab-speak-icon">🔊</span></div>
-          <div class="vocab-rom">hanbamjung</div>
-          <div class="vocab-zh">深夜、午夜時分</div>
+    <div class="cat-tabs" role="tablist" aria-label="分類篩選">
+      <button type="button" class="cat-btn active" onclick="selectCat('all', this)">全部四項</button>
+      <button type="button" class="cat-btn" onclick="selectCat('g', this)">文法</button>
+      <button type="button" class="cat-btn" onclick="selectCat('c', this)">會話</button>
+      <button type="button" class="cat-btn" onclick="selectCat('p', this)">短句</button>
+      <button type="button" class="cat-btn" onclick="selectCat('s', this)">短文</button>
+    </div>
+
+    <!-- 韓文 -->
+    <section id="panel-korean" class="lang-panel active">
+      <div class="grid">
+        <div class="card" data-cat="g">
+          <h2>文法</h2>
+          <ul class="lesson-list">
+            <li><a href="korean/g/g1.html">韓語基礎文法（一）</a></li>
+            <li><a href="korean/g/g2.html">韓語基礎文法（二）</a></li>
+          </ul>
         </div>
-        <div class="vocab-card" data-speak="온기" role="button" tabindex="0">
-          <div class="vocab-kr"><span>온기</span><span class="vocab-speak-icon">🔊</span></div>
-          <div class="vocab-rom">ongi</div>
-          <div class="vocab-zh">餘溫、暖意</div>
+        <div class="card" data-cat="c">
+          <h2>會話</h2>
+          <ul class="lesson-list">
+            <li><a href="korean/c/airport.html">機場通關與搭機對話</a></li>
+            <li><a href="korean/c/first-time.html">初次見面自我介紹</a></li>
+            <li><a href="korean/c/taxi.html">搭乘計程車對話</a></li>
+          </ul>
         </div>
-        <div class="vocab-card" data-speak="조용하다" role="button" tabindex="0">
-          <div class="vocab-kr"><span>조용하다</span><span class="vocab-speak-icon">🔊</span></div>
-          <div class="vocab-rom">joyonghada</div>
-          <div class="vocab-zh">安靜的、寂靜的</div>
+        <div class="card" data-cat="p">
+          <h2>短句</h2>
+          <ul class="lesson-list">
+            <li><a href="korean/p/all-phrases.html">常用實用短句總集</a></li>
+            <li><a href="korean/p/meokda-20.html">「먹다（吃）」延伸 20 句</a></li>
+            <li><a href="korean/p/p1.html">核心短句練習（一）</a></li>
+            <li><a href="korean/p/p2.html">核心短句練習（二）</a></li>
+          </ul>
         </div>
-        <div class="vocab-card" data-speak="따뜻한 차" role="button" tabindex="0">
-          <div class="vocab-kr"><span>따뜻한 차</span><span class="vocab-speak-icon">🔊</span></div>
-          <div class="vocab-rom">ttatteuthan cha</div>
-          <div class="vocab-zh">溫熱的茶</div>
-        </div>
-        <div class="vocab-card" data-speak="남아 있다" role="button" tabindex="0">
-          <div class="vocab-kr"><span>남아 있다</span><span class="vocab-speak-icon">🔊</span></div>
-          <div class="vocab-rom">nama itda</div>
-          <div class="vocab-zh">留存著、殘留著</div>
-        </div>
-        <div class="vocab-card" data-speak="마음" role="button" tabindex="0">
-          <div class="vocab-kr"><span>마음</span><span class="vocab-speak-icon">🔊</span></div>
-          <div class="vocab-rom">maeum</div>
-          <div class="vocab-zh">心、心情</div>
+        <div class="card" data-cat="s">
+          <h2>短文</h2>
+          <ul class="lesson-list">
+            <li><a href="korean/s/s1.html">《深夜的餘溫》</a></li>
+            <li><a href="korean/s/s2.html">韓文短文練習（二）</a></li>
+            <li><a href="korean/s/food.html">《美食與餐桌時光》</a></li>
+            <li><a href="korean/s/mom.html">《媽媽的叮嚀》</a></li>
+            <li><a href="korean/s/wedding.html">《婚禮上的祝福》</a></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section class="section-card">
-      <div class="section-heading">💡 文法重點</div>
-      <ul class="note-list">
-        <li><strong>形容詞定語形（-(으)ㄴ）</strong>：如 <strong>조용한</strong>（安靜的）、<strong>따뜻한</strong>（溫暖的），用來修飾名詞。</li>
-        <li><strong>狀態持續（-아/어 있다）</strong>：如 <strong>남아 있는</strong>（留存著的），表示狀態持續存在。</li>
-      </ul>
+    <!-- 日文 -->
+    <section id="panel-japanese" class="lang-panel">
+      <div class="grid">
+        <div class="card" data-cat="g">
+          <h2>文法</h2>
+          <ul class="lesson-list">
+            <li><a href="japanese/g/g1.html">日語基礎文法重點</a></li>
+          </ul>
+        </div>
+        <div class="card" data-cat="c">
+          <h2>會話</h2>
+          <ul class="lesson-list">
+            <li><a href="japanese/c/c1.html">日常與旅遊會話</a></li>
+          </ul>
+        </div>
+        <div class="card" data-cat="p">
+          <h2>短句</h2>
+          <ul class="lesson-list">
+            <li><a href="japanese/p/p1.html">常用日語短句練習</a></li>
+          </ul>
+        </div>
+        <div class="card" data-cat="s">
+          <h2>短文</h2>
+          <ul class="lesson-list">
+            <li><a href="japanese/s/s1.html">日語閱讀短文精選</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 英文 -->
+    <section id="panel-english" class="lang-panel">
+      <div class="grid">
+        <div class="card" data-cat="g">
+          <h2>文法</h2>
+          <ul class="lesson-list">
+            <li><a href="english/g/g1.html">英文核心文法整理</a></li>
+          </ul>
+        </div>
+        <div class="card" data-cat="c">
+          <h2>會話</h2>
+          <ul class="lesson-list">
+            <li><a href="english/c/c1.html">生活與旅遊英語會話</a></li>
+          </ul>
+        </div>
+        <div class="card" data-cat="p">
+          <h2>短句</h2>
+          <ul class="lesson-list">
+            <li><a href="english/p/p1.html">實用英語短句與表達</a></li>
+          </ul>
+        </div>
+        <div class="card" data-cat="s">
+          <h2>短文</h2>
+          <ul class="lesson-list">
+            <li><a href="english/s/s1.html">英文情境短文閱讀</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 西班牙文 -->
+    <section id="panel-spanish" class="lang-panel">
+      <div class="grid">
+        <div class="card" data-cat="g">
+          <h2>文法</h2>
+          <ul class="lesson-list">
+            <li><a href="spanish/g/g1.html">西班牙文文法重點</a></li>
+          </ul>
+        </div>
+        <div class="card" data-cat="c">
+          <h2>會話</h2>
+          <ul class="lesson-list">
+            <li><a href="spanish/c/c1.html">西班牙文日常會話</a></li>
+          </ul>
+        </div>
+        <div class="card" data-cat="p">
+          <h2>短句</h2>
+          <ul class="lesson-list">
+            <li><a href="spanish/p/p1.html">西班牙文常用短句</a></li>
+          </ul>
+        </div>
+        <div class="card" data-cat="s">
+          <h2>短文</h2>
+          <ul class="lesson-list">
+            <li><a href="spanish/s/s1.html">西班牙文情境短文</a></li>
+          </ul>
+        </div>
+      </div>
     </section>
   </div>
 
   <script>
-    const storyData = [
-      {
-        kr: "한밤중, 방 안은 아주 조용했습니다.",
-        rom: "Hanbamjung, bang aneun aju joyonghaetseumnida.",
-        zh: "深夜裡，房間裡非常安靜。"
-      },
-      {
-        kr: "창밖에는 차가운 바람이 불었지만, 책상 위 컵에는 아직 따뜻한 차가 남아 있었습니다.",
-        rom: "Changbakkaeneun chagaun barami bureotjiman, chaeksang wi keobeneun ajik ttatteuthan chaga nama isseotseumnida.",
-        zh: "雖然窗外吹著冷風，但書桌上的杯子裡還留著溫熱的茶。"
-      },
-      {
-        kr: "두 손으로 컵을 감싸 쥐자, 손끝에서부터 작은 온기가 퍼져 나갔습니다.",
-        rom: "Du soneuro keobeul gamssa jwija, sonkkeuteseobuteo jageun ongiga peojyeo nagatseumnida.",
-        zh: "當雙手捧住杯子時，一股微小的暖意從指尖蔓延開來。"
-      },
-      {
-        kr: "오늘 하루의 분주함은 조금씩 가라앉고, 마음도 차분해졌습니다.",
-        rom: "Oneul haruui bunjuhameun jogeumssik garaantgo, maeumdo chabunhaejyeotseumnida.",
-        zh: "今天一天的忙碌漸漸沉澱下來，心情也跟著平靜了。"
-      },
-      {
-        kr: "그 온기는 컵 속에만 머무르지 않고, 내일의 나를 기다리는 조용한 힘이 되었습니다.",
-        rom: "Geu ongineun keop sogeman meomureuji ango, naeirui nareul gidarineun joyonghan himi doeeotseumnida.",
-        zh: "那份餘溫不只停留在杯中，也成了等待明日自己的安靜力量。"
-      }
-    ];
+    let currentCat = 'all';
 
-    const container = document.getElementById("storyLines");
-    storyData.forEach((item, idx) => {
-      const div = document.createElement("div");
-      div.className = "line-item";
-      div.onclick = () => speakLine(idx, div);
-      div.innerHTML = `
-        <div class="line-top">
-          <div class="kr-text">${idx + 1}. ${item.kr}</div>
-          <button type="button" class="speak-btn" onclick="event.stopPropagation(); speakLine(${idx}, this.closest('.line-item'))">🔊 聽發音</button>
-        </div>
-        <div class="rom-text">${item.rom}</div>
-        <div class="zh-text">${item.zh}</div>
-      `;
-      container.appendChild(div);
-    });
+    function selectLang(lang, btn) {
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
 
-    function toggleRom() {
-      const btn = document.getElementById("toggleRomBtn");
-      const active = container.classList.toggle("show-rom");
-      btn.classList.toggle("active", active);
-      btn.textContent = active ? "隱藏羅馬拼音" : "顯示羅馬拼音";
-    }
-
-    function toggleZh() {
-      const btn = document.getElementById("toggleZhBtn");
-      const hidden = container.classList.toggle("hide-zh");
-      btn.classList.toggle("active", hidden);
-      btn.textContent = hidden ? "顯示中文翻譯" : "隱藏中文翻譯";
-    }
-
-    function clearPlaying() {
-      document.querySelectorAll(".line-item.playing, .vocab-card.playing").forEach((el) => {
-        el.classList.remove("playing");
-      });
-    }
-
-    function stopSpeech() {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
-      clearPlaying();
-    }
-
-    function speakKorean(text, el, rate = 0.92) {
-      if (!text || !("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      clearPlaying();
-
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "ko-KR";
-      utter.rate = rate;
-
-      const voices = window.speechSynthesis.getVoices();
-      const koVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("ko"));
-      if (koVoice) {
-        utter.voice = koVoice;
-      }
-
-      if (el) {
-        el.classList.add("playing");
-      }
-      utter.onend = clearPlaying;
-      utter.onerror = clearPlaying;
-      window.speechSynthesis.speak(utter);
-    }
-
-    function speakLine(index, el) {
-      speakKorean(storyData[index].kr, el, 0.92);
-    }
-
-    function speakVocab(cardEl) {
-      const word = cardEl.dataset.speak || cardEl.querySelector(".vocab-kr span")?.textContent.trim();
-      speakKorean(word, cardEl, 0.88);
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      document.querySelectorAll(".vocab-card").forEach((card) => {
-        card.addEventListener("click", () => speakVocab(card));
-        card.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            speakVocab(card);
-          }
-        });
+      document.querySelectorAll('.lang-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === 'panel-' + lang);
       });
 
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.getVoices();
-      }
-    });
+      applyCategoryFilter();
+    }
+
+    function selectCat(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyCategoryFilter();
+    }
+
+    function applyCategoryFilter() {
+      const activePanel = document.querySelector('.lang-panel.active');
+      if (!activePanel) return;
+
+      activePanel.querySelectorAll('.card[data-cat]').forEach(card => {
+        const show = currentCat === 'all' || card.dataset.cat === currentCat;
+        card.classList.toggle('hidden', !show);
+      });
+    }
   </script>
 </body>
 </html>
