@@ -178,16 +178,16 @@
 
     <header>
       <h1>🇰🇷 韓語學習目錄 (Korean Hub)</h1>
-      <p>收錄短文精讀 (S)、文法解析 (G)、實用句型與片語 (P) 及情境會話 (C)</p>
+      <p>收錄情境會話 (C)、文法解析 (G)、句型與片語 (P) 及短文精讀 (S)</p>
     </header>
 
     <div class="filter-bar">
       <button type="button" class="filter-btn active" data-cat="all">全部顯示</button>
-      <button type="button" class="filter-btn" data-cat="s">短文 (S)</button>
+      <button type="button" class="filter-btn" data-cat="c">情境會話 (C)</button>
       <button type="button" class="filter-btn" data-cat="g">文法 (G)</button>
       <button type="button" class="filter-btn" data-cat="p">句型與片語 (P)</button>
-      <button type="button" class="filter-btn" data-cat="c">情境會話 (C)</button>
-      <input type="text" id="searchInput" class="search-input" placeholder="搜尋標題或檔名（例如：mom、상담사、공항）...">
+      <button type="button" class="filter-btn" data-cat="s">短文 (S)</button>
+      <input type="text" id="searchInput" class="search-input" placeholder="搜尋標題或檔名（例如：food、mom、s1、g2、meokda-20）...">
     </div>
 
     <main id="catalogContainer"></main>
@@ -195,28 +195,33 @@
 
   <script>
     const catalogData = {
-      s: [
-        { title: "短文 1 (s1.html)", path: "s/s1.html" },
-        { title: "短文 2 (s2.html)", path: "s/s2.html" },
-        { title: "부대 내 고민 상담사（部隊內的煩惱諮詢師）", path: "s/mom.html" }
+      c: [
+        { title: "機場情境會話 (airport.html)", path: "c/airport.html" },
+        { title: "初次見面情境會話 (first-time.html)", path: "c/first-time.html" }
       ],
       g: [
-        { title: "文法重點整理 (g1.html)", path: "g/g1.html" }
+        { title: "文法 1 (g1.html)", path: "g/g1.html" },
+        { title: "G2｜聖誕新聞核心文法解析 (g2.html)", path: "g/g2.html" }
       ],
       p: [
+        { title: "全部片語總覽 (all-phrases.html)", path: "p/all-phrases.html" },
+        { title: "먹다 20 種用法 (meokda-20.html)", path: "p/meokda-20.html" },
         { title: "實用句型 1 (p1.html)", path: "p/p1.html" },
-        { title: "全部片語總覽 (all-phrases.html)", path: "p/all-phrases.html" }
+        { title: "實用句型 2 (p2.html)", path: "p/p2.html" }
       ],
-      c: [
-        { title: "機場情境會話 (airport.html)", path: "c/airport.html" }
+      s: [
+        { title: "美食短文 (food.html)", path: "s/food.html" },
+        { title: "부대 내 고민 상담사（部隊內的煩惱諮詢師）(mom.html)", path: "s/mom.html" },
+        { title: "短文 1 (s1.html)", path: "s/s1.html" },
+        { title: "短文 2 (s2.html)", path: "s/s2.html" }
       ]
     };
 
     const categoryLabels = {
-      s: "📖 短文 (S)",
+      c: "✈️ 情境會話 (C)",
       g: "🧩 文法 (G)",
       p: "💬 句型與片語 (P)",
-      c: "✈️ 情境會話 (C)"
+      s: "📖 短文 (S)"
     };
 
     let activeCategory = "all";
