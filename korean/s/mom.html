@@ -17,11 +17,7 @@
       --text-muted: #475569;
       --border: #e2e8f0;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       padding: 24px 16px 60px;
@@ -30,27 +26,10 @@
       color: var(--text-main);
       line-height: 1.75;
     }
-
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    .breadcrumb {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-
-    .breadcrumb a {
-      color: var(--primary);
-      text-decoration: none;
-    }
-
-    .breadcrumb a:hover {
-      text-decoration: underline;
-    }
-
+    .container { max-width: 960px; margin: 0 auto; }
+    .breadcrumb { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px; }
+    .breadcrumb a { color: var(--primary); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
     header {
       background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
       color: #ffffff;
@@ -59,18 +38,8 @@
       margin-bottom: 18px;
       box-shadow: 0 8px 20px rgba(30, 58, 138, 0.16);
     }
-
-    header h1 {
-      margin: 0 0 6px;
-      font-size: 1.7rem;
-    }
-
-    header p {
-      margin: 0;
-      color: #dbeafe;
-      font-size: 0.95rem;
-    }
-
+    header h1 { margin: 0 0 6px; font-size: 1.7rem; }
+    header p { margin: 0; color: #dbeafe; font-size: 0.95rem; }
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -87,15 +56,7 @@
       z-index: 100;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
     }
-
-    .controls-left {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      flex: 1;
-    }
-
+    .controls-left { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; flex: 1; }
     .btn-action {
       background: var(--primary);
       color: #ffffff;
@@ -107,11 +68,7 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
-
-    .btn-action:hover {
-      background: var(--primary-dark);
-    }
-
+    .btn-action:hover { background: var(--primary-dark); }
     .btn-toggle {
       background: #ffffff;
       color: var(--primary-dark);
@@ -123,28 +80,9 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
-
-    .btn-toggle.active {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .speed-box {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    select {
-      padding: 6px 10px;
-      border-radius: 6px;
-      border: 1px solid #cbd5e1;
-      font-size: 0.9rem;
-      background: #ffffff;
-    }
-
+    .btn-toggle.active { background: var(--primary); color: #ffffff; }
+    .speed-box { display: flex; align-items: center; gap: 6px; font-size: 0.9rem; color: var(--text-muted); }
+    select { padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem; background: #ffffff; }
     .para-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -154,7 +92,6 @@
       margin-bottom: 18px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
-
     .para-header {
       display: flex;
       flex-wrap: wrap;
@@ -165,7 +102,6 @@
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
-
     .para-badge {
       display: inline-block;
       font-size: 0.85rem;
@@ -175,7 +111,6 @@
       padding: 3px 12px;
       border-radius: 999px;
     }
-
     .speak-btn {
       background: var(--primary);
       color: #ffffff;
@@ -187,11 +122,7 @@
       cursor: pointer;
       white-space: nowrap;
     }
-
-    .speak-btn:hover {
-      background: var(--primary-dark);
-    }
-
+    .speak-btn:hover { background: var(--primary-dark); }
     .text-block {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -199,52 +130,13 @@
       padding: 14px 16px;
       margin-bottom: 14px;
     }
-
-    .kr-text {
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: #0f172a;
-      white-space: pre-line;
-      margin-bottom: 8px;
-    }
-
-    .zh-text {
-      font-size: 0.96rem;
-      color: #334155;
-      white-space: pre-line;
-      border-top: 1px dashed #cbd5e1;
-      padding-top: 8px;
-    }
-
-    .section-label {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-      margin: 12px 0 8px;
-    }
-
-    .grammar-list {
-      margin: 0 0 14px;
-      padding-left: 20px;
-      font-size: 0.94rem;
-      color: #1e293b;
-    }
-
-    .grammar-list li {
-      margin-bottom: 6px;
-    }
-
-    .vocab-list {
-      margin: 0;
-      padding-left: 20px;
-      font-size: 0.94rem;
-      color: #1e293b;
-    }
-
-    .vocab-list li {
-      margin-bottom: 5px;
-    }
-
+    .kr-text { font-size: 1.12rem; font-weight: 700; color: #0f172a; white-space: pre-line; margin-bottom: 8px; }
+    .zh-text { font-size: 0.96rem; color: #334155; white-space: pre-line; border-top: 1px dashed #cbd5e1; padding-top: 8px; }
+    .section-label { font-size: 0.92rem; font-weight: 700; color: var(--primary-dark); margin: 12px 0 8px; }
+    .grammar-list { margin: 0 0 14px; padding-left: 20px; font-size: 0.94rem; color: #1e293b; }
+    .grammar-list li { margin-bottom: 6px; }
+    .vocab-list { margin: 0; padding-left: 20px; font-size: 0.94rem; color: #1e293b; }
+    .vocab-list li { margin-bottom: 5px; }
     .vocab-btn {
       background: none;
       border: 1px solid #cbd5e1;
@@ -257,44 +149,22 @@
       cursor: pointer;
       margin-right: 4px;
     }
-
-    .vocab-btn:hover {
-      background-color: var(--primary-light);
-      border-color: var(--primary);
-      color: var(--primary-dark);
-    }
-
-    .vocab-rom {
-      color: var(--accent);
-      font-weight: 600;
-      font-size: 0.88rem;
-    }
-
+    .vocab-btn:hover { background-color: var(--primary-light); border-color: var(--primary); color: var(--primary-dark); }
+    .vocab-rom { color: var(--accent); font-weight: 600; font-size: 0.88rem; }
     body.korean-only .zh-text,
-    body.korean-only .details-section {
-      display: none;
-    }
-
-    .status-bar {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-top: 10px;
-    }
+    body.korean-only .details-section { display: none; }
+    .status-bar { font-size: 0.88rem; color: var(--text-muted); margin-top: 10px; }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="breadcrumb">
-      <a href="../../index.html">主頁</a> &gt;
-      <a href="../index.html">韓語 (Korean)</a> &gt;
-      短文 (S)
+      <a href="../../index.html">主頁</a> &gt; <a href="../index.html">韓語 (Korean)</a> &gt; 短文 (S)
     </div>
-
     <header>
       <h1>📖 韓語短文精讀（韓文・中文翻譯・文法・字彙）</h1>
       <p>分段呈現韓文原文、中文翻譯、重點文法與單字發音朗讀</p>
     </header>
-
     <div class="toolbar">
       <div class="controls-left">
         <button type="button" class="btn-action" onclick="speakAll()">🔊 朗讀全文</button>
@@ -311,6 +181,7 @@
     </div>
 
     <main id="contentContainer"></main>
+
     <div class="status-bar" id="statusBar">點擊各段「🔊 朗讀」或單字按鈕即可聆聽韓語發音。</div>
   </div>
 
@@ -367,4 +238,107 @@
           { word: "병영 생활", rom: "byeong-yeong saeng-hwal", meaning: "軍營生活" },
           { word: "어려움을 겪다", rom: "eo-ryeo-u-meul gyeok-da", meaning: "遭遇困難、經歷難處" },
           { word: "케어하다", rom: "ke-eo-ha-da", meaning: "照料、關懷" },
-          { word: "권유하다", rom: "gwon-yu-ha-
+          { word: "권유하다", rom: "gwon-yu-ha-da", meaning: "勸說、提議" }
+        ]
+      },
+      {
+        label: "第四段",
+        korean: "（請在此填入第四段韓文原文）",
+        translation: "（請在此填入第四段中文翻譯）",
+        grammar: [
+          "（請在此填入第四段重點文法）"
+        ],
+        vocabulary: [
+          { word: "단어", rom: "dan-eo", meaning: "單字" }
+        ]
+      },
+      {
+        label: "第五段",
+        korean: "（請在此填入第五段韓文原文）",
+        translation: "（請在此填入第五段中文翻譯）",
+        grammar: [
+          "（請在此填入第五段重點文法）"
+        ],
+        vocabulary: [
+          { word: "단어", rom: "dan-eo", meaning: "單字" }
+        ]
+      }
+    ];
+
+    function renderContent() {
+      const container = document.getElementById("contentContainer");
+      container.innerHTML = paragraphs.map((p, idx) => `
+        <section class="para-card">
+          <div class="para-header">
+            <span class="para-badge">${p.label}</span>
+            <button type="button" class="speak-btn" onclick="speakParagraph(${idx})">🔊 朗讀本段</button>
+          </div>
+          <div class="text-block">
+            <div class="kr-text">${p.korean}</div>
+            <div class="zh-text">${p.translation}</div>
+          </div>
+          <div class="details-section">
+            <div class="section-label">📌 重點文法</div>
+            <ul class="grammar-list">
+              ${p.grammar.map(g => `<li>${g}</li>`).join("")}
+            </ul>
+            <div class="section-label">📚 核心單字（點擊發音）</div>
+            <ul class="vocab-list">
+              ${p.vocabulary.map(v => `
+                <li>
+                  <button type="button" class="vocab-btn" onclick="speakText('${v.word.replace(/'/g, "\\'")}')">${v.word}</button>
+                  <span class="vocab-rom">[${v.rom}]</span>：${v.meaning}
+                </li>
+              `).join("")}
+            </ul>
+          </div>
+        </section>
+      `).join("");
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) {
+        document.getElementById("statusBar").textContent = "您的瀏覽器不支援語音朗讀功能。";
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "ko-KR";
+      utterance.rate = parseFloat(document.getElementById("rateSelect").value) || 0.95;
+      document.getElementById("statusBar").textContent = `正在朗讀：${text.slice(0, 30)}${text.length > 30 ? "..." : ""}`;
+      utterance.onend = () => {
+        document.getElementById("statusBar").textContent = "朗讀完畢。";
+      };
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function speakParagraph(index) {
+      if (paragraphs[index]) {
+        speakText(paragraphs[index].korean);
+      }
+    }
+
+    function speakAll() {
+      const fullText = paragraphs.map(p => p.korean).join("\n");
+      speakText(fullText);
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        document.getElementById("statusBar").textContent = "已停止朗讀。";
+      }
+    }
+
+    function toggleKoreanOnly() {
+      document.body.classList.toggle("korean-only");
+      const btn = document.getElementById("toggleKrBtn");
+      const isKrOnly = document.body.classList.contains("korean-only");
+      btn.classList.toggle("active", isKrOnly);
+      btn.textContent = isKrOnly ? "👁️ 顯示全部內容" : "👁️ 只顯示韓文";
+    }
+
+    renderContent();
+  </script>
+</body>
+</html>
