@@ -17,7 +17,11 @@
       --text-muted: #475569;
       --border: #e2e8f0;
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       padding: 24px 16px 60px;
@@ -26,27 +30,203 @@
       color: var(--text-main);
       line-height: 1.7;
     }
-    .container { max-width: 960px; margin: 0 auto; }
-    .breadcrumb { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px; }
-    .breadcrumb a { color: var(--primary); text-decoration: none; }
-    .breadcrumb a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* 1. 返回 language/index.html 導覽列 */
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background-color: var(--bg-card);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background-color: var(--primary-light);
+      border-color: var(--primary);
+    }
+
     header {
       background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
       color: #ffffff;
       padding: 24px 28px;
       border-radius: 16px;
-      margin-bottom: 18px;
+      margin-bottom: 24px;
       box-shadow: 0 8px 20px rgba(30, 58, 138, 0.16);
     }
-    header h1 { margin: 0 0 6px; font-size: 1.7rem; }
-    header p { margin: 0; color: #dbeafe; font-size: 0.95rem; }
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.7rem;
+    }
+
+    header p {
+      margin: 0;
+      color: #dbeafe;
+      font-size: 0.95rem;
+    }
+
+    /* 四大分類網格 */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .category-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 16px;
-      margin-bottom: 20
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .category-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--primary-light);
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+    }
+
+    .category-badge {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .lesson-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lesson-list a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background-color: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.18s ease;
+    }
+
+    .lesson-list a:hover {
+      background-color: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      transform: translateX(3px);
+    }
+
+    .lesson-list a::after {
+      content: "→";
+      color: var(--primary);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 1. 返回上一層 languages/index.html -->
+    <nav class="breadcrumb" aria-label="麵包屑導覽">
+      <a href="../index.html" class="back-btn">← 返回 Language Hub 首頁</a>
+      <span>目前位置：韓語學習目錄</span>
+    </nav>
+
+    <header>
+      <h1>🇰🇷 韓語學習目錄</h1>
+      <p>依「文法、短句、會話、短文」四大主題分類整理，點選項目即可開始學習。</p>
+    </header>
+
+    <!-- 2. 韓文四項分類及各檔中文標題連結 -->
+    <main class="category-grid">
+      <!-- 一、文法 (g/) -->
+      <section class="category-card">
+        <h2 class="category-title">
+          <span>📘 文法</span>
+          <span class="category-badge">2 篇</span>
+        </h2>
+        <ul class="lesson-list">
+          <li><a href="g/g1.html">韓語基礎文法（一）</a></li>
+          <li><a href="g/g2.html">韓語基礎文法（二）</a></li>
+        </ul>
+      </section>
+
+      <!-- 二、短句 (p/) -->
+      <section class="category-card">
+        <h2 class="category-title">
+          <span>💬 短句</span>
+          <span class="category-badge">4 篇</span>
+        </h2>
+        <ul class="lesson-list">
+          <li><a href="p/all-phrases.html">常用韓語短句總整理</a></li>
+          <li><a href="p/meokda-20.html">「먹다（吃）」20 個實用短句</a></li>
+          <li><a href="p/p1.html">生活實用短句（一）</a></li>
+          <li><a href="p/p2.html">生活實用短句（二）</a></li>
+        </ul>
+      </section>
+
+      <!-- 三、會話 (c/) -->
+      <section class="category-card">
+        <h2 class="category-title">
+          <span>🗣️ 會話</span>
+          <span class="category-badge">4 篇</span>
+        </h2>
+        <ul class="lesson-list">
+          <li><a href="c/airport.html">機場情境會話</a></li>
+          <li><a href="c/first-time.html">初次見面自我介紹會話</a></li>
+          <li><a href="c/taxi.html">搭乘計程車會話</a></li>
+          <li><a href="c/wakeup.html">早晨起床日常會話</a></li>
+        </ul>
+      </section>
+
+      <!-- 四、短文 (s/) -->
+      <section class="category-card">
+        <h2 class="category-title">
+          <span>📖 短文</span>
+          <span class="category-badge">5 篇</span>
+        </h2>
+        <ul class="lesson-list">
+          <li><a href="s/food.html">韓國美食介紹短文</a></li>
+          <li><a href="s/mom.html">關於媽媽的短文</a></li>
+          <li><a href="s/s1.html">韓語閱讀短文（一）</a></li>
+          <li><a href="s/s2.html">韓語閱讀短文（二）</a></li>
+          <li><a href="s/wedding.html">韓國婚禮文化短文</a></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
