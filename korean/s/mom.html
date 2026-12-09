@@ -11,6 +11,10 @@
       --primary-dark: #1e40af;
       --primary-light: #eff6ff;
       --accent: #db2777;
+      --speaking-bg: #fffbeb;
+      --speaking-border: #d97706;
+      --speaking-badge-bg: #fef3c7;
+      --speaking-badge-text: #92400e;
       --bg-page: #f4f6f9;
       --bg-card: #ffffff;
       --text-main: #0f172a;
@@ -91,6 +95,13 @@
       padding: 20px 24px;
       margin-bottom: 18px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .para-card.is-speaking {
+      background-color: var(--speaking-bg);
+      border-color: #fcd34d;
+      border-left: 6px solid var(--speaking-border);
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.16);
     }
     .para-header {
       display: flex;
@@ -102,6 +113,7 @@
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
+    .para-header-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .para-badge {
       display: inline-block;
       font-size: 0.85rem;
@@ -111,6 +123,17 @@
       padding: 3px 12px;
       border-radius: 999px;
     }
+    .speaking-tag {
+      display: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--speaking-badge-text);
+      background: var(--speaking-badge-bg);
+      border: 1px solid #f59e0b;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .para-card.is-speaking .speaking-tag { display: inline-block; }
     .speak-btn {
       background: var(--primary);
       color: #ffffff;
@@ -123,12 +146,17 @@
       white-space: nowrap;
     }
     .speak-btn:hover { background: var(--primary-dark); }
+    .para-card.is-speaking .speak-btn { background: var(--speaking-border); }
     .text-block {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 10px;
       padding: 14px 16px;
       margin-bottom: 14px;
+    }
+    .para-card.is-speaking .text-block {
+      background: #ffffff;
+      border-color: #fde68a;
     }
     .kr-text { font-size: 1.12rem; font-weight: 700; color: #0f172a; white-space: pre-line; margin-bottom: 8px; }
     .zh-text { font-size: 0.96rem; color: #334155; white-space: pre-line; border-top: 1px dashed #cbd5e1; padding-top: 8px; }
@@ -151,8 +179,14 @@
     }
     .vocab-btn:hover { background-color: var(--primary-light); border-color: var(--primary); color: var(--primary-dark); }
     .vocab-rom { color: var(--accent); font-weight: 600; font-size: 0.88rem; }
+
+    /* 只顯示韓文模式 */
     body.korean-only .zh-text,
     body.korean-only .details-section { display: none; }
+
+    /* 朗讀全文模式：只顯示韓文及中文翻譯，隱藏文法與單字 */
+    body.reading-all-mode .details-section { display: none; }
+
     .status-bar { font-size: 0.88rem; color: var(--text-muted); margin-top: 10px; }
   </style>
 </head>
@@ -243,34 +277,53 @@
       },
       {
         label: "第四段",
-        korean: "（請在此填入第四段韓文原文）",
-        translation: "（請在此填入第四段中文翻譯）",
+        korean: "집에서 멀지 않은 거리였기에 일과가 끝난 뒤라면 긍정적으로 생각해보겠다는 은주.",
+        translation: "因為距離家裡不算太遠，如果是日課（日常作息／工作）結束之後的話，恩珠表示會正面地考慮看看。",
         grammar: [
-          "（請在此填入第四段重點文法）"
+          "-았/었- + 기에：表示原因或理由，「因為……所以」（거리였기에 因為是……的距離）。",
+          "-(으)ㄴ/는 뒤라면：表示「如果是……之後的話」，結合了時間先後與假設條件（끝난 뒤라면 如果是結束之後的話）。",
+          "-아/어 보겠다는：由「-아/어 보다（試試看）＋ -겠-（意志）＋ -다는（間接引述定語形）」組成，表示「說要……看看的（想法／態度）」。"
         ],
         vocabulary: [
-          { word: "단어", rom: "dan-eo", meaning: "單字" }
+          { word: "거리", rom: "geo-ri", meaning: "距離" },
+          { word: "일과", rom: "il-gwa", meaning: "日課、日常作息／工作日程" },
+          { word: "끝나다", rom: "kkeut-na-da", meaning: "結束、完結" },
+          { word: "긍정적으로", rom: "geung-jeong-jeo-geu-ro", meaning: "正面地、肯定地" },
+          { word: "생각해 보다", rom: "saeng-gak-hae bo-da", meaning: "思考看看、考慮看看" }
         ]
       },
       {
         label: "第五段",
-        korean: "（請在此填入第五段韓文原文）",
-        translation: "（請在此填入第五段中文翻譯）",
+        korean: "이어서 출입 가능한 부대시설을 안내 받던 그녀는 부대에서 인사하러 온 간부들과 서로 인사하며 함께 술자리를 갖게 된다.",
+        translation: "接著，正在接受可出入部隊設施導覽的她，與前來部隊打招呼的幹部們互相寒暄，並一起參加了酒局。",
         grammar: [
-          "（請在此填入第五段重點文法）"
+          "-(으)ㄴ/는（定語形）：修飾後方名詞（가능한 可能的；온 前來的）。",
+          "-던：表示過去未完成、持續或反覆的狀態，「當時正在……」（안내 받던 當時正在接受導覽的）。",
+          "-아/어지다 / -게 되다：此處「갖게 된다」表示情勢或自然發展下「變成……／開始有了……」（함께 술자리를 갖게 된다 變成了一起聚餐喝酒）。"
         ],
         vocabulary: [
-          { word: "단어", rom: "dan-eo", meaning: "單字" }
+          { word: "이어서", rom: "i-eo-seo", meaning: "接著、緊接著" },
+          { word: "출입", rom: "chur-ip", meaning: "出入、進出" },
+          { word: "부대시설", rom: "bu-dae-si-seol", meaning: "部隊設施" },
+          { word: "안내 받다", rom: "an-nae bat-da", meaning: "接受引導、接受導覽說明" },
+          { word: "서로 인사하다", rom: "seo-ro in-sa-ha-da", meaning: "互相問候、互相打招呼" },
+          { word: "술자리", rom: "sul-ja-ri", meaning: "酒局、喝酒聚會" }
         ]
       }
     ];
 
+    let isReadingAll = false;
+    let activeSpeechSession = 0;
+
     function renderContent() {
       const container = document.getElementById("contentContainer");
       container.innerHTML = paragraphs.map((p, idx) => `
-        <section class="para-card">
+        <section id="para-card-${idx}" class="para-card">
           <div class="para-header">
-            <span class="para-badge">${p.label}</span>
+            <div class="para-header-left">
+              <span class="para-badge">${p.label}</span>
+              <span class="speaking-tag">🔊 朗讀中</span>
+            </div>
             <button type="button" class="speak-btn" onclick="speakParagraph(${idx})">🔊 朗讀本段</button>
           </div>
           <div class="text-block">
@@ -296,41 +349,140 @@
       `).join("");
     }
 
+    function highlightParagraph(index) {
+      document.querySelectorAll(".para-card").forEach((card, idx) => {
+        card.classList.toggle("is-speaking", idx === index);
+      });
+      if (index !== null && index !== undefined) {
+        const targetCard = document.getElementById(`para-card-${index}`);
+        if (targetCard) {
+          targetCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+    }
+
+    function clearReadingAllMode() {
+      isReadingAll = false;
+      document.body.classList.remove("reading-all-mode");
+    }
+
+    function speakSingleUtterance(text, sessionId, onDone) {
+      if (!("speechSynthesis" in window)) {
+        document.getElementById("statusBar").textContent = "您的瀏覽器不支援語音朗讀功能。";
+        clearReadingAllMode();
+        highlightParagraph(null);
+        return;
+      }
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "ko-KR";
+      utterance.rate = parseFloat(document.getElementById("rateSelect").value) || 0.95;
+
+      utterance.onstart = () => {
+        if (sessionId !== activeSpeechSession) return;
+        document.getElementById("statusBar").textContent = `正在朗讀：${text.slice(0, 32)}${text.length > 32 ? "..." : ""}`;
+      };
+
+      utterance.onend = () => {
+        if (sessionId !== activeSpeechSession) return;
+        if (typeof onDone === "function") onDone();
+      };
+
+      utterance.onerror = () => {
+        if (sessionId !== activeSpeechSession) return;
+        clearReadingAllMode();
+        highlightParagraph(null);
+        document.getElementById("statusBar").textContent = "朗讀中斷或發生錯誤。";
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
     function speakText(text) {
       if (!("speechSynthesis" in window)) {
         document.getElementById("statusBar").textContent = "您的瀏覽器不支援語音朗讀功能。";
         return;
       }
+      activeSpeechSession += 1;
+      const sessionId = activeSpeechSession;
+      clearReadingAllMode();
+      highlightParagraph(null);
       window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "ko-KR";
-      utterance.rate = parseFloat(document.getElementById("rateSelect").value) || 0.95;
-      document.getElementById("statusBar").textContent = `正在朗讀：${text.slice(0, 30)}${text.length > 30 ? "..." : ""}`;
-      utterance.onend = () => {
+
+      speakSingleUtterance(text, sessionId, () => {
         document.getElementById("statusBar").textContent = "朗讀完畢。";
-      };
-      window.speechSynthesis.speak(utterance);
+      });
     }
 
     function speakParagraph(index) {
-      if (paragraphs[index]) {
-        speakText(paragraphs[index].korean);
-      }
+      if (!paragraphs[index]) return;
+      activeSpeechSession += 1;
+      const sessionId = activeSpeechSession;
+      clearReadingAllMode();
+      window.speechSynthesis.cancel();
+      highlightParagraph(index);
+
+      speakSingleUtterance(paragraphs[index].korean, sessionId, () => {
+        highlightParagraph(null);
+        document.getElementById("statusBar").textContent = `${paragraphs[index].label}朗讀完畢。`;
+      });
     }
 
     function speakAll() {
-      const fullText = paragraphs.map(p => p.korean).join("\n");
-      speakText(fullText);
+      if (!("speechSynthesis" in window)) {
+        document.getElementById("statusBar").textContent = "您的瀏覽器不支援語音朗讀功能。";
+        return;
+      }
+      activeSpeechSession += 1;
+      const sessionId = activeSpeechSession;
+      window.speechSynthesis.cancel();
+
+      // 朗讀全文時：只顯示韓文及中文翻譯，並確保不會被「只顯示韓文」蓋掉中文翻譯
+      document.body.classList.remove("korean-only");
+      const krBtn = document.getElementById("toggleKrBtn");
+      if (krBtn) {
+        krBtn.classList.remove("active");
+        krBtn.textContent = "👁️ 只顯示韓文";
+      }
+      isReadingAll = true;
+      document.body.classList.add("reading-all-mode");
+
+      let currentIdx = 0;
+
+      function playNext() {
+        if (sessionId !== activeSpeechSession || !isReadingAll) return;
+        if (currentIdx >= paragraphs.length) {
+          highlightParagraph(null);
+          clearReadingAllMode();
+          document.getElementById("statusBar").textContent = "全文朗讀完畢。";
+          return;
+        }
+        const item = paragraphs[currentIdx];
+        highlightParagraph(currentIdx);
+        document.getElementById("statusBar").textContent = `正在朗讀全文（${item.label}）...`;
+
+        speakSingleUtterance(item.korean, sessionId, () => {
+          currentIdx += 1;
+          playNext();
+        });
+      }
+
+      playNext();
     }
 
     function stopSpeech() {
+      activeSpeechSession += 1;
+      clearReadingAllMode();
+      highlightParagraph(null);
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
-        document.getElementById("statusBar").textContent = "已停止朗讀。";
       }
+      document.getElementById("statusBar").textContent = "已停止朗讀，並恢復完整顯示。";
     }
 
     function toggleKoreanOnly() {
+      if (isReadingAll) {
+        clearReadingAllMode();
+      }
       document.body.classList.toggle("korean-only");
       const btn = document.getElementById("toggleKrBtn");
       const isKrOnly = document.body.classList.contains("korean-only");
