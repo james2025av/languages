@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>搭乘計程車（택시 타기）| 韓語會話 (C)</title>
-  <link rel="stylesheet" href="../../style.css" />
   <style>
     :root {
       --primary: #2563eb;
@@ -47,6 +46,7 @@
     .breadcrumb a {
       color: var(--primary);
       text-decoration: none;
+      font-weight: 600;
     }
 
     .breadcrumb a:hover {
@@ -174,11 +174,30 @@
       position: relative;
     }
 
+    /* 朗讀全文模式：只顯示韓文與中文翻譯 */
+    body.reading-mode .pron-row,
+    body.reading-mode .notes-box {
+      display: none;
+    }
+
+    body.reading-mode .extra-details {
+      border-top: none;
+      margin-top: 2px;
+      padding-top: 2px;
+    }
+
+    body.reading-mode .zh-line {
+      margin-bottom: 0;
+      font-size: 1.08rem;
+    }
+
+    /* 特別標示目前正在朗讀的段落 */
     .dialogue-card.reading-active {
       background-color: var(--highlight-bg);
       border-color: var(--highlight-border);
-      box-shadow: 0 6px 18px rgba(234, 179, 8, 0.28);
-      transform: scale(1.01);
+      border-left: 6px solid #ca8a04;
+      box-shadow: 0 10px 24px rgba(202, 138, 4, 0.26);
+      transform: scale(1.012);
     }
 
     .reading-badge {
@@ -247,7 +266,7 @@
     }
 
     .kr-line {
-      font-size: 1.25rem;
+      font-size: 1.28rem;
       font-weight: 700;
       color: #0f172a;
       margin-bottom: 6px;
@@ -346,8 +365,8 @@
 
     <div class="toolbar">
       <div class="btn-group">
-        <button type="button" class="btn btn-primary" onclick="playAllDialogue()">🔊 朗讀全文（同步高亮段落）</button>
-        <button type="button" class="btn btn-stop" onclick="stopAllSpeech()">⏹ 停止朗讀</button>
+        <button type="button" id="playAllBtn" class="btn btn-primary" onclick="playAllDialogue()">🔊 朗讀全文（同步高亮段落）</button>
+        <button type="button" id="stopBtn" class="btn btn-stop" onclick="stopAllSpeech()">⏹ 停止朗讀</button>
         <button type="button" id="modeToggleBtn" class="btn btn-toggle" onclick="toggleDialogueOnly()">📖 只顯示會話內容</button>
       </div>
       <div class="speed-box">
@@ -886,7 +905,7 @@
       const card = document.getElementById(`card-${idx}`);
       if (card) {
         card.classList.add("reading-active");
-        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
       }
     }
 
@@ -923,6 +942,7 @@
       if (!dialogueData.length) return;
       isPlayingAll = true;
       currentIndex = 0;
+      document.body.classList.add("reading-mode");
       playNextInSequence();
     }
 
@@ -943,6 +963,7 @@
     function stopAllSpeech() {
       isPlayingAll = false;
       currentIndex = -1;
+      document.body.classList.remove("reading-mode");
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
