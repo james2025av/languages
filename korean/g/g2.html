@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>G2｜聖誕新聞核心文法解析 | 韓語文法 (G)</title>
+  <title>G2｜韓語文法整理與語尾辨析 | 韓語文法 (G)</title>
   <link rel="stylesheet" href="../../style.css">
   <style>
     :root {
@@ -55,17 +55,25 @@
       color: var(--text-muted);
     }
 
+    .unit-heading {
+      margin: 28px 0 14px;
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+    }
+
     .grammar-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 24px 28px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .grammar-title {
       margin: 0 0 12px;
-      font-size: 1.3rem;
+      font-size: 1.22rem;
       color: var(--primary);
       border-left: 4px solid var(--accent);
       padding-left: 12px;
@@ -75,18 +83,18 @@
       background: var(--primary-light);
       border-radius: 10px;
       padding: 14px 18px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .section-label {
       font-weight: 700;
-      margin: 16px 0 8px;
+      margin: 14px 0 8px;
       color: var(--text-main);
     }
 
     .example-item {
       border-bottom: 1px dashed var(--border);
-      padding: 10px 0;
+      padding: 9px 0;
     }
 
     .example-item:last-child {
@@ -94,7 +102,7 @@
     }
 
     .kr {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       font-weight: 600;
       color: var(--text-main);
     }
@@ -122,71 +130,184 @@
 <body>
   <div class="container">
     <header class="page-header">
-      <h1>G2｜聖誕新聞核心文法解析</h1>
-      <p>補充口語互動與語氣表達文法：替對方做事的「-아/어 주다」與柔和提議徵詢的「-(으)ㄹ까?」</p>
+      <h1>G2｜韓語文法整理與語尾辨析</h1>
+      <p>涵蓋助詞連接、過去經驗與時間語序、進行／計畫／願望、因果轉折、語氣終結詞尾及易混淆語尾與詞彙辨析。</p>
     </header>
 
-    <!-- 文法 1：-아/어 주다 -->
-    <section class="grammar-card" id="grammar-a-eo-juda">
-      <h2 class="grammar-title">1. -아/어 주다｜「替對方做」的主動配合語感</h2>
+    <!-- 一、助詞與名詞連接 -->
+    <h2 class="unit-heading">一、助詞與名詞連接</h2>
 
+    <section class="grammar-card" id="wa-gwa">
+      <h3 class="grammar-title">와 / 과（和、與）</h3>
       <div class="nuance-box">
-        <strong>核心語感：</strong>像 <code>빨아줄까?</code> 和 <code>해줄까?</code> 都包含 <strong>-아/어 주다</strong>，重點在於「<strong>我為你做這件事</strong>」，帶有主動幫忙、配合或滿足對方需求與心情的意味。
+        <strong>規則與語境：</strong>依前方名詞最後一個音節是否有收音（받침）決定。<code>와/과</code> 多用於書面語、新聞或文章敘述；日常口語較常使用 <code>하고</code> 或 <code>(이)랑</code>。
       </div>
+      <div class="example-item">
+        <div class="kr">몸매 + 와 → 몸매와（身材和……）</div>
+        <div class="zh">無收音接 <code>와</code>；口語也常見 <code>몸매하고 미모로</code>（以身材和美貌……）。</div>
+      </div>
+      <div class="example-item">
+        <div class="kr">책 + 과 → 책과（書本和……）</div>
+        <div class="zh">有收音接 <code>과</code>。</div>
+      </div>
+    </section>
 
-      <div class="section-label">例句與中文翻譯</div>
-      <div class="example-item">
-        <div class="kr">이 옷 내가 빨아줄까?</div>
-        <div class="zh">這件衣服我幫你洗好嗎？（主動替對方洗衣服）</div>
+    <section class="grammar-card" id="man-eul-reul-i-ga">
+      <h3 class="grammar-title">-만（只、僅）、-을/를（受格助詞）、-이/가（主格助詞）</h3>
+      <div class="nuance-box">
+        <strong>連接規則：</strong>
+        <ul class="vocab-list">
+          <li><span class="vocab-word">-만</span>：直接接在名詞後方，不需區分有無收音；<code>조금만</code>（稍微、只一點點）在口語中常縮寫為 <code>좀만</code>。</li>
+          <li><span class="vocab-word">-을/를</span>：標示動作的受詞，常接在動詞前。</li>
+          <li><span class="vocab-word">-이/가</span>：標示主語。</li>
+        </ul>
       </div>
       <div class="example-item">
-        <div class="kr">오늘 저녁은 내가 만들어 줄게.</div>
-        <div class="zh">今天晚餐我做給你吃。（表達願意為對方付出、滿足對方）</div>
+        <div class="kr">한 번만 / 조금만 → 좀만</div>
+        <div class="zh"><code>한 번만</code> 表示「只有一次／只要一次」；<code>조금만</code> 縮略為 <code>좀만</code>。</div>
       </div>
       <div class="example-item">
-        <div class="kr">무거워 보이는데 좀 들어 줄까요?</div>
-        <div class="zh">看起來很重，我來幫你拿一點好嗎？（禮貌地主動提供協助）</div>
+        <div class="kr">잘하다 前的 名詞 + -을/를 / 지하철역이</div>
+        <div class="zh"><code>잘하다</code>（「擅長」）前常搭配「名詞 + <code>-을/를</code>」；<code>지하철역이</code> 則以 <code>-이</code> 標示「地鐵站」為主語。</div>
       </div>
+    </section>
 
-      <div class="section-label">核心字彙</div>
+    <!-- 二、過去經驗與時間表現 -->
+    <h2 class="unit-heading">二、過去經驗與時間表現</h2>
+
+    <section class="grammar-card" id="eun-jeok-time">
+      <h3 class="grammar-title">-(으)ㄴ 적（曾經……過）與時間句型語序</h3>
+      <div class="nuance-box">
+        <strong>結構與變化：</strong><code>적</code> 為依存名詞（의존 명사），意為「……的經驗／時候」，用來表達過去是否曾經歷某事。
+      </div>
+      <div class="example-item">
+        <div class="kr">무슨 -ㄴ 적：한 적、본 적、간 적</div>
+        <div class="zh">無收音動詞接 <code>-ㄴ 적</code>，分別表示「做過」、「看過」、「去過」。</div>
+      </div>
+      <div class="example-item">
+        <div class="kr">무슨 -은 적：먹은 적、들은 적</div>
+        <div class="zh">有收音動詞接 <code>-은 적</code>，分別表示「吃過」、「聽過」。</div>
+      </div>
+      <div class="example-item">
+        <div class="kr">듣다 + -아/어 보다 + -(으)ㄴ → 들어본</div>
+        <div class="zh"><code>듣다</code>（「聽」）遇母音 <code>-어</code> 發生 <code>ㄷ</code> 不規則變化（<code>ㄷ → ㄹ</code>），結合 <code>-아/어 보다</code> 後轉成過去經驗定語形 <code>들어본</code>（「聽過的」）。</div>
+      </div>
+      <div class="section-label">時間句型語序</div>
       <ul class="vocab-list">
-        <li><span class="vocab-word">빨다</span>：洗（衣物、抹布等；遇到母音 <code>ㅏ</code> 縮略為 <code>빨아</code>）</li>
-        <li><span class="vocab-word">하다</span>：做、執行（搭配 <code>-아/어 주다</code> 形成 <code>해 주다</code>，常指替對方張羅或做事）</li>
-        <li><span class="vocab-word">만들다</span>：製作、煮（<code>ㄹ</code> 語幹接 <code>-아/어 주다</code> 時為 <code>만들어 주다</code>）</li>
-        <li><span class="vocab-word">들다</span>：拿、提、舉起（此處為 <code>ㄷ</code> 不規則變化，接 <code>-어 주다</code> 為 <code>들어 주다</code>）</li>
-        <li><span class="vocab-word">무겁다</span>：重的（<code>ㅂ</code> 不規則變化，<code>무거워 보이다</code> 表示「看起來很重」）</li>
+        <li><span class="vocab-word">時間 + 有/……的時候 + 通常 + 做什麼</span>：用於表達或詢問某段時間通常做什麼事的標準韓語語序。</li>
       </ul>
     </section>
 
-    <!-- 文法 2：-(으)ㄹ까? -->
-    <section class="grammar-card" id="grammar-eulkka">
-      <h2 class="grammar-title">2. -(으)ㄹ까?｜柔和的提議、商量與徵詢語氣</h2>
+    <!-- 三、進行式、未來計畫與願望 -->
+    <h2 class="unit-heading">三、進行式、未來計畫與願望</h2>
 
+    <section class="grammar-card" id="prog-plan-wish">
+      <h3 class="grammar-title">-고 있어요、-(으)ㄹ 거예요 vs. -고 싶어요、-(으)ㄹ게요</h3>
       <div class="nuance-box">
-        <strong>核心語感：</strong>放在句尾時，不像一般疑問句那樣冷冰冰地問事實，而是像在問「<strong>要不要我……呢？</strong>」「<strong>我這樣做可以嗎？</strong>」，語氣比較柔和，帶點商量、試探或撒嬌感；常與 <code>-아/어 주다</code> 結合為 <code>-아/어 줄까?</code>，聽起來更貼心自然。
+        <strong>語氣對比：</strong><code>-고 있어요</code> 表達現在進行式；<code>-(으)ㄹ 거예요</code> 偏重已決定的計畫、安排或推測；<code>-고 싶어요</code> 偏重內心願望或渴望；<code>-(으)ㄹ게요</code> 則用於當下決定、主動幫忙或作出承諾。
       </div>
+      <div class="example-item">
+        <div class="kr">동사 어간 + -고 있어요</div>
+        <div class="zh">動詞詞幹直接加上 <code>-고 있어요</code>，表示「正在……」。</div>
+      </div>
+      <div class="example-item">
+        <div class="kr">-(으)ㄹ 거예요 vs. -고 싶어요</div>
+        <div class="zh"><code>-(으)ㄹ 거예요</code> 意為「將要……／打算……」（強調計畫或推測）；<code>-고 싶어요</code> 意為「想要……」（強調內心願望，不一定已排定計畫）。</div>
+      </div>
+      <div class="example-item">
+        <div class="kr">생각하다 + -아/어 보다 + -(으)ㄹ게요 → 생각해 볼게요 [볼께요]</div>
+        <div class="zh"><code>-(으)ㄹ게요</code>（無收音接 <code>-ㄹ게요</code>，有收音接 <code>-을게요</code>）意為「我會……喔／我來……吧」。<code>생각해 볼게요</code> 表示「我會考慮看看」（語境上也常作委婉拒絕）；<code>볼게요</code> 中的 <code>ㄹ</code> 後接 <code>ㄱ</code> 發生緊音化，讀作 <code>[볼께요]</code>。</div>
+      </div>
+    </section>
 
-      <div class="section-label">例句與中文翻譯</div>
-      <div class="example-item">
-        <div class="kr">커피 한잔 마실까?</div>
-        <div class="zh">要不要喝杯咖啡呢？（柔和地向對方提議、商量）</div>
-      </div>
-      <div class="example-item">
-        <div class="kr">내가 먼저 가 볼까?</div>
-        <div class="zh">要不要我先去看看呢？（徵詢對方同意並帶點主動試探）</div>
-      </div>
-      <div class="example-item">
-        <div class="kr">크리스마스 선물 같이 고를까?</div>
-        <div class="zh">我們一起挑聖誕禮物好嗎？（帶有撒嬌或親近感的提議）</div>
-      </div>
+    <!-- 四、原因與轉折連接詞尾 -->
+    <h2 class="unit-heading">四、原因與轉折連接詞尾</h2>
 
+    <section class="grammar-card" id="reason-contrast">
+      <h3 class="grammar-title">-아서 / -어서、-기 때문에、-지만</h3>
+      <div class="example-item">
+        <div class="kr">비싸다 + -아서 → 비싸서（因為貴）</div>
+        <div class="zh"><code>-아서 / -어서</code> 接在動詞或形容詞詞幹後表原因；<code>비싸다</code> 詞幹母音為 <code>ㅏ</code>，與 <code>-아서</code> 的 <code>ㅏ</code> 合併縮寫成 <code>비싸서</code>。</div>
+      </div>
+      <div class="example-item">
+        <div class="kr">비싸기 때문에（因為貴）</div>
+        <div class="zh"><code>때문에</code> 前方必須接名詞或名詞化形態，因此形容詞／動詞須先加 <code>-기</code> 轉為名詞形（如 <code>비싸기 때문에</code>）。</div>
+      </div>
+      <div class="example-item">
+        <div class="kr">죄송하지만（雖然抱歉但是……）</div>
+        <div class="zh"><code>-지만</code> 接在動詞或形容詞詞幹後方表轉折（「但是、不過」）。</div>
+      </div>
+    </section>
+
+    <!-- 五、請求、提議、嘗試與推測語尾 -->
+    <h2 class="unit-heading">五、請求、提議、嘗試與推測語尾</h2>
+
+    <section class="grammar-card" id="a-eo-juda-eulkka">
+      <h3 class="grammar-title">-아/어 주다 ＋ -(으)ㄹ래? / -(으)ㄹ까?</h3>
+      <div class="nuance-box">
+        <strong>語感重點：</strong><code>빨아줄까?</code> 和 <code>해줄까?</code> 都包含 <code>-아/어 주다</code>，重點在於「<strong>我為你做這件事</strong>」，帶有「替對方做」、主動配合或滿足對方的意味；<code>-(으)ㄹ까?</code> 放在句尾時，不像一般疑問句那樣冷冰冰地問事實，而是像在問「<strong>要不要我……呢？</strong>」「<strong>我這樣做可以嗎？</strong>」，語氣比較柔和，帶點商量或撒嬌感。
+      </div>
+      <div class="example-item">
+        <div class="kr">빨아줄까? / 해줄까? / 받아줄래?</div>
+        <div class="zh"><code>받아줄래?</code> 由 <code>받다</code>（「接受」）＋ <code>-어 주다</code> ＋ 口語疑問語尾 <code>-(으)ㄹ래?</code> 組成，意為「願意收下／接受嗎？」，發音近似 <code>ba-da-jul-lae</code>。</div>
+      </div>
+      <div class="example-item">
+        <div class="kr">커피 한잔 마실까? / 내가 먼저 가 볼까?</div>
+        <div class="zh">以 <code>-(으)ㄹ까?</code> 作柔和提議、商量或徵詢意見。</div>
+      </div>
       <div class="section-label">核心字彙</div>
       <ul class="vocab-list">
-        <li><span class="vocab-word">한잔</span>：一杯（由量詞 <code>잔</code> 加上 <code>한</code> 組成，用於飲料、酒類）</li>
-        <li><span class="vocab-word">마시다</span>：喝（母音結尾去 <code>다</code> 加 <code>-ㄹ까?</code> 為 <code>마실까?</code>）</li>
-        <li><span class="vocab-word">먼저</span>：先、搶先、提早一步</li>
-        <li><span class="vocab-word">고르다</span>：挑選、選擇（<code>으</code> 脫落變化，接 <code>-ㄹ까?</code> 為 <code>고를까?</code>）</li>
-        <li><span class="vocab-word">선물</span>：禮物（<code>크리스마스 선물</code> 即「聖誕禮物」）</li>
+        <li><span class="vocab-word">빨다</span>：洗（衣物、抹布等；接 <code>-아/어 주다</code> 時縮略為 <code>빨아 주다</code>）</li>
+        <li><span class="vocab-word">하다</span>：做、張羅（接 <code>-아/어 주다</code> 為 <code>해 주다</code>）</li>
+        <li><span class="vocab-word">받다</span>：接受、收下</li>
+        <li><span class="vocab-word">마시다</span>：喝；<span class="vocab-word">먼저</span>：先、提早一步</li>
+      </ul>
+    </section>
+
+    <section class="grammar-card" id="other-endings">
+      <h3 class="grammar-title">-아/어 보다、-아/어도、-거든、-겠- ＋ -습니까?、-(으)ㄹ 뻔하다</h3>
+      <div class="example-item">
+        <div class="kr">증명하다 + -아/어 봐 → 증명해 봐（你證明看看啊）</div>
+        <div class="zh"><code>-아/어 보다</code> 表示「試著……看看」，此處為命令形實例。</div>
+      </div>
+      <div class="example-item">
+        <div class="kr">마시다 + -아/어도 → 마셔도（即使喝……／喝……也可以）</div>
+        <div class="zh"><code>-아/어도</code> 表示「即使……／……也可以」。</div>
+      </div>
+      <div class="example-item">
+        <div class="kr">-거든（其實……喔／本來就……嘛）</div>
+        <div class="zh">接在動詞或形容詞後，口語中帶有解釋、強調、撒嬌、辯解或「別擔心」的語氣。</div>
+      </div>
+      <div class="example-item">
+        <div class="kr">괜찮다 + -겠- + -습니까? → 괜찮겠습니까?（這樣可以嗎？）</div>
+        <div class="zh"><code>-겠-</code> 搭配 <code>-습니까?</code> 形成推測或委婉正式疑問。</div>
+      </div>
+      <div class="example-item">
+        <div class="kr">깜빡하다 + -(으)ㄹ 뻔하다 + -네 → 깜빡할 뻔했네 [핸네]</div>
+        <div class="zh"><code>-(으)ㄹ 뻔하다</code> 表示「差點就……」。<code>깜빡하다</code> 意為「一時疏忽忘記」；<code>했네</code> 連讀時 <code>ㅅ</code> 弱化、<code>ㄴ</code> 連音讀作 <code>[핸네]</code>。</div>
+      </div>
+    </section>
+
+    <!-- 六、定語詞尾、句型搭配與語尾辨析 -->
+    <h2 class="unit-heading">六、定語詞尾、句型搭配與語尾辨析</h2>
+
+    <section class="grammar-card" id="adj-patterns-distinction">
+      <h3 class="grammar-title">形容詞定語、常見句型搭配與語尾／詞彙辨析</h3>
+      <div class="example-item">
+        <div class="kr">차가운 물 → 찬물（冷水）</div>
+        <div class="zh"><code>차갑다</code>（「冰冷的」）去 <code>다</code> 加定語詞尾 <code>-(으)ㄴ</code>，因收尾音 <code>ㅂ</code> 不規則變化為 <code>우</code>，成為 <code>차가운 물</code>，口語常縮略為 <code>찬물</code>。</div>
+      </div>
+      <div class="example-item">
+        <div class="kr">동사 어간 + -기 딱이에요 / 고백했어? / 헤어져요 / 참아요 [차마요]</div>
+        <div class="zh">
+          <code>-기 딱이에요</code> 表示「非常適合做……」（常與 <code>-아서/어서</code> 連用說明理由）；<code>고백했어?</code> 為 <code>고백하다</code>（「告白」）過去式加疑問語調（「你告白了嗎？」）；<code>헤어져요</code> 為 <code>헤어지다</code>（「分手、分開」）＋ <code>-어요</code> 縮寫；<code>참아요</code> 為 <code>참다</code>（「忍耐、撐住」）去 <code>다</code> 加 <code>-아요</code>，收尾音 <code>ㅁ</code> 連音讀作 <code>[차마요]</code>。
+        </div>
+      </div>
+      <div class="section-label">易混淆語尾與詞彙辨析</div>
+      <ul class="vocab-list">
+        <li><span class="vocab-word">-나? vs. -네</span>：想表達「問句／反問」用 <code>-나?</code>；想表達「感嘆／傻眼／無奈」用 <code>-네</code>。</li>
+        <li><span class="vocab-word">詢問對方 vs. 詢問條件</span>：前者偏重「詢問對方個人意願、方不方便」（如約朋友見面，語氣柔和體貼）；後者偏重「條件、行程、預約上是否可行／辦得到」（如餐廳訂位、約診、排班）。</li>
+        <li><span class="vocab-word">발견되다 vs. 들키다</span>：<code>발견되다</code> 較客觀、正式或中性，指原本未找到或遺失的事物、線索、疾病等「被找到／被察覺」；<code>들키다</code> 最常用於生活口語，指秘密、謊言、行蹤或藏起來的東西被撞見、識破或「抓包」，帶有「糟糕了」的被動語感。</li>
       </ul>
     </section>
   </div>
