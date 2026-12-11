@@ -27,6 +27,23 @@
       line-height: 1.75;
     }
     .container { max-width: 960px; margin: 0 auto; }
+    .breadcrumb {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .breadcrumb a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
     .page-header {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -128,6 +145,14 @@
 </head>
 <body>
   <div class="container">
+    <nav class="breadcrumb" aria-label="麵包屑導覽">
+      <a href="../../index.html">主頁</a>
+      <span>&gt;</span>
+      <a href="../index.html">韓語 (Korean)</a>
+      <span>&gt;</span>
+      <a href="../c/wakeup.html">情境會話 (C)</a>
+    </nav>
+
     <header class="page-header">
       <h1>G2｜韓語文法整理與語尾辨析</h1>
       <p>涵蓋助詞連接、過去經驗與時間語序、進行／計畫／願望、因果轉折、語氣終結詞尾及易混淆語尾與詞彙辨析。</p>
