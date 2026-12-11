@@ -17,11 +17,7 @@
       --text-muted: #475569;
       --border: #e2e8f0;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       padding: 24px 16px 60px;
@@ -30,12 +26,7 @@
       color: var(--text-main);
       line-height: 1.75;
     }
-
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
+    .container { max-width: 960px; margin: 0 auto; }
     .page-header {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -43,18 +34,17 @@
       padding: 24px 28px;
       margin-bottom: 24px;
     }
-
-    .page-header h1 {
-      margin: 0 0 8px;
-      font-size: 1.65rem;
+    .page-header h1 { margin: 0 0 8px; font-size: 1.65rem; color: var(--primary-dark); }
+    .page-header p { margin: 0; color: var(--text-muted); }
+    .audio-tip {
+      margin-top: 12px;
+      font-size: 0.9rem;
       color: var(--primary-dark);
+      background: var(--primary-light);
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 8px;
     }
-
-    .page-header p {
-      margin: 0;
-      color: var(--text-muted);
-    }
-
     .unit-heading {
       margin: 28px 0 14px;
       font-size: 1.35rem;
@@ -62,7 +52,6 @@
       border-bottom: 2px solid var(--border);
       padding-bottom: 6px;
     }
-
     .grammar-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -70,7 +59,6 @@
       padding: 24px 28px;
       margin-bottom: 20px;
     }
-
     .grammar-title {
       margin: 0 0 12px;
       font-size: 1.22rem;
@@ -78,63 +66,63 @@
       border-left: 4px solid var(--accent);
       padding-left: 12px;
     }
-
     .nuance-box {
       background: var(--primary-light);
       border-radius: 10px;
       padding: 14px 18px;
       margin-bottom: 16px;
     }
-
-    .section-label {
-      font-weight: 700;
-      margin: 14px 0 8px;
-      color: var(--text-main);
-    }
-
-    .example-item {
-      border-bottom: 1px dashed var(--border);
-      padding: 10px 0;
-    }
-
-    .example-item:last-child {
-      border-bottom: none;
-    }
-
+    .section-label { font-weight: 700; margin: 14px 0 8px; color: var(--text-main); }
+    .example-item { border-bottom: 1px dashed var(--border); padding: 10px 0; }
+    .example-item:last-child { border-bottom: none; }
     .kr {
       font-size: 1.05rem;
       font-weight: 600;
       color: var(--text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 6px;
+      margin-left: -6px;
+      border-radius: 6px;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
-
-    .pron {
-      font-size: 0.94rem;
+    .kr:hover {
+      background-color: var(--primary-light);
       color: var(--primary-dark);
-      margin-top: 2px;
     }
-
-    .zh {
-      color: var(--text-muted);
-      margin-top: 2px;
+    .kr::before {
+      content: "🔊";
+      font-size: 0.9rem;
+      opacity: 0.75;
     }
-
-    .vocab-list {
-      margin: 8px 0 0;
-      padding-left: 20px;
-    }
-
-    .vocab-list li {
-      margin-bottom: 6px;
-    }
-
+    .pron { font-size: 0.94rem; color: var(--primary-dark); margin-top: 2px; }
+    .zh { color: var(--text-muted); margin-top: 2px; }
+    .vocab-list { margin: 8px 0 0; padding-left: 20px; }
+    .vocab-list li { margin-bottom: 6px; }
     .vocab-word {
       font-weight: 700;
       color: var(--primary-dark);
+      cursor: pointer;
+      padding: 1px 6px;
+      border-radius: 6px;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
-
-    .vocab-pron {
+    .vocab-word:hover {
+      background-color: var(--primary-light);
       color: var(--accent);
-      font-weight: 600;
+    }
+    .vocab-word::after {
+      content: " 🔊";
+      font-size: 0.82rem;
+      opacity: 0.7;
+    }
+    .vocab-pron { color: var(--accent); font-weight: 600; }
+    .speaking {
+      background-color: #dbeafe !important;
+      color: var(--accent) !important;
+      outline: 1px solid var(--primary);
     }
   </style>
 </head>
@@ -143,6 +131,7 @@
     <header class="page-header">
       <h1>G2｜韓語文法整理與語尾辨析</h1>
       <p>涵蓋助詞連接、過去經驗與時間語序、進行／計畫／願望、因果轉折、語氣終結詞尾及易混淆語尾與詞彙辨析。</p>
+      <div class="audio-tip">💡 點擊任何「韓文例句」或「韓文字彙」即可朗讀韓語發音</div>
     </header>
 
     <!-- 一、助詞與名詞連接 -->
@@ -155,22 +144,22 @@
       </div>
       <div class="section-label">常用例句</div>
       <div class="example-item">
-        <div class="kr">책과 노트를 가방에 넣었어요. [책꽈 노트를 가방에 너어썯써요]</div>
+        <div class="kr" data-speak="책과 노트를 가방에 넣었어요.">책과 노트를 가방에 넣었어요. [책꽈 노트를 가방에 너어썯써요]</div>
         <div class="pron">chaek-gwa no-teu-reul ga-bang-e neo-eo-sseo-yo</div>
         <div class="zh">把書本和筆記本放進包包裡了。（<code>책</code> 有收音故接 <code>과</code>）</div>
       </div>
       <div class="example-item">
-        <div class="kr">몸매와 미모가 뛰어나다고 해요. [몸매와 미모가 뚸어나다고 해요]</div>
+        <div class="kr" data-speak="몸매와 미모가 뛰어나다고 해요.">몸매와 미모가 뛰어나다고 해요. [몸매와 미모가 뚸어나다고 해요]</div>
         <div class="pron">mom-mae-wa mi-mo-ga ttwieo-na-da-go hae-yo</div>
         <div class="zh">聽說身材和美貌都很出眾。（<code>몸매</code> 無收音故接 <code>와</code>；口語常見 <code>몸매하고 미모로</code>）</div>
       </div>
       <div class="section-label">核心字彙（含發音）</div>
       <ul class="vocab-list">
-        <li><span class="vocab-word">책</span> <span class="vocab-pron">[책]</span> (chaek)：書、書本</li>
-        <li><span class="vocab-word">노트</span> <span class="vocab-pron">[노트]</span> (no-teu)：筆記本</li>
-        <li><span class="vocab-word">가방</span> <span class="vocab-pron">[가방]</span> (ga-bang)：包包、書包</li>
-        <li><span class="vocab-word">몸매</span> <span class="vocab-pron">[몸매]</span> (mom-mae)：身材</li>
-        <li><span class="vocab-word">미모</span> <span class="vocab-pron">[미모]</span> (mi-mo)：美貌</li>
+        <li><span class="vocab-word" data-speak="책">책</span> <span class="vocab-pron">[책]</span> (chaek)：書、書本</li>
+        <li><span class="vocab-word" data-speak="노트">노트</span> <span class="vocab-pron">[노트]</span> (no-teu)：筆記本</li>
+        <li><span class="vocab-word" data-speak="가방">가방</span> <span class="vocab-pron">[가방]</span> (ga-bang)：包包、書包</li>
+        <li><span class="vocab-word" data-speak="몸매">몸매</span> <span class="vocab-pron">[몸매]</span> (mom-mae)：身材</li>
+        <li><span class="vocab-word" data-speak="미모">미모</span> <span class="vocab-pron">[미모]</span> (mi-mo)：美貌</li>
       </ul>
     </section>
 
@@ -181,21 +170,21 @@
       </div>
       <div class="section-label">常用例句</div>
       <div class="example-item">
-        <div class="kr">한 번만 더 설명해 주세요. [한 번만 더 설몀해 주세요]</div>
+        <div class="kr" data-speak="한 번만 더 설명해 주세요.">한 번만 더 설명해 주세요. [한 번만 더 설몀해 주세요]</div>
         <div class="pron">han beon-man deo seol-myeong-hae ju-se-yo</div>
         <div class="zh">請再只說明一次。（<code>한 번만</code> 意為「只有一次／只要一次」）</div>
       </div>
       <div class="example-item">
-        <div class="kr">조금만 기다려 주세요. → 좀만 기다려 주세요. [좀만 기다려 주세요]</div>
+        <div class="kr" data-speak="조금만 기다려 주세요.">조금만 기다려 주세요. → 좀만 기다려 주세요. [좀만 기다려 주세요]</div>
         <div class="pron">jom-man gi-da-ryeo ju-se-yo</div>
         <div class="zh">請稍微等一下。（口語中 <code>조금만</code> 常縮略為 <code>좀만</code>）</div>
       </div>
       <div class="section-label">核心字彙（含發音）</div>
       <ul class="vocab-list">
-        <li><span class="vocab-word">한 번</span> <span class="vocab-pron">[한 번]</span> (han beon)：一次</li>
-        <li><span class="vocab-word">설명하다</span> <span class="vocab-pron">[설몀하다]</span> (seol-myeong-ha-da)：說明、解釋</li>
-        <li><span class="vocab-word">조금</span> <span class="vocab-pron">[조금]</span> (jo-geum)：一點點、稍微</li>
-        <li><span class="vocab-word">기다리다</span> <span class="vocab-pron">[기다리다]</span> (gi-da-ri-da)：等待</li>
+        <li><span class="vocab-word" data-speak="한 번">한 번</span> <span class="vocab-pron">[한 번]</span> (han beon)：一次</li>
+        <li><span class="vocab-word" data-speak="설명하다">설명하다</span> <span class="vocab-pron">[설몀하다]</span> (seol-myeong-ha-da)：說明、解釋</li>
+        <li><span class="vocab-word" data-speak="조금">조금</span> <span class="vocab-pron">[조금]</span> (jo-geum)：一點點、稍微</li>
+        <li><span class="vocab-word" data-speak="기다리다">기다리다</span> <span class="vocab-pron">[기다리다]</span> (gi-da-ri-da)：等待</li>
       </ul>
     </section>
 
@@ -205,16 +194,16 @@
         <strong>連接規則：</strong>標示動作的受詞（無收音接 <code>를</code>，有收音接 <code>을</code>），常接在動詞前（如 <code>잘하다</code>「擅長」前常搭配「名詞 + <code>-을/를</code>」）。
       </div>
       <div class="section-label">常用例句</div>
-        <div class="example-item">
-        <div class="kr">친구는 한국어를 정말 잘해요. [친구는 한국어르 정말 자래요]</div>
+      <div class="example-item">
+        <div class="kr" data-speak="친구는 한국어를 정말 잘해요.">친구는 한국어를 정말 잘해요. [친구는 한국어르 정말 자래요]</div>
         <div class="pron">chin-gu-neun han-gu-geo-reul jeong-mal jal-hae-yo</div>
         <div class="zh">朋友韓文說得非常好。（<code>한국어</code> 無收音接 <code>를</code>，搭配 <code>잘하다</code>「擅長」）</div>
       </div>
       <div class="section-label">核心字彙（含發音）</div>
       <ul class="vocab-list">
-        <li><span class="vocab-word">친구</span> <span class="vocab-pron">[친구]</span> (chin-gu)：朋友</li>
-        <li><span class="vocab-word">한국어</span> <span class="vocab-pron">[한국어]</span> (han-gu-geo)：韓語</li>
-        <li><span class="vocab-word">잘하다</span> <span class="vocab-pron">[자라다]</span> (jal-ha-da)：擅長、做得好</li>
+        <li><span class="vocab-word" data-speak="친구">친구</span> <span class="vocab-pron">[친구]</span> (chin-gu)：朋友</li>
+        <li><span class="vocab-word" data-speak="한국어">한국어</span> <span class="vocab-pron">[한국어]</span> (han-gu-geo)：韓語</li>
+        <li><span class="vocab-word" data-speak="잘하다">잘하다</span> <span class="vocab-pron">[자라다]</span> (jal-ha-da)：擅長、做得好</li>
       </ul>
     </section>
 
@@ -225,15 +214,15 @@
       </div>
       <div class="section-label">常用例句</div>
       <div class="example-item">
-        <div class="kr">지하철역이 집에서 가까워요. [지하철려기 지베서 까까워요]</div>
+        <div class="kr" data-speak="지하철역이 집에서 가까워요.">지하철역이 집에서 가까워요. [지하철려기 지베서 까까워요]</div>
         <div class="pron">ji-ha-cheol-yeok-i jib-e-seo gak-ka-wo-yo</div>
         <div class="zh">地鐵站離家很近。（<code>지하철역</code> 有收音 <code>ㄱ</code>，接 <code>이</code> 並連音讀作 <code>[지하철려기]</code>）</div>
       </div>
       <div class="section-label">核心字彙（含發音）</div>
       <ul class="vocab-list">
-        <li><span class="vocab-word">지하철역</span> <span class="vocab-pron">[지하철려껙]</span> (ji-ha-cheol-yeok)：地鐵站</li>
-        <li><span class="vocab-word">집</span> <span class="vocab-pron">[집]</span> (jib)：家</li>
-        <li><span class="vocab-word">가깝다</span> <span class="vocab-pron">[가깝따]</span> (gak-kap-da)：近的</li>
+        <li><span class="vocab-word" data-speak="지하철역">지하철역</span> <span class="vocab-pron">[지하철려껙]</span> (ji-ha-cheol-yeok)：地鐵站</li>
+        <li><span class="vocab-word" data-speak="집">집</span> <span class="vocab-pron">[집]</span> (jib)：家</li>
+        <li><span class="vocab-word" data-speak="가깝다">가깝다</span> <span class="vocab-pron">[가깝따]</span> (gak-kap-da)：近的</li>
       </ul>
     </section>
 
@@ -247,41 +236,49 @@
       </div>
       <div class="section-label">常用例句</div>
       <div class="example-item">
-        <div class="kr">그 노래를 들어본 적이 있어요? [그 노래르 드려본 저기 이써요]</div>
+        <div class="kr" data-speak="그 노래를 들어본 적이 있어요?">그 노래를 들어본 적이 있어요? [그 노래르 드려본 저기 이써요]</div>
         <div class="pron">geu no-rae-reul deu-reo-bon jeok-i i-sseo-yo</div>
         <div class="zh">你有聽過那首歌嗎？（由 <code>듣다</code> → <code>들어보다</code> → <code>들어본 적</code> 演變而來）</div>
       </div>
       <div class="example-item">
-        <div class="kr">부산에 가 본 적이 있어요. [부사네 가 본 저기 이써요]</div>
+        <div class="kr" data-speak="부산에 가 본 적이 있어요.">부산에 가 본 적이 있어요. [부사네 가 본 저기 이써요]</div>
         <div class="pron">bu-san-e ga bon jeok-i i-sseo-yo</div>
         <div class="zh">我去過釜山。（<code>가다</code> 無收音接 <code>-ㄴ</code>，結合 <code>보다</code> 為 <code>가 본 적</code>）</div>
       </div>
       <div class="section-label">核心字彙（含發音）</div>
       <ul class="vocab-list">
-        <li><span class="vocab-word">노래</span> <span class="vocab-pron">[노래]</span> (no-rae)：歌曲</li>
-        <li><span class="vocab-word">듣다</span> <span class="vocab-pron">[듣따]</span> (deut-da)：聽（<code>ㄷ</code> 不規則變化，接母音時變 <code>들-</code>）</li>
-        <li><span class="vocab-word">적</span> <span class="vocab-pron">[적]</span> (jeok)：經驗、時候（依存名詞）</li>
-        <li><span class="vocab-word">가다</span> <span class="vocab-pron">[가다]</span> (ga-da)：去</li>
+        <li><span class="vocab-word" data-speak="노래">노래</span> <span class="vocab-pron">[노래]</span> (no-rae)：歌曲</li>
+        <li><span class="vocab-word" data-speak="듣다">듣다</span> <span class="vocab-pron">[듣따]</span> (deut-da)：聽（<code>ㄷ</code> 不規則變化，接母音時變 <code>들-</code>）</li>
+        <li><span class="vocab-word" data-speak="적">적</span> <span class="vocab-pron">[적]</span> (jeok)：經驗、時候（依存名詞）</li>
+        <li><span class="vocab-word" data-speak="가다">가다</span> <span class="vocab-pron">[가다]</span> (ga-da)：去</li>
       </ul>
     </section>
 
     <section class="grammar-card" id="time-word-order">
       <h3 class="grammar-title">時間句型語序</h3>
       <div class="nuance-box">
-        <strong>句型結構：</strong><code>時間 + 有/……的時候 + 通常 + 做什麼</code>，用於詢問或說明某段時間通常做什麼事的標準韓語語序。
+        <strong>句型結構：</strong><code>時間 + 有/……的時候 + 通常 + 做什麼</code>，也常見 <code>시간 + -(으)ㄹ 때 + 보통 + 동사/형용사</code>（時間 + <code>-(으)ㄹ 때</code>「……的時候」+ <code>보통</code>「通常」+ 動詞／形容詞），用於詢問或說明某段時間通常做什麼事的標準韓語語序。
       </div>
       <div class="section-label">常用例句</div>
       <div class="example-item">
-        <div class="kr">시간이 있을 때 보통 뭐 해요? [시가니 이쓸 때 보통 뭐 해요]</div>
+        <div class="kr" data-speak="시간이 있을 때 보통 뭐 해요?">시간이 있을 때 보통 뭐 해요? [시가니 이쓸 때 보통 뭐 해요]</div>
         <div class="pron">si-gan-i i-sseul ttae bo-tong mwo hae-yo</div>
         <div class="zh">有時間的時候通常做什麼呢？</div>
       </div>
+      <div class="example-item">
+        <div class="kr" data-speak="주말에 시간이 있을 때 보통 영화를 봐요.">주말에 시간이 있을 때 보통 영화를 봐요. [주마레 시가니 이쓸 때 보통 영화르 봐요]</div>
+        <div class="pron">ju-mal-e si-gan-i i-sseul ttae bo-tong yeong-hwa-reul bwa-yo</div>
+        <div class="zh">週末有時間的時候通常看電影。（<code>주말에</code>「在週末」+ <code>시간이 있을 때</code>「有時間的時候」+ <code>보통</code>「通常」+ <code>영화를 봐요</code>「看電影」）</div>
+      </div>
       <div class="section-label">核心字彙（含發音）</div>
       <ul class="vocab-list">
-        <li><span class="vocab-word">시간</span> <span class="vocab-pron">[시간]</span> (si-gan)：時間</li>
-        <li><span class="vocab-word">있다</span> <span class="vocab-pron">[읻따]</span> (it-da)：有、在</li>
-        <li><span class="vocab-word">보통</span> <span class="vocab-pron">[보통]</span> (bo-tong)：通常、一般</li>
-        <li><span class="vocab-word">뭐</span> <span class="vocab-pron">[뭐]</span> (mwo)：什麼（<code>무엇</code> 的口語縮略）</li>
+        <li><span class="vocab-word" data-speak="시간">시간</span> <span class="vocab-pron">[시간]</span> (si-gan)：時間</li>
+        <li><span class="vocab-word" data-speak="있다">있다</span> <span class="vocab-pron">[읻따]</span> (it-da)：有、在</li>
+        <li><span class="vocab-word" data-speak="보통">보통</span> <span class="vocab-pron">[보통]</span> (bo-tong)：通常、一般</li>
+        <li><span class="vocab-word" data-speak="뭐">뭐</span> <span class="vocab-pron">[뭐]</span> (mwo)：什麼（<code>무엇</code> 的口語縮略）</li>
+        <li><span class="vocab-word" data-speak="을 때">-(으)ㄹ 때</span> <span class="vocab-pron">[으ㄹ 때 / ㄹ 때]</span> (-(eu)l ttae)：……的時候（依收音決定接 <code>-을 때</code> 或 <code>-ㄹ 때</code>）</li>
+        <li><span class="vocab-word" data-speak="주말">주말</span> <span class="vocab-pron">[주말]</span> (ju-mal)：週末</li>
+        <li><span class="vocab-word" data-speak="영화">영화</span> <span class="vocab-pron">[영화]</span> (yeong-hwa)：電影</li>
       </ul>
     </section>
 
@@ -295,14 +292,14 @@
       </div>
       <div class="section-label">常用例句</div>
       <div class="example-item">
-        <div class="kr">지금 한국어를 공부하고 있어요. [지금 한국어르 공부하고 이써요]</div>
+        <div class="kr" data-speak="지금 한국어를 공부하고 있어요.">지금 한국어를 공부하고 있어요. [지금 한국어르 공부하고 이써요]</div>
         <div class="pron">ji-geum han-gu-geo-reul gong-bu-ha-go i-sseo-yo</div>
         <div class="zh">現在正在學韓文。</div>
       </div>
       <div class="section-label">核心字彙（含發音）</div>
       <ul class="vocab-list">
-        <li><span class="vocab-word">지금</span> <span class="vocab-pron">[지금]</span> (ji-geum)：現在</li>
-        <li><span class="vocab-word">공부하다</span> <span class="vocab-pron">[공부하다]</span> (gong-bu-ha-da)：學習、唸書</li>
+        <li><span class="vocab-word" data-speak="지금">지금</span> <span class="vocab-pron">[지금]</span> (ji-geum)：現在</li>
+        <li><span class="vocab-word" data-speak="공부하다">공부하다</span> <span class="vocab-pron">[공부하다]</span> (gong-bu-ha-da)：學習、唸書</li>
       </ul>
     </section>
 
@@ -313,20 +310,20 @@
       </div>
       <div class="section-label">常用例句</div>
       <div class="example-item">
-        <div class="kr">내일 친구를 만날 거예요. [내일 친구르 만날 꺼예요]</div>
+        <div class="kr" data-speak="내일 친구를 만날 거예요.">내일 친구를 만날 거예요. [내일 친구르 만날 꺼예요]</div>
         <div class="pron">nae-il chin-gu-reul man-nal geo-ye-yo</div>
         <div class="zh">明天打算見朋友。（強調已安排／決定的計畫，<code>ㄹ</code> 尾音接 <code>ㄱ</code> 緊音化為 <code>[꺼예요]</code>）</div>
       </div>
       <div class="example-item">
-        <div class="kr">한국 여행을 가고 싶어요. [한구 겨행을 가고 시퍼요]</div>
+        <div class="kr" data-speak="한국 여행을 가고 싶어요.">한국 여행을 가고 싶어요. [한구 겨행을 가고 시퍼요]</div>
         <div class="pron">han-guk yeo-haeng-eul ga-go si-peo-yo</div>
         <div class="zh">想去韓國旅遊。（強調內心的願望與渴望）</div>
       </div>
       <div class="section-label">核心字彙（含發音）</div>
       <ul class="vocab-list">
-        <li><span class="vocab-word">내일</span> <span class="vocab-pron">[내일]</span> (nae-il)：明天</li>
-        <li><span class="vocab-word">만나다</span> <span class="vocab-pron">[만나다]</span> (man-na-da)：見面、遇見</li>
-        <li><span class="vocab-word">여행</span> <span class="vocab-pron">[여헹]</span> (yeo-haeng)：旅行</li>
+        <li><span class="vocab-word" data-speak="내일">내일</span> <span class="vocab-pron">[내일]</span> (nae-il)：明天</li>
+        <li><span class="vocab-word" data-speak="만나다">만나다</span> <span class="vocab-pron">[만나다]</span> (man-na-da)：見面、遇見</li>
+        <li><span class="vocab-word" data-speak="여행">여행</span> <span class="vocab-pron">[여헹]</span> (yeo-haeng)：旅行</li>
       </ul>
     </section>
 
@@ -337,15 +334,15 @@
       </div>
       <div class="section-label">常用例句</div>
       <div class="example-item">
-        <div class="kr">한번 생각해 볼게요. [함번 생가케 볼께요]</div>
+        <div class="kr" data-speak="한번 생각해 볼게요.">한번 생각해 볼게요. [함번 생가케 볼께요]</div>
         <div class="pron">han-beon saeng-gak-hae bol-kke-yo</div>
         <div class="zh">我再考慮看看喔。（<code>ㄹ</code> 後接 <code>ㄱ</code> 緊音化讀作 <code>[볼께요]</code>）</div>
       </div>
       <div class="section-label">核心字彙（含發音）</div>
       <ul class="vocab-list">
-        <li><span class="vocab-word">생각하다</span> <span class="vocab-pron">[생가카다]</span> (saeng-gak-ha-da)：想、思考、考慮</li>
-        <li><span class="vocab-word">보다</span> <span class="vocab-pron">[보다]</span> (bo-da)：看；搭配 <code>-아/어 보다</code> 表「試著……看看」</li>
-        <li><span class="vocab-word">한번</span> <span class="vocab-pron">[함번]</span> (han-beon)：一次、試試看（<code>ㅎ</code> 遇到前音節收音 <code>ㄴ</code> 時弱化或連音）</li>
+        <li><span class="vocab-word" data-speak="생각하다">생각하다</span> <span class="vocab-pron">[생가카다]</span> (saeng-gak-ha-da)：想、思考、考慮</li>
+        <li><span class="vocab-word" data-speak="보다">보다</span> <span class="vocab-pron">[보다]</span> (bo-da)：看；搭配 <code>-아/어 보다</code> 表「試著……看看」</li>
+        <li><span class="vocab-word" data-speak="한번">한번</span> <span class="vocab-pron">[함번]</span> (han-beon)：一次、試試看（<code>ㅎ</code> 遇到前音節收音 <code>ㄴ</code> 時弱化或連音）</li>
       </ul>
     </section>
 
@@ -359,15 +356,15 @@
       </div>
       <div class="section-label">常用例句</div>
       <div class="example-item">
-        <div class="kr">그 가방은 너무 비싸서 안 샀어요. [그 가방은 너무 비싸서 안 사써요]</div>
+        <div class="kr" data-speak="그 가방은 너무 비싸서 안 샀어요.">그 가방은 너무 비싸서 안 샀어요. [그 가방은 너무 비싸서 안 사써요]</div>
         <div class="pron">geu ga-bang-eun neo-mu bi-ssa-seo an sa-sseo-yo</div>
         <div class="zh">那個包包太貴了，所以我沒買。（<code>비싸다 + -아서 → 비싸서</code>）</div>
       </div>
       <div class="section-label">核心字彙（含發音）</div>
       <ul class="vocab-list">
-        <li><span class="vocab-word">너무</span> <span class="vocab-pron">[너무]</span> (neo-mu)：太、非常</li>
-        <li><span class="vocab-word">비싸다</span> <span class="vocab-pron">[비싸다]</span> (bi-ssa-da)：貴的</li>
-        <li><span class="vocab-word">사다</span> <span class="vocab-pron">[사다]</span> (sa-da)：買</li>
+        <li><span class="vocab-word" data-speak="너무">너무</span> <span class="vocab-pron">[너무]</span> (neo-mu)：太、非常</li>
+        <li><span class="vocab-word" data-speak="비싸다">비싸다</span> <span class="vocab-pron">[비싸다]</span> (bi-ssa-da)：貴的</li>
+        <li><span class="vocab-word" data-speak="사다">사다</span> <span class="vocab-pron">[사다]</span> (sa-da)：買</li>
       </ul>
     </section>
 
@@ -378,14 +375,14 @@
       </div>
       <div class="section-label">常用例句</div>
       <div class="example-item">
-        <div class="kr">물가가 비싸기 때문에 절약해야 해요. [물까가 비싸기 때무네 저라캐야 해요]</div>
+        <div class="kr" data-speak="물가가 비싸기 때문에 절약해야 해요.">물가가 비싸기 때문에 절약해야 해요. [물까가 비싸기 때무네 저라캐야 해요]</div>
         <div class="pron">mul-gga-ga bi-ssa-gi ttae-mun-e jeo-ryak-hae-ya hae-yo</div>
         <div class="zh">因為物價貴，所以必須節省。（<code>비싸기 때문에</code> 語氣較明確客觀）</div>
       </div>
       <div class="section-label">核心字彙（含發音）</div>
       <ul class="vocab-list">
-        <li><span class="vocab-word">물가</span> <span class="vocab-pron">[물까]</span> (mul-gga)：物價</li>
-        <li><span class="vocab-word">절약하다</span> <span class="vocab-pron">[저라카다]</span> (jeo-ryak-ha-da)：節省、節約</li>
+        <li><span class="vocab-word" data-speak="물가">물가</span> <span class="vocab-pron">[물까]</span> (mul-gga)：物價</li>
+        <li><span class="vocab-word" data-speak="절약하다">절약하다</span> <span class="vocab-pron">[저라카다]</span> (jeo-ryak-ha-da)：節省、節約</li>
       </ul>
     </section>
 
@@ -396,14 +393,14 @@
       </div>
       <div class="section-label">常用例句</div>
       <div class="example-item">
-        <div class="kr">죄송하지만 지금은 바빠요. [죄송하지만 지금은 바빠요]</div>
+        <div class="kr" data-speak="죄송하지만 지금은 바빠요.">죄송하지만 지금은 바빠요. [죄송하지만 지금은 바빠요]</div>
         <div class="pron">joe-song-ha-ji-man ji-geum-eun bap-pa-yo</div>
         <div class="zh">雖然很抱歉，不過我現在很忙。</div>
       </div>
       <div class="section-label">核心字彙（含發音）</div>
       <ul class="vocab-list">
-        <li><span class="vocab-word">죄송하다</span> <span class="vocab-pron">[죄송하다]</span> (joe-song-ha-da)：抱歉、對不起（較敬語）</li>
-        <li><span class="vocab-word">바쁘다</span> <span class="vocab-pron">[바쁘다]</span> (bap-peu-da)：忙碌的</li>
+        <li><span class="vocab-word" data-speak="죄송하다">죄송하다</span> <span class="vocab-pron">[죄송하다]</span> (joe-song-ha-da)：抱歉、對不起（較敬語）</li>
+        <li><span class="vocab-word" data-speak="바쁘다">바쁘다</span> <span class="vocab-pron">[바쁘다]</span> (bap-peu-da)：忙碌的</li>
       </ul>
     </section>
 
@@ -417,15 +414,15 @@
       </div>
       <div class="section-label">常用例句</div>
       <div class="example-item">
-        <div class="kr">이 옷 내가 빨아줄까? [이 온 내가 빠라줄까]</div>
+        <div class="kr" data-speak="이 옷 내가 빨아줄까?">이 옷 내가 빨아줄까? [이 온 내가 빠라줄까]</div>
         <div class="pron">i ot nae-ga ppa-ra-jul-kka</div>
         <div class="zh">這件衣服我幫你洗好嗎？（<code>옷</code> 收音 <code>ㅅ</code> 遇母音音變為 <code>[온]</code>，<code>빨다</code> 接 <code>-아 주다</code> 為 <code>빨아 주다</code>）</div>
       </div>
       <div class="section-label">核心字彙（含發音）</div>
       <ul class="vocab-list">
-        <li><span class="vocab-word">옷</span> <span class="vocab-pron">[온]</span> (ot)：衣服（單獨發音為 <code>[옫]</code>，後接母音時連音為 <code>[온]</code>）</li>
-        <li><span class="vocab-word">빨다</span> <span class="vocab-pron">[빨다]</span> (ppal-da)：洗（衣物等）</li>
-        <li><span class="vocab-word">하다</span> <span class="vocab-pron">[하다]</span> (ha-da)：做（接 <code>-아/어 주다</code> 為 <code>해 주다</code>）</li>
+        <li><span class="vocab-word" data-speak="옷">옷</span> <span class="vocab-pron">[온]</span> (ot)：衣服（單獨發音為 <code>[옫]</code>，後接母音時連音為 <code>[온]</code>）</li>
+        <li><span class="vocab-word" data-speak="빨다">빨다</span> <span class="vocab-pron">[빨다]</span> (ppal-da)：洗（衣物等）</li>
+        <li><span class="vocab-word" data-speak="하다">하다</span> <span class="vocab-pron">[하다]</span> (ha-da)：做（接 <code>-아/어 주다</code> 為 <code>해 주다</code>）</li>
       </ul>
     </section>
 
@@ -436,20 +433,20 @@
       </div>
       <div class="section-label">常用例句</div>
       <div class="example-item">
-        <div class="kr">이 선물 받아줄래? [이 선물 바다줄래]</div>
+        <div class="kr" data-speak="이 선물 받아줄래?">이 선물 받아줄래? [이 선물 바다줄래]</div>
         <div class="pron">i seon-mul ba-da-jul-lae</div>
         <div class="zh">願意收下這份禮物嗎？（發音近似 <code>ba-da-jul-lae</code>）</div>
       </div>
       <div class="example-item">
-        <div class="kr">커피 한잔 마실까? [커피 한잔 마실까]</div>
+        <div class="kr" data-speak="커피 한잔 마실까?">커피 한잔 마실까? [커피 한잔 마실까]</div>
         <div class="pron">keo-pi han-jan ma-sil-kka</div>
         <div class="zh">要不要喝杯咖啡呢？（柔和地提出提議與商量）</div>
       </div>
       <div class="section-label">核心字彙（含發音）</div>
       <ul class="vocab-list">
-        <li><span class="vocab-word">선물</span> <span class="vocab-pron">[선물]</span> (seon-mul)：禮物</li>
-        <li><span class="vocab-word">받다</span> <span class="vocab-pron">[받따]</span> (bat-da)：接受、收下</li>
-        <li><span class="vocab-word">마시다</span> <span class="vocab-pron">[마시다]</span> (ma-si-da)：喝</li>
+        <li><span class="vocab-word" data-speak="선물">선물</span> <span class="vocab-pron">[선물]</span> (seon-mul)：禮物</li>
+        <li><span class="vocab-word" data-speak="받다">받다</span> <span class="vocab-pron">[받따]</span> (bat-da)：接受、收下</li>
+        <li><span class="vocab-word" data-speak="마시다">마시다</span> <span class="vocab-pron">[마시다]</span> (ma-si-da)：喝</li>
       </ul>
     </section>
 
@@ -460,14 +457,14 @@
       </div>
       <div class="section-label">常用例句</div>
       <div class="example-item">
-        <div class="kr">직접 증명해 봐. [직접 증명해 봐]</div>
+        <div class="kr" data-speak="직접 증명해 봐.">직접 증명해 봐. [직접 증명해 봐]</div>
         <div class="pron">jik-jeop jeung-myeong-hae bwa</div>
         <div class="zh">你親自證明看看啊。</div>
       </div>
       <div class="section-label">核心字彙（含發音）</div>
       <ul class="vocab-list">
-        <li><span class="vocab-word">직접</span> <span class="vocab-pron">[직접]</span> (jik-jeop)：親自、直接</li>
-        <li><span class="vocab-word">증명하다</span> <span class="vocab-pron">[증명하다]</span> (jeung-myeong-ha-da)：證明</li>
+        <li><span class="vocab-word" data-speak="직접">직접</span> <span class="vocab-pron">[직접]</span> (jik-jeop)：親自、直接</li>
+        <li><span class="vocab-word" data-speak="증명하다">증명하다</span> <span class="vocab-pron">[증명하다]</span> (jeung-myeong-ha-da)：證明</li>
       </ul>
     </section>
 
@@ -478,14 +475,14 @@
       </div>
       <div class="section-label">常用例句</div>
       <div class="example-item">
-        <div class="kr">지금 커피를 마셔도 괜찮아요. [지금 커피르 마셔도 괜차나요]</div>
+        <div class="kr" data-speak="지금 커피를 마셔도 괜찮아요.">지금 커피를 마셔도 괜찮아요. [지금 커피르 마셔도 괜차나요]</div>
         <div class="pron">ji-geum keo-pi-reul ma-syeo-do gwaen-cha-na-yo</div>
         <div class="zh">現在喝咖啡也可以喔。</div>
       </div>
       <div class="section-label">核心字彙（含發音）</div>
       <ul class="vocab-list">
-        <li><span class="vocab-word">커피</span> <span class="vocab-pron">[커피]</span> (keo-pi)：咖啡</li>
-        <li><span class="vocab-word">괜찮다</span> <span class="vocab-pron">[괜찬타]</span> (gwaen-chan-da)：沒關係、可以（<code>ㅎ</code> 與 <code>ㅊ</code> 結合送氣讀作 <code>[타]</code>）</li>
+        <li><span class="vocab-word" data-speak="커피">커피</span> <span class="vocab-pron">[커피]</span> (keo-pi)：咖啡</li>
+        <li><span class="vocab-word" data-speak="괜찮다">괜찮다</span> <span class="vocab-pron">[괜찬타]</span> (gwaen-chan-da)：沒關係、可以（<code>ㅎ</code> 與 <code>ㅊ</code> 結合送氣讀作 <code>[타]</code>）</li>
       </ul>
     </section>
 
@@ -496,13 +493,13 @@
       </div>
       <div class="section-label">常用例句</div>
       <div class="example-item">
-        <div class="kr">걱정 마, 나 잘하거든. [걱쩡 마, 나 자라거든]</div>
+        <div class="kr" data-speak="걱정 마, 나 잘하거든.">걱정 마, 나 잘하거든. [걱쩡 마, 나 자라거든]</div>
         <div class="pron">geok-jeong ma, na jal-ha-geo-deun</div>
         <div class="zh">別擔心，我本來就很拿手嘛。（帶點自信、解釋或安撫語氣）</div>
       </div>
       <div class="section-label">核心字彙（含發音）</div>
       <ul class="vocab-list">
-        <li><span class="vocab-word">걱정하다</span> <span class="vocab-pron">[걱쩡하다]</span> (geok-jeong-ha-da)：擔心</li>
+        <li><span class="vocab-word" data-speak="걱정하다">걱정하다</span> <span class="vocab-pron">[걱쩡하다]</span> (geok-jeong-ha-da)：擔心</li>
       </ul>
     </section>
 
@@ -513,13 +510,13 @@
       </div>
       <div class="section-label">常用例句</div>
       <div class="example-item">
-        <div class="kr">이 시간으로 예약해도 괜찮겠습니까? [이 시가느로 예야캐도 괜찬겓씀니까]</div>
+        <div class="kr" data-speak="이 시간으로 예약해도 괜찮겠습니까?">이 시간으로 예약해도 괜찮겠습니까? [이 시가느로 예야캐도 괜찬겓씀니까]</div>
         <div class="pron">i si-gan-eu-ro ye-yak-hae-do gwaen-chan-get-seum-ni-kka</div>
         <div class="zh">預約這個時間可以嗎？（正式且委婉的徵詢）</div>
       </div>
       <div class="section-label">核心字彙（含發音）</div>
       <ul class="vocab-list">
-        <li><span class="vocab-word">예약하다</span> <span class="vocab-pron">[예야카다]</span> (ye-yak-ha-da)：預約、訂位</li>
+        <li><span class="vocab-word" data-speak="예약하다">예약하다</span> <span class="vocab-pron">[예야카다]</span> (ye-yak-ha-da)：預約、訂位</li>
       </ul>
     </section>
 
@@ -530,15 +527,15 @@
       </div>
       <div class="section-label">常用例句</div>
       <div class="example-item">
-        <div class="kr">우산을 두고 갈 뻔했네. [우사늘 두고 갈 뻔핸네]</div>
+        <div class="kr" data-speak="우산을 두고 갈 뻔했네.">우산을 두고 갈 뻔했네. [우사늘 두고 갈 뻔핸네]</div>
         <div class="pron">u-san-eul du-go gal ppeon-haen-ne</div>
         <div class="zh">差點就把雨傘忘在這裡離開了呢。（<code>했네</code> 讀作 <code>[핸네]</code>）</div>
       </div>
       <div class="section-label">核心字彙（含發音）</div>
       <ul class="vocab-list">
-        <li><span class="vocab-word">우산</span> <span class="vocab-pron">[우산]</span> (u-san)：雨傘</li>
-        <li><span class="vocab-word">깜빡하다</span> <span class="vocab-pron">[깜빡하다]</span> (kkam-ppak-ha-da)：一時疏忽、差點忘記</li>
-        <li><span class="vocab-word">두다</span> <span class="vocab-pron">[두다]</span> (du-da)：放、留下</li>
+        <li><span class="vocab-word" data-speak="우산">우산</span> <span class="vocab-pron">[우산]</span> (u-san)：雨傘</li>
+        <li><span class="vocab-word" data-speak="깜빡하다">깜빡하다</span> <span class="vocab-pron">[깜빡하다]</span> (kkam-ppak-ha-da)：一時疏忽、差點忘記</li>
+        <li><span class="vocab-word" data-speak="두다">두다</span> <span class="vocab-pron">[두다]</span> (du-da)：放、留下</li>
       </ul>
     </section>
 
@@ -552,15 +549,15 @@
       </div>
       <div class="section-label">常用例句</div>
       <div class="example-item">
-        <div class="kr">목이 말라서 차가운 물 좀 마실래요. [모기 말라서 차가운 물 좀 마실래요]</div>
+        <div class="kr" data-speak="목이 말라서 차가운 물 좀 마실래요.">목이 말라서 차가운 물 좀 마실래요. [모기 말라서 차가운 물 좀 마실래요]</div>
         <div class="pron">mok-i mal-la-seo cha-ga-un mul jom ma-sil-lae-yo</div>
         <div class="zh">因為口渴，想喝一點冷水。（口語也常說 <code>찬물 좀 마실래요</code>）</div>
       </div>
       <div class="section-label">核心字彙（含發音）</div>
       <ul class="vocab-list">
-        <li><span class="vocab-word">목이 마르다</span> <span class="vocab-pron">[모기 마르다]</span> (mok-i ma-reu-da)：口渴</li>
-        <li><span class="vocab-word">차갑다</span> <span class="vocab-pron">[차가붑따]</span> (cha-gap-da)：冰冷的</li>
-        <li><span class="vocab-word">물</span> <span class="vocab-pron">[물]</span> (mul)：水；<span class="vocab-word">찬물</span> <span class="vocab-pron">[찬물]</span> (chan-mul)：冷水</li>
+        <li><span class="vocab-word" data-speak="목이 마르다">목이 마르다</span> <span class="vocab-pron">[모기 마르다]</span> (mok-i ma-reu-da)：口渴</li>
+        <li><span class="vocab-word" data-speak="차갑다">차갑다</span> <span class="vocab-pron">[차가붑따]</span> (cha-gap-da)：冰冷的</li>
+        <li><span class="vocab-word" data-speak="물">물</span> <span class="vocab-pron">[물]</span> (mul)：水；<span class="vocab-word" data-speak="찬물">찬물</span> <span class="vocab-pron">[찬물]</span> (chan-mul)：冷水</li>
       </ul>
     </section>
 
@@ -571,26 +568,26 @@
       </div>
       <div class="section-label">常用例句</div>
       <div class="example-item">
-        <div class="kr">날씨가 좋아서 산책하기 딱이에요. [날씨가 조아서 산채카기 딱이에여]</div>
+        <div class="kr" data-speak="날씨가 좋아서 산책하기 딱이에요.">날씨가 좋아서 산책하기 딱이에요. [날씨가 조아서 산채카기 딱이에여]</div>
         <div class="pron">nal-ssi-ga jo-a-seo san-chaek-ha-gi ttak-i-e-yo</div>
         <div class="zh">因為天氣很好，非常適合散步。</div>
       </div>
       <div class="example-item">
-        <div class="kr">어제 그 사람한테 고백했어? [어제 그 사라만테 고배캐써]</div>
+        <div class="kr" data-speak="어제 그 사람한테 고백했어?">어제 그 사람한테 고백했어? [어제 그 사라만테 고배캐써]</div>
         <div class="pron">eo-je geu sa-ram-han-te go-baek-hae-sseo</div>
         <div class="zh">你昨天跟那個人告白了嗎？</div>
       </div>
       <div class="example-item">
-        <div class="kr">힘들어도 조금만 참아요. [힘드러도 좀만 차마요]</div>
-        <div class="pron">him-deu-reo-도 jom-man cha-ma-yo</div>
+        <div class="kr" data-speak="힘들어도 조금만 참아요.">힘들어도 조금만 참아요. [힘드러도 좀만 차마요]</div>
+        <div class="pron">him-deu-reo-do jom-man cha-ma-yo</div>
         <div class="zh">就算辛苦也再撐一下吧。（<code>참아요</code> 讀作 <code>[차마요]</code>）</div>
       </div>
       <div class="section-label">核心字彙（含發音）</div>
       <ul class="vocab-list">
-        <li><span class="vocab-word">산책하다</span> <span class="vocab-pron">[산채카다]</span> (san-chaek-ha-da)：散步</li>
-        <li><span class="vocab-word">고백하다</span> <span class="vocab-pron">[고배카다]</span> (go-baek-ha-da)：告白</li>
-        <li><span class="vocab-word">헤어지다</span> <span class="vocab-pron">[헤어지다]</span> (he-eo-ji-da)：分手、分開</li>
-        <li><span class="vocab-word">참다</span> <span class="vocab-pron">[참따]</span> (cham-da)：忍耐、撐住</li>
+        <li><span class="vocab-word" data-speak="산책하다">산책하다</span> <span class="vocab-pron">[산채카다]</span> (san-chaek-ha-da)：散步</li>
+        <li><span class="vocab-word" data-speak="고백하다">고백하다</span> <span class="vocab-pron">[고배카다]</span> (go-baek-ha-da)：告白</li>
+        <li><span class="vocab-word" data-speak="헤어지다">헤어지다</span> <span class="vocab-pron">[헤어지다]</span> (he-eo-ji-da)：分手、分開</li>
+        <li><span class="vocab-word" data-speak="참다">참다</span> <span class="vocab-pron">[참따]</span> (cham-da)：忍耐、撐住</li>
       </ul>
     </section>
 
@@ -599,30 +596,99 @@
       <div class="nuance-box">
         <strong>辨析要點：</strong>
         <ul class="vocab-list">
-          <li><span class="vocab-word">-나? vs. -네</span>：想表達「問句／反問」用 <code>-나?</code>；想表達「感嘆／傻眼／無奈」用 <code>-네</code>。</li>
-          <li><span class="vocab-word">詢問對方 vs. 詢問條件</span>：前者偏重「詢問對方個人意願、方不方便」（如約朋友見面，語氣柔和體貼）；後者偏重「條件、行程、預約上是否可行／辦得到」（如餐廳訂位、約診、排班）。</li>
-          <li><span class="vocab-word">발견되다 vs. 들키다</span>：<code>발견되다</code> 較客觀、正式或中性，指原本未找到或遺失的事物、線索、疾病等「被找到／被察覺」；<code>들키다</code> 最常用於生活口語，指秘密、謊言、行蹤或藏起來的東西被撞見、識破或「抓包」，帶有「糟糕了」的被動語感。</li>
+          <li><span class="vocab-word" data-speak="나?">-나?</span> vs. <span class="vocab-word" data-speak="네">-네</span>：想表達「問句／反問」用 <code>-나?</code>；想表達「感嘆／傻眼／無奈」用 <code>-네</code>。</li>
+          <li><strong>詢問對方 vs. 詢問條件</strong>：前者偏重「詢問對方個人意願、方不方便」（如約朋友見面，語氣柔和體貼）；後者偏重「條件、行程、預約上是否可行／辦得到」（如餐廳訂位、約診、排班）。</li>
+          <li><span class="vocab-word" data-speak="발견되다">발견되다</span> vs. <span class="vocab-word" data-speak="들키다">들키다</span>：<code>발견되다</code> 較客觀、正式或中性，指原本未找到或遺失的事物、線索、疾病等「被找到／被察覺」；<code>들키다</code> 最常用於生活口語，指秘密、謊言、行蹤或藏起來的東西被撞見、識破或「抓包」，帶有「糟糕了」的被動語感。</li>
         </ul>
       </div>
       <div class="section-label">常用例句</div>
       <div class="example-item">
-        <div class="kr">벌써 시간이 이렇게 됐네! [벌써 시가니 이러케 된네]</div>
+        <div class="kr" data-speak="벌써 시간이 이렇게 됐네!">벌써 시간이 이렇게 됐네! [벌써 시가니 이러케 된네]</div>
         <div class="pron">beol-sseo si-gan-i i-reo-ke dwaen-ne</div>
         <div class="zh">怎麼不知不覺就這個時間了呢！（用 <code>-네</code> 表達感嘆）</div>
       </div>
       <div class="example-item">
-        <div class="kr">거짓말이 결국 들켰어요. [거진마리 결궁 들켜써요]</div>
+        <div class="kr" data-speak="거짓말이 결국 들켰어요.">거짓말이 결국 들켰어요. [거진마리 결궁 들켜써요]</div>
         <div class="pron">geo-jit-mal-i gyeol-gung deul-kyeo-sseo-yo</div>
         <div class="zh">謊言最後還是被拆穿／抓包了。（用 <code>들키다</code> 表達秘密或謊言被識破）</div>
       </div>
       <div class="section-label">核心字彙（含發音）</div>
       <ul class="vocab-list">
-        <li><span class="vocab-word">벌써</span> <span class="vocab-pron">[벌써]</span> (beol-sseo)：已經、這麼快就</li>
-        <li><span class="vocab-word">거짓말</span> <span class="vocab-pron">[거진말]</span> (geo-jit-mal)：謊言</li>
-        <li><span class="vocab-word">발견되다</span> <span class="vocab-pron">[발견되다]</span> (bal-gyeon-doe-da)：被發現、被找到</li>
-        <li><span class="vocab-word">들키다</span> <span class="vocab-pron">[들키다]</span> (deul-ki-da)：被撞見、被識破、被抓包</li>
+        <li><span class="vocab-word" data-speak="벌써">벌써</span> <span class="vocab-pron">[벌써]</span> (beol-sseo)：已經、這麼快就</li>
+        <li><span class="vocab-word" data-speak="거짓말">거짓말</span> <span class="vocab-pron">[거진말]</span> (geo-jit-mal)：謊言</li>
+        <li><span class="vocab-word" data-speak="발견되다">발견되다</span> <span class="vocab-pron">[발견되다]</span> (bal-gyeon-doe-da)：被發現、被找到</li>
+        <li><span class="vocab-word" data-speak="들키다">들키다</span> <span class="vocab-pron">[들키다]</span> (deul-ki-da)：被撞見、被識破、被抓包</li>
       </ul>
     </section>
   </div>
+
+  <script>
+    (function () {
+      const synth = window.speechSynthesis;
+      let activeEl = null;
+
+      function clearActive() {
+        if (activeEl) {
+          activeEl.classList.remove("speaking");
+          activeEl = null;
+        }
+      }
+
+      function speakKorean(text, targetEl) {
+        if (!text) return;
+        if (!("speechSynthesis" in window)) {
+          alert("您的瀏覽器目前不支援語音朗讀功能（Web Speech API）。");
+          return;
+        }
+
+        const wasSame = activeEl === targetEl;
+        synth.cancel();
+        clearActive();
+
+        if (wasSame) return;
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "ko-KR";
+        utterance.rate = 0.95;
+
+        const voices = synth.getVoices();
+        const koVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("ko"));
+        if (koVoice) {
+          utterance.voice = koVoice;
+        }
+
+        targetEl.classList.add("speaking");
+        activeEl = targetEl;
+
+        utterance.onend = clearActive;
+        utterance.onerror = clearActive;
+
+        synth.speak(utterance);
+      }
+
+      if ("speechSynthesis" in window && synth.onvoiceschanged !== undefined) {
+        synth.onvoiceschanged = () => synth.getVoices();
+      }
+
+      document.querySelectorAll(".kr, .vocab-word").forEach((el) => {
+        el.setAttribute("role", "button");
+        el.setAttribute("tabindex", "0");
+        el.setAttribute("title", "點擊朗讀韓語發音");
+
+        const triggerSpeak = () => {
+          const textToSpeak = el.getAttribute("data-speak") || el.textContent.trim();
+          speakKorean(textToSpeak, el);
+        };
+
+        el.addEventListener("click", triggerSpeak);
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            triggerSpeak();
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
