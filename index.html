@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>多語系學習總覽｜Language Hub</title>
+  <title>西班牙文學習目錄｜Language Hub</title>
   <style>
     :root {
       --bg: #121418;
@@ -69,7 +69,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 24px 28px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .badge {
@@ -95,18 +95,119 @@
       font-size: 0.96rem;
     }
 
-    .lang-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
+    /* Controls: Search & Filter */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    .lang-card {
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      max-width: 320px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    /* Sections */
+    .category-section {
+      margin-bottom: 28px;
+    }
+
+    .category-section.hidden {
+      display: none;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .folder-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .item-count {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .lesson-card {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
-      padding: 22px 20px;
+      gap: 12px;
+      padding: 18px 20px;
       border-radius: 14px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -115,84 +216,176 @@
       transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
     }
 
-    .lang-card:hover {
+    .lesson-card:hover {
       transform: translateY(-2px);
       border-color: var(--accent);
       background: var(--surface-2);
     }
 
-    .lang-flag {
-      font-size: 1.8rem;
-      line-height: 1;
+    .lesson-card.hidden {
+      display: none;
     }
 
-    .lang-name {
-      font-size: 1.2rem;
+    .lesson-title {
+      font-size: 1.05rem;
       font-weight: 700;
+      margin-bottom: 4px;
     }
 
-    .lang-path {
-      font-size: 0.85rem;
+    .lesson-path {
+      font-size: 0.82rem;
       color: var(--muted);
-      word-break: break-all;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
-    .lang-enter {
-      font-size: 0.9rem;
+    .lesson-enter {
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--accent);
+    }
+
+    .empty-state {
+      padding: 18px 20px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <nav class="top-nav" aria-label="返回上層導覽">
-      <a href="../index.html" class="back-link">← 回上一層（index.html）</a>
+      <a href="../index.html" class="back-link">← 回多語系總覽（languages/index.html）</a>
     </nav>
 
     <header>
-      <div class="badge">LANGUAGE HUB</div>
-      <h1>🌐 多語系學習總覽</h1>
-      <p>選擇想進入的語文目錄，前往各語文資料夾的 <code>index.html</code>。</p>
+      <div class="badge">ESPAÑOL · SPANISH HUB</div>
+      <h1>🇪🇸 西班牙文學習目錄</h1>
+      <p>依分類瀏覽會話（c）、文法（g）、短句（p）與短文（s）練習頁面。</p>
     </header>
 
-    <main class="lang-grid" aria-label="語文列表">
-      <a href="korean/index.html" class="lang-card">
-        <div>
-          <div class="lang-flag">🇰🇷</div>
-          <div class="lang-name">韓文</div>
-          <div class="lang-path">korean/index.html</div>
-        </div>
-        <div class="lang-enter">進入韓文目錄 →</div>
-      </a>
+    <div class="controls">
+      <div class="filter-tabs" role="tablist" aria-label="分類篩選">
+        <button class="filter-btn active" data-filter="all">全部 (All)</button>
+        <button class="filter-btn" data-filter="c">💬 會話 (c)</button>
+        <button class="filter-btn" data-filter="g">📐 文法 (g)</button>
+        <button class="filter-btn" data-filter="p">🗣️ 短句 (p)</button>
+        <button class="filter-btn" data-filter="s">📖 短文 (s)</button>
+      </div>
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="搜尋標題或檔名..." aria-label="搜尋學習單元" />
+      </div>
+    </div>
 
-      <a href="japanese/index.html" class="lang-card">
-        <div>
-          <div class="lang-flag">🇯🇵</div>
-          <div class="lang-name">日文</div>
-          <div class="lang-path">japanese/index.html</div>
+    <main id="sectionsContainer">
+      <!-- 1. Conversation (c) -->
+      <section class="category-section" data-category="c">
+        <div class="section-header">
+          <div class="section-title">
+            <span>💬 會話練習</span>
+            <span class="folder-tag">c/</span>
+          </div>
+          <span class="item-count">0 個檔案</span>
         </div>
-        <div class="lang-enter">進入日文目錄 →</div>
-      </a>
+        <div class="empty-state">尚無會話檔案（未來可新增如 <code>c/airport.html</code>）。</div>
+      </section>
 
-      <a href="spanish/index.html" class="lang-card">
-        <div>
-          <div class="lang-flag">🇪🇸</div>
-          <div class="lang-name">西班牙文</div>
-          <div class="lang-path">spanish/index.html</div>
+      <!-- 2. Grammar (g) -->
+      <section class="category-section" data-category="g">
+        <div class="section-header">
+          <div class="section-title">
+            <span>📐 文法整理</span>
+            <span class="folder-tag">g/</span>
+          </div>
+          <span class="item-count">0 個檔案</span>
         </div>
-        <div class="lang-enter">進入西班牙文目錄 →</div>
-      </a>
+        <div class="empty-state">尚無文法檔案（未來可新增如 <code>g/g1.html</code>）。</div>
+      </section>
 
-      <a href="english/index.html" class="lang-card">
-        <div>
-          <div class="lang-flag">🇺🇸</div>
-          <div class="lang-name">英文</div>
-          <div class="lang-path">english/index.html</div>
+      <!-- 3. Phrases (p) -->
+      <section class="category-section" data-category="p">
+        <div class="section-header">
+          <div class="section-title">
+            <span>🗣️ 實用短句</span>
+            <span class="folder-tag">p/</span>
+          </div>
+          <span class="item-count">0 個檔案</span>
         </div>
-        <div class="lang-enter">進入英文目錄 →</div>
-      </a>
+        <div class="empty-state">尚無短句檔案（未來可新增如 <code>p/p1.html</code>）。</div>
+      </section>
+
+      <!-- 4. Short Stories / Texts (s) -->
+      <section class="category-section" data-category="s">
+        <div class="section-header">
+          <div class="section-title">
+            <span>📖 短文閱讀</span>
+            <span class="folder-tag">s/</span>
+          </div>
+          <span class="item-count">1 個檔案</span>
+        </div>
+        <div class="card-grid">
+          <a href="s/4-de-diciembre.html" class="lesson-card" data-search="4 de diciembre 12月4日 短文 s/4-de-diciembre.html">
+            <div>
+              <div class="lesson-title">4 de diciembre</div>
+              <div class="lesson-path">s/4-de-diciembre.html</div>
+            </div>
+            <div class="lesson-enter">開始閱讀 →</div>
+          </a>
+        </div>
+      </section>
     </main>
   </div>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const sections = document.querySelectorAll('.category-section');
+    const searchInput = document.getElementById('searchInput');
+
+    let currentFilter = 'all';
+
+    function updateView() {
+      const keyword = searchInput.value.trim().toLowerCase();
+
+      sections.forEach(section => {
+        const category = section.dataset.category;
+        const matchesCategory = currentFilter === 'all' || currentFilter === category;
+
+        if (!matchesCategory) {
+          section.classList.add('hidden');
+          return;
+        }
+
+        const cards = section.querySelectorAll('.lesson-card');
+        if (cards.length === 0) {
+          // Show empty sections only when not actively searching by keyword
+          section.classList.toggle('hidden', keyword.length > 0);
+          return;
+        }
+
+        let visibleCards = 0;
+        cards.forEach(card => {
+          const text = (card.dataset.search || card.textContent).toLowerCase();
+          const matchesSearch = !keyword || text.includes(keyword);
+          card.classList.toggle('hidden', !matchesSearch);
+          if (matchesSearch) visibleCards++;
+        });
+
+        section.classList.toggle('hidden', visibleCards === 0);
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        updateView();
+      });
+    });
+
+    searchInput.addEventListener('input', updateView);
+  </script>
 </body>
 </html>
