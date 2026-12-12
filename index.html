@@ -87,12 +87,7 @@
     header h1 {
       font-size: 1.75rem;
       font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    header p {
-      color: var(--muted);
-      font-size: 0.96rem;
+      margin-bottom: 0;
     }
 
     /* Controls: Search & Filter */
@@ -232,12 +227,6 @@
       margin-bottom: 4px;
     }
 
-    .lesson-path {
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-
     .lesson-enter {
       font-size: 0.88rem;
       font-weight: 700;
@@ -257,13 +246,12 @@
 <body>
   <div class="container">
     <nav class="top-nav" aria-label="返回上層導覽">
-      <a href="../index.html" class="back-link">← 回多語系總覽（languages/index.html）</a>
+      <a href="./" class="back-link">← 回多語系總覽</a>
     </nav>
 
     <header>
       <div class="badge">ESPAÑOL · SPANISH HUB</div>
       <h1>🇪🇸 西班牙文學習目錄</h1>
-      <p>依分類瀏覽會話（c）、文法（g）、短句（p）與短文（s）練習頁面。</p>
     </header>
 
     <div class="controls">
@@ -275,7 +263,7 @@
         <button class="filter-btn" data-filter="s">📖 短文 (s)</button>
       </div>
       <div class="search-box">
-        <input type="search" id="searchInput" placeholder="搜尋標題或檔名..." aria-label="搜尋學習單元" />
+        <input type="search" id="searchInput" placeholder="搜尋標題..." aria-label="搜尋學習單元" />
       </div>
     </div>
 
@@ -326,10 +314,9 @@
           <span class="item-count">1 個檔案</span>
         </div>
         <div class="card-grid">
-          <a href="s/4-de-diciembre.html" class="lesson-card" data-search="4 de diciembre 12月4日 短文 s/4-de-diciembre.html">
+          <a href="spanish/s/4-de-diciembre.html" class="lesson-card" data-search="4 de diciembre 12月4日 短文">
             <div>
               <div class="lesson-title">4 de diciembre</div>
-              <div class="lesson-path">s/4-de-diciembre.html</div>
             </div>
             <div class="lesson-enter">開始閱讀 →</div>
           </a>
@@ -342,7 +329,6 @@
     const filterButtons = document.querySelectorAll('.filter-btn');
     const sections = document.querySelectorAll('.category-section');
     const searchInput = document.getElementById('searchInput');
-
     let currentFilter = 'all';
 
     function updateView() {
@@ -359,7 +345,6 @@
 
         const cards = section.querySelectorAll('.lesson-card');
         if (cards.length === 0) {
-          // Show empty sections only when not actively searching by keyword
           section.classList.toggle('hidden', keyword.length > 0);
           return;
         }
