@@ -91,27 +91,7 @@
       font-size: 1.02rem;
       opacity: 0.92;
       max-width: 640px;
-      margin: 0 auto 1.4rem;
-    }
-
-    .yt-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      background-color: #ffffff;
-      color: #b85d3b;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.96rem;
-      padding: 0.72rem 1.4rem;
-      border-radius: 999px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .yt-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      margin: 0 auto;
     }
 
     nav {
@@ -665,9 +645,6 @@
     <div class="badge">Español · 歌曲學習筆記</div>
     <h1>4 de Deciembre</h1>
     <p>西班牙文生日歌曲｜雙語對照歌詞、重點單字片語與核心文法解析</p>
-    <a class="yt-btn" href="https://www.youtube.com/watch?v=-rjtZYNwPg8" target="_blank" rel="noopener noreferrer">
-      ▶ 前往 YouTube 聆聽原曲
-    </a>
   </header>
 
   <nav>
@@ -702,7 +679,7 @@
       </div>
 
       <div class="audio-source-note">
-        <span>播放時自動隱藏中文翻譯並高亮當前音訊段落；點選歌詞行或段落時間標可跳轉。</span>
+        <span id="audioEngineHint">無外部音訊檔時自動啟用內建旋律伴奏發聲；亦可載入本機音訊檔播放。</span>
         <label class="local-audio-label">
           選擇本機音訊檔
           <input type="file" id="localAudioInput" accept="audio/*" style="display:none;" onchange="loadLocalAudio(event)" />
@@ -1101,10 +1078,22 @@
     let fallbackTimerId = null;
     let lastHighlightedSectionEl = null;
 
+    // Web Audio 內建旋律伴奏（無外部音訊檔時提供可聽見的音樂聲）
+    let audioCtx = null;
+    let synthStepTimerId = null;
+    let synthStepIndex = 0;
+    const MELODY_NOTES = [
+      261.63, 329.63, 392.00, 523.25,
+      293.66, 349.23, 440.00, 587.33,
+      246.94, 329.63, 392.00, 493.88,
+      261.63, 329.63, 392.00, 523.25
+    ];
+
     const songAudio = document.getElementById('songAudio');
     const songPlayBtn = document.getElementById('songPlayBtn');
     const audioModeBadge = document.getElementById('audioModeBadge');
     const currentSectionLabel = document.getElementById('currentSectionLabel');
+    const audioEngineHint = document.getElementById('audioEngineHint');
     const seekSlider = document.getElementById('songSeekSlider');
     const currentTimeText = document.getElementById('currentTimeText');
     const durationTimeText = document.getElementById('durationTimeText');
@@ -1114,6 +1103,52 @@
       const m = Math.floor(safe / 60);
       const s = safe % 60;
       return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function playSynthTone(freq, durationSec = 0.45) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.08, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + durationSec + 0.02);
+    }
+
+    function startSynthMelody() {
+      stopSynthMelody();
+      playSynthTone(MELODY_NOTES[synthStepIndex % MELODY_NOTES.length], 0.5);
+      synthStepIndex++;
+      synthStepTimerId = setInterval(() => {
+        if (!isSongPlaying || !usingFallbackClock) return;
+        playSynthTone(MELODY_NOTES[synthStepIndex % MELODY_NOTES.length], 0.5);
+        synthStepIndex++;
+      }, 600);
+    }
+
+    function stopSynthMelody() {
+      if (synthStepTimerId) {
+        clearInterval(synthStepTimerId);
+        synthStepTimerId = null;
+      }
     }
 
     function setEsOnlyPlaybackUI(active) {
@@ -1126,6 +1161,8 @@
 
     function startFallbackClock() {
       usingFallbackClock = true;
+      audioEngineHint.textContent = '目前使用內建旋律伴奏發聲（同步段落時間軸）；亦可點右側載入本機音訊檔。';
+      startSynthMelody();
       if (fallbackTimerId) clearInterval(fallbackTimerId);
       fallbackTimerId = setInterval(() => {
         fallbackTime += 0.25;
@@ -1143,6 +1180,7 @@
         clearInterval(fallbackTimerId);
         fallbackTimerId = null;
       }
+      stopSynthMelody();
     }
 
     async function toggleSongPlayback() {
@@ -1165,6 +1203,7 @@
         try {
           await songAudio.play();
           usingFallbackClock = false;
+          audioEngineHint.textContent = '正在播放音訊檔案，並依時間軸同步標示段落。';
           return;
         } catch (err) {
           startFallbackClock();
@@ -1181,6 +1220,7 @@
       }
       stopFallbackClock();
       fallbackTime = 0;
+      synthStepIndex = 0;
       setEsOnlyPlaybackUI(false);
       syncLyricsByTime(0);
       currentSectionLabel.textContent = '目前段落：尚未開始';
@@ -1203,6 +1243,8 @@
       }
       if (!isSongPlaying) {
         toggleSongPlayback();
+      } else if (usingFallbackClock) {
+        playSynthTone(MELODY_NOTES[synthStepIndex % MELODY_NOTES.length], 0.45);
       }
       syncLyricsByTime(targetSec);
     }
@@ -1215,6 +1257,7 @@
       usingFallbackClock = false;
       songAudio.src = objectUrl;
       songAudio.load();
+      audioEngineHint.textContent = `已載入本機音訊：${file.name}`;
       songAudio.play().then(() => {
         setEsOnlyPlaybackUI(true);
       }).catch(() => {});
