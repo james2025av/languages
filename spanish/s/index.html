@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>西班牙文學習目錄｜Language Hub</title>
+  <style>
+    :root {
+      --bg: #121418;
+      --surface: #1a1d24;
+      --surface-2: #222732;
+      --border: #2e3442;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Noto Sans KR", "Noto Sans JP", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 28px 16px 64px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .nav-bar {
+      margin-bottom: 20px;
+    }
+
+    .back-home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .back-home-btn:hover {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .card-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      display: block;
+      padding: 16px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .card:hover {
+      background-color: var(--surface-2);
+      border-color: var(--accent);
+    }
+
+    .card-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--accent);
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-bar">
+      <a href="../index.html" class="back-home-btn">
+        <span>←</span>
+        <span>回主頁</span>
+      </a>
+    </nav>
+
+    <h1>西班牙文學習目錄</h1>
+    <p class="subtitle">選擇學習單元開始練習。</p>
+
+    <div class="card-list">
+      <a href="c/" class="card">
+        <div class="card-title">c｜對話 Conversations</div>
+        <div class="card-desc">生活情境會話與聽說練習</div>
+      </a>
+      <a href="g/" class="card">
+        <div class="card-title">g｜文法 Grammar</div>
+        <div class="card-desc">動詞變化、時態與句型結構</div>
+      </a>
+      <a href="p/" class="card">
+        <div class="card-title">p｜片語 Phrases</div>
+        <div class="card-desc">常用短語與道地口語表達</div>
+      </a>
+      <a href="s/" class="card">
+        <div class="card-title">s｜短篇故事 Stories</div>
+        <div class="card-desc">短文閱讀理解與詞彙累積</div>
+      </a>
+    </div>
+  </div>
+</body>
+</html>
