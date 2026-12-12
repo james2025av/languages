@@ -36,6 +36,16 @@
       gap: 12px;
     }
 
+    .bottom-nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      gap: 12px;
+    }
+
     .back-link {
       display: inline-flex;
       align-items: center;
@@ -219,11 +229,11 @@
 
     <div class="controls">
       <div class="filter-tabs" role="tablist" aria-label="分類篩選">
-        <button class="filter-btn active" data-filter="all">全部 (All)</button>
-        <button class="filter-btn" data-filter="c">💬 會話 (c)</button>
-        <button class="filter-btn" data-filter="g">📐 文法 (g)</button>
-        <button class="filter-btn" data-filter="p">🗣️ 短句 (p)</button>
-        <button class="filter-btn" data-filter="s">📖 短文 (s)</button>
+        <button type="button" class="filter-btn active" data-filter="all">全部 (All)</button>
+        <button type="button" class="filter-btn" data-filter="c">💬 會話 (c)</button>
+        <button type="button" class="filter-btn" data-filter="g">📐 文法 (g)</button>
+        <button type="button" class="filter-btn" data-filter="p">🗣️ 短句 (p)</button>
+        <button type="button" class="filter-btn" data-filter="s">📖 短文 (s)</button>
       </div>
       <div class="search-box">
         <input type="search" id="searchInput" placeholder="搜尋標題..." aria-label="搜尋學習單元" />
@@ -286,6 +296,10 @@
         </div>
       </section>
     </main>
+
+    <nav class="bottom-nav" aria-label="底部返回主頁導覽">
+      <a href="../index.html" class="back-link">← 回主頁</a>
+    </nav>
   </div>
 
   <script>
