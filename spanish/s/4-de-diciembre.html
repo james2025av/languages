@@ -149,6 +149,139 @@
       padding: 0 1.25rem;
     }
 
+    /* 本頁歌曲音訊播放器 */
+    .audio-player-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1.4rem;
+      box-shadow: var(--shadow);
+    }
+
+    .audio-player-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .audio-status-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .audio-mode-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      background: #eef4f3;
+      color: var(--accent);
+    }
+
+    .audio-mode-badge.live {
+      background: #f7ebe4;
+      color: var(--primary-dark);
+    }
+
+    .current-section-tag {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .audio-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .play-main-btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .play-main-btn:hover {
+      background: #22544d;
+      transform: translateY(-1px);
+    }
+
+    .stop-audio-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.46rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .stop-audio-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .seek-wrap {
+      flex: 1;
+      min-width: 180px;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .seek-slider {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .time-readout {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.86rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .audio-source-note {
+      margin-top: 0.65rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .local-audio-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
     .controls-bar {
       display: flex;
       justify-content: space-between;
@@ -221,6 +354,7 @@
       padding: 1.4rem 1.6rem;
       margin-bottom: 1.25rem;
       box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
     .stanza-card.chorus {
@@ -229,10 +363,17 @@
       border-left: 5px solid var(--primary);
     }
 
+    .stanza-card.active-stanza {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(46, 111, 101, 0.16), var(--shadow);
+    }
+
     .stanza-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
       margin-bottom: 0.9rem;
       padding-bottom: 0.55rem;
       border-bottom: 1px dashed var(--border);
@@ -249,14 +390,39 @@
       color: var(--primary-dark);
     }
 
+    .time-marker-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 0.18rem 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .time-marker-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
     .lyric-line {
-      padding: 0.5rem 0.4rem;
+      padding: 0.5rem 0.55rem;
       border-radius: 8px;
-      transition: background 0.15s ease;
+      transition: background 0.15s ease, border-left 0.15s ease;
+      cursor: pointer;
     }
 
     .lyric-line:hover {
       background: var(--surface-alt);
+    }
+
+    .lyric-line.active-line {
+      background: #eef4f3;
+      border-left: 3px solid var(--accent);
     }
 
     .lyric-top {
@@ -303,6 +469,15 @@
 
     body.hide-zh .zh-text:hover {
       opacity: 1;
+    }
+
+    /* 歌曲音訊播放中：只顯示西文歌詞 */
+    body.song-playing-es-only .zh-text,
+    body.song-playing-es-only #vocab,
+    body.song-playing-es-only #grammar,
+    body.song-playing-es-only #source,
+    body.song-playing-es-only .controls-bar {
+      display: none;
     }
 
     .vocab-table-wrap {
@@ -503,6 +678,38 @@
   </nav>
 
   <main class="container">
+    <!-- 本頁歌曲音訊播放區塊（播放時自動切換為只顯示西文歌詞並依音訊標示段落） -->
+    <div class="audio-player-card" id="songAudioBar">
+      <audio id="songAudio" preload="metadata" src="4-de-diciembre.mp3"></audio>
+
+      <div class="audio-player-top">
+        <div class="audio-status-group">
+          <span class="audio-mode-badge" id="audioModeBadge">🎵 本頁音訊模式：雙語對照</span>
+          <span class="current-section-tag" id="currentSectionLabel">目前段落：尚未開始</span>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="play-main-btn" id="songPlayBtn" onclick="toggleSongPlayback()">▶ 播放本頁歌曲</button>
+          <button type="button" class="stop-audio-btn" onclick="stopSongPlayback()">■ 停止並顯示雙語</button>
+        </div>
+      </div>
+
+      <div class="audio-controls-row">
+        <div class="seek-wrap">
+          <span class="time-readout" id="currentTimeText">00:00</span>
+          <input type="range" class="seek-slider" id="songSeekSlider" min="0" max="185" value="0" step="0.1" oninput="seekSong(this.value)" aria-label="歌曲播放進度" />
+          <span class="time-readout" id="durationTimeText">03:05</span>
+        </div>
+      </div>
+
+      <div class="audio-source-note">
+        <span>播放時自動隱藏中文翻譯並高亮當前音訊段落；點選歌詞行或段落時間標可跳轉。</span>
+        <label class="local-audio-label">
+          選擇本機音訊檔
+          <input type="file" id="localAudioInput" accept="audio/*" style="display:none;" onchange="loadLocalAudio(event)" />
+        </label>
+      </div>
+    </div>
+
     <div class="controls-bar">
       <span class="hint">💡 點擊歌詞右側或單字表「朗讀」（亦可直接點單字）聆聽西語發音，或切換淡化中文進行聽力／閱讀練習。</span>
       <div class="btn-group">
@@ -514,197 +721,204 @@
     <section id="lyrics">
       <h2 class="section-title">完整雙語對照歌詞</h2>
 
-      <div class="stanza-card">
+      <div class="stanza-card" data-section-name="主歌一 · Verso 1" data-start="0" data-end="36">
         <div class="stanza-header">
           <span class="stanza-label">主歌一 · Verso 1</span>
+          <button type="button" class="time-marker-btn" onclick="jumpToTime(0)">00:00 – 00:36</button>
         </div>
-        <div class="lyric-line">
+        <div class="lyric-line" data-start="0" data-end="6" onclick="jumpToTime(0)">
           <div class="lyric-top">
             <span class="es-text">Este año no fue perfecto.</span>
-            <button class="speak-btn" onclick="speakText(this)">🔊 朗讀</button>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText(this)">🔊 朗讀</button>
           </div>
           <div class="zh-text">今年並不完美。</div>
         </div>
-        <div class="lyric-line">
+        <div class="lyric-line" data-start="6" data-end="13" onclick="jumpToTime(6)">
           <div class="lyric-top">
             <span class="es-text">Hubo días para sonreír,</span>
-            <button class="speak-btn" onclick="speakText(this)">🔊 朗讀</button>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText(this)">🔊 朗讀</button>
           </div>
           <div class="zh-text">有些日子值得微笑，</div>
         </div>
-        <div class="lyric-line">
+        <div class="lyric-line" data-start="13" data-end="22" onclick="jumpToTime(13)">
           <div class="lyric-top">
             <span class="es-text">otros que costaron tanto que no sabía cómo seguir.</span>
-            <button class="speak-btn" onclick="speakText(this)">🔊 朗讀</button>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText(this)">🔊 朗讀</button>
           </div>
           <div class="zh-text">另一些日子卻如此艱難，讓我不知道該如何繼續。</div>
         </div>
-        <div class="lyric-line">
+        <div class="lyric-line" data-start="22" data-end="29" onclick="jumpToTime(22)">
           <div class="lyric-top">
             <span class="es-text">Pero aquí estoy hoy con historias que contar,</span>
-            <button class="speak-btn" onclick="speakText(this)">🔊 朗讀</button>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText(this)">🔊 朗讀</button>
           </div>
           <div class="zh-text">但今天我站在這裡，帶著可以訴說的故事，</div>
         </div>
-        <div class="lyric-line">
+        <div class="lyric-line" data-start="29" data-end="36" onclick="jumpToTime(29)">
           <div class="lyric-top">
             <span class="es-text">con algunas cicatrices y mil ganas de continuar.</span>
-            <button class="speak-btn" onclick="speakText(this)">🔊 朗讀</button>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText(this)">🔊 朗讀</button>
           </div>
           <div class="zh-text">帶著幾道傷痕，以及想繼續走下去的強烈渴望。</div>
         </div>
       </div>
 
-      <div class="stanza-card chorus">
+      <div class="stanza-card chorus" data-section-name="副歌 1 · Estribillo" data-start="36" data-end="54">
         <div class="stanza-header">
           <span class="stanza-label">副歌 · Estribillo</span>
+          <button type="button" class="time-marker-btn" onclick="jumpToTime(36)">00:36 – 00:54</button>
         </div>
-        <div class="lyric-line">
+        <div class="lyric-line" data-start="36" data-end="45" onclick="jumpToTime(36)">
           <div class="lyric-top">
             <span class="es-text">Hoy cumplo años y lo voy a celebrar.</span>
-            <button class="speak-btn" onclick="speakText(this)">🔊 朗讀</button>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText(this)">🔊 朗讀</button>
           </div>
           <div class="zh-text">今天我又長了一歲（過生日），我要好好慶祝。</div>
         </div>
-        <div class="lyric-line">
+        <div class="lyric-line" data-start="45" data-end="54" onclick="jumpToTime(45)">
           <div class="lyric-top">
             <span class="es-text">Salud por lo bueno, por lo malo y por no dejarme derrotar.</span>
-            <button class="speak-btn" onclick="speakText(this)">🔊 朗讀</button>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText(this)">🔊 朗讀</button>
           </div>
           <div class="zh-text">為美好的事、為糟糕的事，也為不讓自己被打敗而乾杯。</div>
         </div>
       </div>
 
-      <div class="stanza-card">
+      <div class="stanza-card" data-section-name="主歌二 · Verso 2" data-start="54" data-end="88">
         <div class="stanza-header">
           <span class="stanza-label">主歌二 · Verso 2</span>
+          <button type="button" class="time-marker-btn" onclick="jumpToTime(54)">00:54 – 01:28</button>
         </div>
-        <div class="lyric-line">
+        <div class="lyric-line" data-start="54" data-end="63" onclick="jumpToTime(54)">
           <div class="lyric-top">
             <span class="es-text">Aprendí que hay que ser valiente, aunque tengas miedo igual,</span>
-            <button class="speak-btn" onclick="speakText(this)">🔊 朗讀</button>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText(this)">🔊 朗讀</button>
           </div>
           <div class="zh-text">我學會了即使心裡還是害怕，也必須勇敢，</div>
         </div>
-        <div class="lyric-line">
+        <div class="lyric-line" data-start="63" data-end="71" onclick="jumpToTime(63)">
           <div class="lyric-top">
             <span class="es-text">que a veces hay que dar el paso sin saber qué pasará.</span>
-            <button class="speak-btn" onclick="speakText(this)">🔊 朗讀</button>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText(this)">🔊 朗讀</button>
           </div>
           <div class="zh-text">有時候在不知道會發生什麼事的情況下，也得踏出那一步。</div>
         </div>
-        <div class="lyric-line">
+        <div class="lyric-line" data-start="71" data-end="80" onclick="jumpToTime(71)">
           <div class="lyric-top">
             <span class="es-text">Que las cosas que hacen bien también dan miedo al comenzar,</span>
-            <button class="speak-btn" onclick="speakText(this)">🔊 朗讀</button>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText(this)">🔊 朗讀</button>
           </div>
           <div class="zh-text">對自己有益的事，在剛開始時同樣會讓人感到害怕，</div>
         </div>
-        <div class="lyric-line">
+        <div class="lyric-line" data-start="80" data-end="88" onclick="jumpToTime(80)">
           <div class="lyric-top">
             <span class="es-text">pero si el corazón la siente, vale la pena intentar.</span>
-            <button class="speak-btn" onclick="speakText(this)">🔊 朗讀</button>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText(this)">🔊 朗讀</button>
           </div>
           <div class="zh-text">但只要心有所感，就值得去嘗試。</div>
         </div>
       </div>
 
-      <div class="stanza-card chorus">
+      <div class="stanza-card chorus" data-section-name="副歌 2 · Estribillo" data-start="88" data-end="106">
         <div class="stanza-header">
           <span class="stanza-label">副歌 · Estribillo</span>
+          <button type="button" class="time-marker-btn" onclick="jumpToTime(88)">01:28 – 01:46</button>
         </div>
-        <div class="lyric-line">
+        <div class="lyric-line" data-start="88" data-end="97" onclick="jumpToTime(88)">
           <div class="lyric-top">
             <span class="es-text">Hoy cumplo años y lo voy a celebrar.</span>
-            <button class="speak-btn" onclick="speakText(this)">🔊 朗讀</button>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText(this)">🔊 朗讀</button>
           </div>
           <div class="zh-text">今天我又長了一歲（過生日），我要好好慶祝。</div>
         </div>
-        <div class="lyric-line">
+        <div class="lyric-line" data-start="97" data-end="106" onclick="jumpToTime(97)">
           <div class="lyric-top">
             <span class="es-text">Salud por lo bueno, por lo malo y por no dejarme derrotar.</span>
-            <button class="speak-btn" onclick="speakText(this)">🔊 朗讀</button>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText(this)">🔊 朗讀</button>
           </div>
           <div class="zh-text">為美好的事、為糟糕的事，也為不讓自己被打敗而乾杯。</div>
         </div>
       </div>
 
-      <div class="stanza-card">
+      <div class="stanza-card" data-section-name="橋段 · Puente" data-start="106" data-end="142">
         <div class="stanza-header">
           <span class="stanza-label">橋段 · Puente</span>
+          <button type="button" class="time-marker-btn" onclick="jumpToTime(106)">01:46 – 02:22</button>
         </div>
-        <div class="lyric-line">
+        <div class="lyric-line" data-start="106" data-end="115" onclick="jumpToTime(106)">
           <div class="lyric-top">
             <span class="es-text">Por las veces que tuve miedo y aún así me atreví a intentar.</span>
-            <button class="speak-btn" onclick="speakText(this)">🔊 朗讀</button>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText(this)">🔊 朗讀</button>
           </div>
           <div class="zh-text">為了那些我曾經害怕、卻依然鼓起勇氣去嘗試的時刻。</div>
         </div>
-        <div class="lyric-line">
+        <div class="lyric-line" data-start="115" data-end="124" onclick="jumpToTime(115)">
           <div class="lyric-top">
             <span class="es-text">Por todas las cosas bellas y por todo lo que vendrá.</span>
-            <button class="speak-btn" onclick="speakText(this)">🔊 朗讀</button>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText(this)">🔊 朗讀</button>
           </div>
           <div class="zh-text">為了所有美好的事物，以及即將到來的一切。</div>
         </div>
-        <div class="lyric-line">
+        <div class="lyric-line" data-start="124" data-end="133" onclick="jumpToTime(124)">
           <div class="lyric-top">
             <span class="es-text">No importa la cantidad de años, hoy no se suma la edad.</span>
-            <button class="speak-btn" onclick="speakText(this)">🔊 朗讀</button>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText(this)">🔊 朗讀</button>
           </div>
           <div class="zh-text">歲月的數量並不重要，今天不算年齡。</div>
         </div>
-        <div class="lyric-line">
+        <div class="lyric-line" data-start="133" data-end="142" onclick="jumpToTime(133)">
           <div class="lyric-top">
             <span class="es-text">Hoy importa todo lo vivido, lo aprendido, el amor y la verdad.</span>
-            <button class="speak-btn" onclick="speakText(this)">🔊 朗讀</button>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText(this)">🔊 朗讀</button>
           </div>
           <div class="zh-text">今天重要的是所有經歷過的事、所學到的一切、愛與真實。</div>
         </div>
       </div>
 
-      <div class="stanza-card chorus">
+      <div class="stanza-card chorus" data-section-name="副歌 3 · Estribillo" data-start="142" data-end="160">
         <div class="stanza-header">
           <span class="stanza-label">副歌 · Estribillo</span>
+          <button type="button" class="time-marker-btn" onclick="jumpToTime(142)">02:22 – 02:40</button>
         </div>
-        <div class="lyric-line">
+        <div class="lyric-line" data-start="142" data-end="151" onclick="jumpToTime(142)">
           <div class="lyric-top">
             <span class="es-text">Hoy cumplo años y lo voy a celebrar.</span>
-            <button class="speak-btn" onclick="speakText(this)">🔊 朗讀</button>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText(this)">🔊 朗讀</button>
           </div>
           <div class="zh-text">今天我又長了一歲（過生日），我要好好慶祝。</div>
         </div>
-        <div class="lyric-line">
+        <div class="lyric-line" data-start="151" data-end="160" onclick="jumpToTime(151)">
           <div class="lyric-top">
             <span class="es-text">Salud por lo bueno, por lo malo y por no dejarme derrotar.</span>
-            <button class="speak-btn" onclick="speakText(this)">🔊 朗讀</button>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText(this)">🔊 朗讀</button>
           </div>
           <div class="zh-text">為美好的事、為糟糕的事，也為不讓自己被打敗而乾杯。</div>
         </div>
       </div>
 
-      <div class="stanza-card">
+      <div class="stanza-card" data-section-name="尾聲 · Outro" data-start="160" data-end="185">
         <div class="stanza-header">
           <span class="stanza-label">尾聲 · Outro</span>
+          <button type="button" class="time-marker-btn" onclick="jumpToTime(160)">02:40 – 03:05</button>
         </div>
-        <div class="lyric-line">
+        <div class="lyric-line" data-start="160" data-end="168" onclick="jumpToTime(160)">
           <div class="lyric-top">
             <span class="es-text">4 de diciembre.</span>
-            <button class="speak-btn" onclick="speakText(this)">🔊 朗讀</button>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText(this)">🔊 朗讀</button>
           </div>
           <div class="zh-text">12 月 4 日。</div>
         </div>
-        <div class="lyric-line">
+        <div class="lyric-line" data-start="168" data-end="176" onclick="jumpToTime(168)">
           <div class="lyric-top">
             <span class="es-text">Aquí estamos una vez más.</span>
-            <button class="speak-btn" onclick="speakText(this)">🔊 朗讀</button>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText(this)">🔊 朗讀</button>
           </div>
           <div class="zh-text">我們再次來到這裡。</div>
         </div>
-        <div class="lyric-line">
+        <div class="lyric-line" data-start="176" data-end="185" onclick="jumpToTime(176)">
           <div class="lyric-top">
             <span class="es-text">No importa el número de años, hoy es para celebrar.</span>
-            <button class="speak-btn" onclick="speakText(this)">🔊 朗讀</button>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText(this)">🔊 朗讀</button>
           </div>
           <div class="zh-text">年紀的數字並不重要，今天是為了慶祝而存在的。</div>
         </div>
@@ -876,11 +1090,192 @@
   </main>
 
   <footer>
-    西班牙文歌曲學習網頁 · 支援雙語切換與瀏覽器語音朗讀
+    西班牙文歌曲學習網頁 · 支援雙語切換、本頁音訊同步與瀏覽器語音朗讀
   </footer>
 
   <script>
     let speechRate = 1.0;
+    let isSongPlaying = false;
+    let usingFallbackClock = false;
+    let fallbackTime = 0;
+    let fallbackTimerId = null;
+    let lastHighlightedSectionEl = null;
+
+    const songAudio = document.getElementById('songAudio');
+    const songPlayBtn = document.getElementById('songPlayBtn');
+    const audioModeBadge = document.getElementById('audioModeBadge');
+    const currentSectionLabel = document.getElementById('currentSectionLabel');
+    const seekSlider = document.getElementById('songSeekSlider');
+    const currentTimeText = document.getElementById('currentTimeText');
+    const durationTimeText = document.getElementById('durationTimeText');
+
+    function formatTime(sec) {
+      const safe = Math.max(0, Math.floor(Number.isFinite(sec) ? sec : 0));
+      const m = Math.floor(safe / 60);
+      const s = safe % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function setEsOnlyPlaybackUI(active) {
+      isSongPlaying = active;
+      document.body.classList.toggle('song-playing-es-only', active);
+      songPlayBtn.textContent = active ? '⏸ 暫停歌曲' : '▶ 播放本頁歌曲';
+      audioModeBadge.textContent = active ? '🎵 播放中：僅顯示西文歌詞' : '🎵 本頁音訊模式：雙語對照';
+      audioModeBadge.classList.toggle('live', active);
+    }
+
+    function startFallbackClock() {
+      usingFallbackClock = true;
+      if (fallbackTimerId) clearInterval(fallbackTimerId);
+      fallbackTimerId = setInterval(() => {
+        fallbackTime += 0.25;
+        const maxDuration = Number(seekSlider.max) || 185;
+        if (fallbackTime >= maxDuration) {
+          stopSongPlayback();
+          return;
+        }
+        syncLyricsByTime(fallbackTime);
+      }, 250);
+    }
+
+    function stopFallbackClock() {
+      if (fallbackTimerId) {
+        clearInterval(fallbackTimerId);
+        fallbackTimerId = null;
+      }
+    }
+
+    async function toggleSongPlayback() {
+      if (isSongPlaying) {
+        if (!usingFallbackClock && songAudio) {
+          songAudio.pause();
+        }
+        stopFallbackClock();
+        setEsOnlyPlaybackUI(false);
+        return;
+      }
+
+      if (window.speechSynthesis && window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+      }
+
+      setEsOnlyPlaybackUI(true);
+
+      if (songAudio && songAudio.getAttribute('src')) {
+        try {
+          await songAudio.play();
+          usingFallbackClock = false;
+          return;
+        } catch (err) {
+          startFallbackClock();
+          return;
+        }
+      }
+      startFallbackClock();
+    }
+
+    function stopSongPlayback() {
+      if (songAudio) {
+        songAudio.pause();
+        songAudio.currentTime = 0;
+      }
+      stopFallbackClock();
+      fallbackTime = 0;
+      setEsOnlyPlaybackUI(false);
+      syncLyricsByTime(0);
+      currentSectionLabel.textContent = '目前段落：尚未開始';
+    }
+
+    function seekSong(val) {
+      const targetSec = parseFloat(val) || 0;
+      fallbackTime = targetSec;
+      if (songAudio && !usingFallbackClock && Number.isFinite(songAudio.duration) && songAudio.duration > 0) {
+        songAudio.currentTime = targetSec;
+      }
+      syncLyricsByTime(targetSec);
+    }
+
+    function jumpToTime(sec) {
+      const targetSec = parseFloat(sec) || 0;
+      fallbackTime = targetSec;
+      if (songAudio && Number.isFinite(songAudio.duration) && songAudio.duration > 0) {
+        songAudio.currentTime = targetSec;
+      }
+      if (!isSongPlaying) {
+        toggleSongPlayback();
+      }
+      syncLyricsByTime(targetSec);
+    }
+
+    function loadLocalAudio(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const objectUrl = URL.createObjectURL(file);
+      stopFallbackClock();
+      usingFallbackClock = false;
+      songAudio.src = objectUrl;
+      songAudio.load();
+      songAudio.play().then(() => {
+        setEsOnlyPlaybackUI(true);
+      }).catch(() => {});
+    }
+
+    function syncLyricsByTime(currentSec) {
+      const totalDuration = (songAudio && !usingFallbackClock && Number.isFinite(songAudio.duration) && songAudio.duration > 0)
+        ? songAudio.duration
+        : (parseFloat(seekSlider.max) || 185);
+
+      seekSlider.max = totalDuration;
+      seekSlider.value = Math.min(currentSec, totalDuration);
+      currentTimeText.textContent = formatTime(currentSec);
+      durationTimeText.textContent = formatTime(totalDuration);
+
+      const stanzas = document.querySelectorAll('#lyrics .stanza-card');
+      let matchedSectionName = '前奏 / 準備中';
+
+      stanzas.forEach((stanza) => {
+        const sStart = parseFloat(stanza.dataset.start) || 0;
+        const sEnd = parseFloat(stanza.dataset.end) || 0;
+        const isCurrentStanza = currentSec >= sStart && currentSec < sEnd;
+        stanza.classList.toggle('active-stanza', isCurrentStanza);
+
+        if (isCurrentStanza) {
+          matchedSectionName = stanza.dataset.sectionName || stanza.querySelector('.stanza-label')?.textContent || '播放段落';
+          if (lastHighlightedSectionEl !== stanza && isSongPlaying) {
+            lastHighlightedSectionEl = stanza;
+            stanza.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }
+
+        const lines = stanza.querySelectorAll('.lyric-line');
+        lines.forEach((line) => {
+          const lStart = parseFloat(line.dataset.start) || 0;
+          const lEnd = parseFloat(line.dataset.end) || 0;
+          line.classList.toggle('active-line', currentSec >= lStart && currentSec < lEnd);
+        });
+      });
+
+      currentSectionLabel.textContent = `目前段落：${matchedSectionName}`;
+    }
+
+    if (songAudio) {
+      songAudio.addEventListener('loadedmetadata', () => {
+        if (Number.isFinite(songAudio.duration) && songAudio.duration > 0) {
+          seekSlider.max = songAudio.duration;
+          durationTimeText.textContent = formatTime(songAudio.duration);
+        }
+      });
+
+      songAudio.addEventListener('timeupdate', () => {
+        if (!usingFallbackClock) {
+          syncLyricsByTime(songAudio.currentTime);
+        }
+      });
+
+      songAudio.addEventListener('ended', () => {
+        stopSongPlayback();
+      });
+    }
 
     function toggleChinese() {
       document.body.classList.toggle('hide-zh');
