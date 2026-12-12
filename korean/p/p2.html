@@ -20,9 +20,7 @@
       --border: #e2e8f0;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -192,7 +190,6 @@
       transition: all 0.25s ease;
     }
 
-    /* 聽力訓練朗讀中特別標示 */
     .phrase-card.training-active {
       background-color: var(--highlight-bg);
       border-color: var(--highlight-border);
@@ -294,7 +291,6 @@
       font-size: 0.92rem;
     }
 
-    /* 聽力訓練模式或精簡模式時：只顯示全部韓文及中文翻譯 */
     body.listening-mode .detail-box,
     body.listening-mode .roman-line,
     body.compact-mode .detail-box,
@@ -343,16 +339,12 @@
 <body>
   <div class="container">
     <div class="breadcrumb">
-      <a href="../../index.html">主頁</a> &gt;
-      <a href="../index.html">韓語 (Korean)</a> &gt;
-      短句 (P)
+      <a href="../../index.html">主頁</a> &gt; <a href="../index.html">韓語 (Korean)</a> &gt; 短句 (P)
     </div>
-
     <header>
       <h1>💬 韓語日常與情緒短句（P2）</h1>
-      <p>共 26 組高頻口語短句：支援全篇短句（聽力訓練）循環跟讀、自動高亮標示、詞彙發音與精簡模式</p>
+      <p>共 30 組高頻口語短句：支援全篇短句（聽力訓練）循環跟讀、自動高亮標示、詞彙發音與精簡模式</p>
     </header>
-
     <div class="toolbar">
       <div class="controls-left">
         <button type="button" class="btn btn-listen" onclick="startListeningTraining()">🎧 全篇短句（聽力訓練）</button>
@@ -368,332 +360,56 @@
         </select>
       </div>
     </div>
-
     <div class="info-bar">
       <span id="counterBar">載入中...</span>
       <span id="trainingStatus" class="training-status">聽力訓練規則：每句朗讀「韓文 2 次 → 中文 1 次 → 韓文 2 次」</span>
     </div>
-
     <main id="phraseContainer"></main>
   </div>
 
   <script>
     const phraseData = [
+      { kr: "오늘 일 많았어요?", speechKr: "오늘 일 많았어요?", roman: "o-neul il man-at-sseo-yo?", zh: "今天事情多嗎？／今天忙嗎？", grammar: "過去式 -았/었/했-：詞幹最後母音為 ㅏ、ㅗ 接 -았-（많다 → 많았어요，連音讀作 [마나써요]）；ㅏ、ㅗ 以外接 -었-；하다 結尾變 -했-。", vocabs: [{ kr: "오늘", zh: "今天" }, { kr: "일", zh: "事情、工作" }, { kr: "많다", zh: "多" }] },
+      { kr: "그동안 일 많았어요.", speechKr: "그동안 일 많았어요.", roman: "geu-dong-an il man-at-sseo-yo", zh: "這段時間發生了很多事／忙了不少事", grammar: "過去式 -았/었/했-（同上）：많다 最後母音為 ㅏ，接 -았어요 構成禮貌過去式，表示這段期間累積了不少事情或忙碌。", vocabs: [{ kr: "그동안", zh: "這段時間、期間" }, { kr: "일", zh: "事情、工作" }, { kr: "많다", zh: "多" }] },
+      { kr: "할 말이 많았어요.", speechKr: "할 말이 많았어요.", roman: "hal mal-i man-at-sseo-yo", zh: "其實有很多話想說", grammar: "未來／預定定語形 -(으)ㄹ：動詞詞幹有收尾音接 -을，無收尾音或 ㄹ 尾音（不重複加 ㄹ）接 -ㄹ（하다 → 할 말 要說的話）。主格助詞 -이/가：有尾音接 -이（말이），無收尾音接 -가。", vocabs: [{ kr: "말", zh: "話、言語" }, { kr: "많다", zh: "多" }] },
+      { kr: "정말 고생 많았어요.", speechKr: "정말 고생 많았어요.", roman: "jeong-mal go-saeng man-at-sseo-yo", zh: "真的受苦了、辛苦了", grammar: "高頻慰勞句型「고생 많았어요」：고생（辛苦、吃苦）搭配 많았어요（過去式），用於對付出勞力或經歷辛苦過程的人表達關心與肯定。", vocabs: [{ kr: "정말", zh: "真的、非常" }, { kr: "고생", zh: "辛苦、吃苦" }, { kr: "많다", zh: "多" }] },
+      { kr: "더러워（半語）／ 더러워요（非格式體敬語）", speechKr: "더러워요", roman: "deo-reo-wo / deo-reo-wo-yo", zh: "真髒、好噁心、太過分了／卑鄙", grammar: "ㅂ不規則變化：形容詞 더럽다（髒的、噁心的、卑鄙的）遇到母音 -어 或 -어요 時，ㅂ 變成 우 並與 -어 合併為 워（더러워 / 더러워요）。", vocabs: [{ kr: "더럽다", zh: "髒的、噁心的、卑鄙的" }] },
+      { kr: "내 딸이 울고 있어.", speechKr: "내 딸이 울고 있어.", roman: "Nae ttal-i ul-go is-seo.", zh: "我的女兒在哭。", grammar: "現在進行式 -고 있어（敬語 -고 있어요）：直接接在動詞詞幹後方（不區分收尾音，울다 → 울고 있어）。主格助詞 -이/가：딸 有收尾音 ㄹ 接 -이（딸이）。", vocabs: [{ kr: "내", zh: "我的" }, { kr: "딸", zh: "女兒" }, { kr: "울다", zh: "哭" }] },
+      { kr: "수고 많았어요（非格式體敬語）／ 수고 많았어（半語）", speechKr: "수고 많았어요", roman: "su-go man-at-sseo-yo / su-go man-at-sseo", zh: "辛苦了！／今天也忙壞了！", grammar: "禮貌形語尾 -어요 vs. 半語 -어：對一般人或長輩用 수고 많았어요，對朋友或晚輩用 수고 많았어；注意「수고하셨어요」較常用於同事或職場前輩，日常熟人亦常說 수고 많았어요。", vocabs: [{ kr: "수고", zh: "辛苦、勞力、費心" }, { kr: "많다", zh: "多" }] },
+      { kr: "고생해요", speechKr: "고생해요", roman: "go-saeng-hae-yo", zh: "辛苦了", grammar: "敬語終結語尾 -아요/-어요/-해요：詞幹最後母音為 ㅏ、ㅗ 接 -아요；ㅏ、ㅗ 以外接 -어요；하다 結尾動詞變 -해요（고생하다 → 고생해요）。", vocabs: [{ kr: "고생하다", zh: "辛苦、吃苦、費力" }] },
+      { kr: "힘내요（或半語 힘내）", speechKr: "힘내요", roman: "him-nae-yo / him-nae", zh: "加油！／撐住！／振作一點！", grammar: "詞幹母音合併與敬語／半語：힘내다 詞幹為 힘내-，接 -어요 時母音 ㅐ 與 ㅓ 合併為 내요（힘내요）；去掉 요 即為半語 힘내。", vocabs: [{ kr: "힘내다", zh: "加油、打氣、振作" }, { kr: "힘내", zh: "加油（半語）" }] },
+      { kr: "진정해", speechKr: "진정해", roman: "jin-jeong-hae", zh: "冷靜一點／別激動", grammar: "半語終結語尾 -아/-어/-해：詞幹最後母音為 ㅏ、ㅗ 接 -아；其他接 -어；하다 結尾變 -해（진정하다 → 진정해，最直接常見的安撫半語）。", vocabs: [{ kr: "진정하다", zh: "冷靜、平靜" }] },
+      { kr: "마음 추스르세요", speechKr: "마음 추스르세요", roman: "ma-eum chu-seu-reu-se-yo", zh: "請平復一下心情", grammar: "禮貌請求 -(으)세요：動詞詞幹有收尾音接 -으세요；無收尾音或 ㄹ 尾音（ㄹ 脫落）接 -세요。추스르다 為 ㅡ 脫落不規則動詞，接 -세요 時 ㅡ 脫落為 추스르세요。", vocabs: [{ kr: "마음", zh: "心、心情、內心" }, { kr: "추스르다", zh: "收拾、整頓、平復（情緒或身體）" }] },
+      { kr: "늦었어（或敬語形式 늦었어요）", speechKr: "늦었어요", roman: "neu-jeo-sseo / neu-jeo-sseo-yo", zh: "我遲到了／晚了", grammar: "過去式 -았/었/했-：늦다 詞幹最後母音為 ㅡ（非 ㅏ、ㅗ），接 -었- 成為 늦었어（半語）或 늦었어요（敬語），發音連音為 [느저써 / 느저써요]。", vocabs: [{ kr: "늦다", zh: "遲到、晚、來不及" }] },
+      { kr: "다시 전화할게요", speechKr: "다시 전화할게요", roman: "da-si jeon-hwa-hal-kke-yo", zh: "我會再打電話給你／我晚點回撥", grammar: "意志與承諾 -(으)ㄹ게요：動詞詞幹有收尾音接 -을게요；無收尾音或 ㄹ 尾音（不重複加 ㄹ）接 -ㄹ게요（전화하다 → 전화할게요，發音緊音化為 [전화할께요]）。", vocabs: [{ kr: "다시", zh: "再一次、重新" }, { kr: "전화하다", zh: "打電話" }] },
+      { kr: "또 밤이 되고", speechKr: "또 밤이 되고", roman: "tto bam-i doe-go", zh: "又到了夜晚", grammar: "並列連接詞尾 -고：直接接在動詞或形容詞詞幹後方（不區分收尾音，되다 → 되고）。밤 有收尾音 ㅁ，接主格助詞 -이（밤이）。", vocabs: [{ kr: "또", zh: "又、再" }, { kr: "밤", zh: "夜晚、晚上" }, { kr: "되다", zh: "成為、到了" }] },
+      { kr: "밤이 됐고 아침이 됐고", speechKr: "밤이 됐고 아침이 됐고", roman: "bam-i dwaet-go a-chim-i dwaet-go", zh: "到了晚上、又到了早上", grammar: "過去式 + 連接詞尾 -고：되다 的過去式為 됐-（됐다），加上 -고 表示「到了……又到了……」的反覆或延續狀態。", vocabs: [{ kr: "밤", zh: "晚上、夜晚" }, { kr: "아침", zh: "早上、早晨" }, { kr: "됐다", zh: "成了、到了（되다 過去式）" }] },
+      { kr: "시간이 흐르다／ 시간이 흘렀다", speechKr: "시간이 흘렀다", roman: "si-gan-i heu-reu-da / si-gan-i heul-reot-tta", zh: "時間流逝／時間過去了", grammar: "ㅡ 脫落不規則變化：흐르다 遇母音 -었- 時，詞幹最後母音 ㅡ 脫落並加上 ㄹ 形成 흘렀다（時間過去了）。", vocabs: [{ kr: "시간", zh: "時間" }, { kr: "흐르다", zh: "流逝、流動" }, { kr: "흘렀다", zh: "流逝了、過去了" }] },
+      { kr: "따님", speechKr: "따님", roman: "tta-nim", zh: "令媛／您的女兒", grammar: "敬稱接尾詞 -님：接在表示人或稱謂的名詞後方表示尊敬（如 부모님 父母親、선생님 老師、따님 令媛）。", vocabs: [{ kr: "따님", zh: "令媛、您的女兒" }] },
+      { kr: "내 딸", speechKr: "내 딸", roman: "nae ttal", zh: "我的女兒", grammar: "代名詞與名詞搭配：내 為「我的」（나의 的縮寫），直接修飾後方名詞 딸（女兒），不需加助詞即可作名詞片語。", vocabs: [{ kr: "내", zh: "我的" }, { kr: "딸", zh: "女兒" }] },
+      { kr: "어이없어（或敬語形式 어이없어요）", speechKr: "어이없어요", roman: "eo-i-eop-seo / eo-i-eop-sseo-yo", zh: "太荒謬了／無語了／傻眼到說不出話", grammar: "複合形容詞어이없다：由 어이（頭緒、道理、荒唐之處）＋ 없다（沒有）組成，詞幹最後母音為 ㅓ，接 -어（어이없어）或 -어요（어이없어요）。", vocabs: [{ kr: "어이", zh: "頭緒、道理、荒唐之處" }, { kr: "어이없다", zh: "荒謬的、無語的、傻眼的" }] },
+      { kr: "한번만（或分寫的 한 번만）", speechKr: "한번만", roman: "han-beon-man", zh: "只一次／就一次／拜託再一次", grammar: "限定助詞 -만：單一形態，直接接在名詞或數量詞後方（不區分收尾音），表示「只、僅、就」；한 번 為「一次」，加上 -만 強調「只有一次」。", vocabs: [{ kr: "한 번", zh: "一次" }, { kr: "만", zh: "只、僅、就（限定助詞）" }] },
+      { kr: "다시", speechKr: "다시", roman: "da-si", zh: "再一次、重新", grammar: "副詞用法：直接放在動詞或句子前方修飾動作，表示重複或重新進行。", vocabs: [{ kr: "다시", zh: "再一次、重新" }] },
+      { kr: "자랑이다", speechKr: "자랑이다", roman: "ja-rang-i-da", zh: "真讓人驕傲／真值得炫耀", grammar: "名詞 + 이다：자랑 具有收尾音 ㅇ，接肯定指定詞 -이다（자랑이다），常搭配「내 자랑이다（是我的驕傲）」使用。", vocabs: [{ kr: "자랑", zh: "炫耀、驕傲" }] },
+      { kr: "자랑해!", speechKr: "자랑해!", roman: "ja-rang-hae!", zh: "快炫耀一下吧！／你這是在炫耀嗎？", grammar: "半語命令／反問 -해：자랑하다 去掉 다 並將 하다 轉為 -해，依語氣可作鼓勵炫耀或帶點調侃的反問。", vocabs: [{ kr: "자랑하다", zh: "炫耀、感到自豪" }] },
+      { kr: "남자친구/여자친구 자랑하다", speechKr: "남자친구 자랑하다", roman: "nam-ja-chin-gu / yeo-ja-chin-gu ja-rang-ha-da", zh: "放閃／炫耀另一半", grammar: "受格助詞 -을/를 省略用法：남자친구（男友）與 여자친구（女友）皆無收尾音，完整形式為 남자친구를 자랑하다，口語中常直接省略 를。", vocabs: [{ kr: "남자친구", zh: "男朋友" }, { kr: "여자친구", zh: "女朋友" }, { kr: "자랑하다", zh: "炫耀" }] },
+      { kr: "힘들어", speechKr: "힘들어", roman: "him-deul-eo", zh: "好累／好辛苦／吃不消", grammar: "形容詞詞幹接 -어：힘들다 詞幹最後母音為 ㅡ（非 ㅏ、ㅗ），接 -어 構成半語形容詞 힘들어（敬語為 힘들어요），表達身心吃力或撐不住。", vocabs: [{ kr: "힘들다", zh: "辛苦的、累的、吃不消的" }] },
+      { kr: "못 참겠어", speechKr: "못 참겠어", roman: "mot cham-get-sseo", zh: "忍不住了／受不了了", grammar: "能力限制副詞 못 ＋ 推測／意志 -겠- ＋ 過去式 -었-：못 放在動詞前方表「無法、忍不住」；참다 + -겠- + -어 成為 참겠어（敬語為 못 참겠어요）。", vocabs: [{ kr: "못", zh: "無法、不能、忍不住" }, { kr: "참다", zh: "忍耐、憋住" }] },
+      { kr: "미치겠어", speechKr: "미치겠어", roman: "mi-chi-get-sseo", zh: "快瘋了／受不了", grammar: "動詞詞幹 + -겠- + -어：미치다 詞幹最後母音為 ㅣ，接 -겠- 與過去／狀態語尾 -어（미치겠어，敬語為 미치겠어요），情緒激動、傻眼、煩躁或心動時都極常使用。", vocabs: [{ kr: "미치다", zh: "發瘋、瘋狂、抓狂" }] },
+      { kr: "내가 못 살아", speechKr: "내가 못 살아", roman: "nae-ga mot sal-a", zh: "我受不了了！／快被搞瘋了！", grammar: "主格助詞 -가 ＋ ㄹ 尾音動詞接 -아：나（我）加上主格助詞 -가 變成 내가；살다 尾音為 ㄹ，接 -아 時保留 ㄹ 並合併為 살아（敬語為 못 살아요）。", vocabs: [{ kr: "내가", zh: "我（主格）" }, { kr: "못", zh: "無法、受不了" }, { kr: "살다", zh: "活著、生活" }] },
+      { kr: "앉으세요", speechKr: "앉으세요", roman: "an-jeu-se-yo", zh: "請坐", grammar: "禮貌請求 -(으)세요：앉다 詞幹有收尾音 ㅈ，因此接 -으세요 成為 앉으세요（連音讀作 [안즈세요]）。", vocabs: [{ kr: "앉다", zh: "坐" }] },
       {
-        kr: "오늘 일 많았어요?",
-        speechKr: "오늘 일 많았어요?",
-        roman: "o-neul il man-at-sseo-yo?",
-        zh: "今天事情多嗎？／今天忙嗎？",
-        grammar: "過去式 -았/었/했-：詞幹最後母音為 ㅏ、ㅗ 接 -았-（많다 → 많았어요，連音讀作 [마나써요]）；ㅏ、ㅗ 以外接 -었-；하다 結尾變 -했-。",
-        vocabs: [
-          { kr: "오늘", zh: "今天" },
-          { kr: "일", zh: "事情、工作" },
-          { kr: "많다", zh: "多" }
-        ]
-      },
-      {
-        kr: "그동안 일 많았어요.",
-        speechKr: "그동안 일 많았어요.",
-        roman: "geu-dong-an il man-at-sseo-yo",
-        zh: "這段時間發生了很多事／忙了不少事",
-        grammar: "過去式 -았/었/했-（同上）：많다 最後母音為 ㅏ，接 -았어요 構成禮貌過去式，表示這段期間累積了不少事情或忙碌。",
-        vocabs: [
-          { kr: "그동안", zh: "這段時間、期間" },
-          { kr: "일", zh: "事情、工作" },
-          { kr: "많다", zh: "多" }
-        ]
-      },
-      {
-        kr: "할 말이 많았어요.",
-        speechKr: "할 말이 많았어요.",
-        roman: "hal mal-i man-at-sseo-yo",
-        zh: "其實有很多話想說",
-        grammar: "未來／預定定語形 -(으)ㄹ：動詞詞幹有收尾音接 -을，無收尾音或 ㄹ 尾音（不重複加 ㄹ）接 -ㄹ（하다 → 할 말 要說的話）。主格助詞 -이/가：有尾音接 -이（말이），無收尾音接 -가。",
-        vocabs: [
-          { kr: "말", zh: "話、言語" },
-          { kr: "많다", zh: "多" }
-        ]
-      },
-      {
-        kr: "정말 고생 많았어요.",
-        speechKr: "정말 고생 많았어요.",
-        roman: "jeong-mal go-saeng man-at-sseo-yo",
-        zh: "真的受苦了、辛苦了",
-        grammar: "高頻慰勞句型「고생 많았어요」：고생（辛苦、吃苦）搭配 많았어요（過去式），用於對付出勞力或經歷辛苦過程的人表達關心與肯定。",
-        vocabs: [
-          { kr: "정말", zh: "真的、非常" },
-          { kr: "고생", zh: "辛苦、吃苦" },
-          { kr: "많다", zh: "多" }
-        ]
-      },
-      {
-        kr: "더러워（半語）／ 더러워요（非格式體敬語）",
-        speechKr: "더러워요",
-        roman: "deo-reo-wo / deo-reo-wo-yo",
-        zh: "真髒、好噁心、太過分了／卑鄙",
-        grammar: "ㅂ不規則變化：形容詞 더럽다（髒的、卑鄙的）遇到母音 -어 或 -어요 時，ㅂ 變成 우 並與 -어 合併為 워（더러워 / 더러워요）。",
-        vocabs: [
-          { kr: "더럽다", zh: "髒的、噁心的、卑鄙的" }
-        ]
-      },
-      {
-        kr: "내 딸이 울고 있어.",
-        speechKr: "내 딸이 울고 있어.",
-        roman: "Nae ttal-i ul-go is-seo.",
-        zh: "我的女兒在哭。",
-        grammar: "現在進行式 -고 있어（敬語 -고 있어요）：直接接在動詞詞幹後方（不區分收尾音，울다 → 울고 있어）。主格助詞 -이/가：딸 有收尾音 ㄹ 接 -이（딸이）。",
-        vocabs: [
-          { kr: "내", zh: "我的" },
-          { kr: "딸", zh: "女兒" },
-          { kr: "울다", zh: "哭" }
-        ]
-      },
-      {
-        kr: "수고 많았어요（非格式體敬語）／ 수고 많았어（半語）",
-        speechKr: "수고 많았어요",
-        roman: "su-go man-at-sseo-yo / su-go man-at-sseo",
-        zh: "辛苦了！／今天也忙壞了！",
-        grammar: "禮貌形語尾 -어요 vs. 半語 -어：對一般人或長輩用 수고 많았어요，對朋友或晚輩用 수고 많았어；注意「수고하셨어요」較常用於同事或職場前輩，日常熟人亦常說 수고 많았어요。",
-        vocabs: [
-          { kr: "수고", zh: "辛苦、勞力、費心" },
-          { kr: "많다", zh: "多" }
-        ]
-      },
-      {
-        kr: "고생해요",
-        speechKr: "고생해요",
-        roman: "go-saeng-hae-yo",
-        zh: "辛苦了",
-        grammar: "敬語終結語尾 -아요/-어요/-해요：詞幹最後母音為 ㅏ、ㅗ 接 -아요；ㅏ、ㅗ 以外接 -어요；하다 結尾動詞變 -해요（고생하다 → 고생해요）。",
-        vocabs: [
-          { kr: "고생하다", zh: "辛苦、吃苦、費力" }
-        ]
-      },
-      {
-        kr: "힘내요（或半語 힘내）",
-        speechKr: "힘내요",
-        roman: "him-nae-yo / him-nae",
-        zh: "加油！／撐住！／振作一點！",
-        grammar: "詞幹母音合併與敬語／半語：힘내다 詞幹為 힘내-，接 -어요 時母音 ㅐ 與 ㅓ 合併為 내요（힘내요）；去掉 요 即為半語 힘내。",
-        vocabs: [
-          { kr: "힘내다", zh: "加油、打氣、振作" },
-          { kr: "힘내", zh: "加油（半語）" }
-        ]
-      },
-      {
-        kr: "진정해",
-        speechKr: "진정해",
-        roman: "jin-jeong-hae",
-        zh: "冷靜一點／別激動",
-        grammar: "半語終結語尾 -아/-어/-해：詞幹最後母音為 ㅏ、ㅗ 接 -아；其他接 -어；하다 結尾變 -해（진정하다 → 진정해，最直接常見的安撫半語）。",
-        vocabs: [
-          { kr: "진정하다", zh: "冷靜、平靜" }
-        ]
-      },
-      {
-        kr: "마음 추스르세요",
-        speechKr: "마음 추스르세요",
-        roman: "ma-eum chu-seu-reu-se-yo",
-        zh: "請平復一下心情",
-        grammar: "禮貌請求 -(으)세요：動詞詞幹有收尾音接 -으세요；無收尾音或 ㄹ 尾音（ㄹ 脫落）接 -세요。추스르다 為 ㅡ 脫落不規則動詞，接 -세요 時 ㅡ 脫落為 추스르세요。",
-        vocabs: [
-          { kr: "마음", zh: "心、心情、內心" },
-          { kr: "추스르다", zh: "收拾、整頓、平復（情緒或身體）" }
-        ]
-      },
-      {
-        kr: "늦었어（或敬語形式 늦었어요）",
-        speechKr: "늦었어요",
-        roman: "neu-jeo-sseo / neu-jeo-sseo-yo",
-        zh: "我遲到了／晚了",
-        grammar: "過去式 -았/었/했-：늦다 詞幹最後母音為 ㅡ（非 ㅏ、ㅗ），接 -었- 成為 늦었어（半語）或 늦었어요（敬語），發音連音為 [느저써 / 느저써요]。",
-        vocabs: [
-          { kr: "늦다", zh: "遲到、晚、來不及" }
-        ]
-      },
-      {
-        kr: "다시 전화할게요",
-        speechKr: "다시 전화할게요",
-        roman: "da-si jeon-hwa-hal-kke-yo",
-        zh: "我會再打電話給你／我晚點回撥",
-        grammar: "意志與承諾 -(으)ㄹ게요：動詞詞幹有收尾音接 -을게요；無收尾音或 ㄹ 尾音（不重複加 ㄹ）接 -ㄹ게요（전화하다 → 전화할게요，發音緊音化為 [전화할께요]）。",
-        vocabs: [
-          { kr: "다시", zh: "再一次、重新" },
-          { kr: "전화하다", zh: "打電話" }
-        ]
-      },
-      {
-        kr: "또 밤이 되고",
-        speechKr: "또 밤이 되고",
-        roman: "tto bam-i doe-go",
-        zh: "又到了夜晚",
-        grammar: "並列連接詞尾 -고：直接接在動詞或形容詞詞幹後方（不區分收尾音，되다 → 되고）。밤 有收尾音 ㅁ，接主格助詞 -이（밤이）。",
-        vocabs: [
-          { kr: "또", zh: "又、再" },
-          { kr: "밤", zh: "夜晚、晚上" },
-          { kr: "되다", zh: "成為、到了" }
-        ]
-      },
-      {
-        kr: "밤이 됐고 아침이 됐고",
-        speechKr: "밤이 됐고 아침이 됐고",
-        roman: "bam-i dwaet-go a-chim-i dwaet-go",
-        zh: "到了晚上、又到了早上",
-        grammar: "過去式 + 連接詞尾 -고：되다 的過去式為 됐-（됐다），加上 -고 表示「到了……又到了……」的反覆或延續狀態。",
-        vocabs: [
-          { kr: "밤", zh: "晚上、夜晚" },
-          { kr: "아침", zh: "早上、早晨" },
-          { kr: "됐다", zh: "成了、到了（되다 過去式）" }
-        ]
-      },
-      {
-        kr: "시간이 흐르다／ 시간이 흘렀다",
-        speechKr: "시간이 흘렀다",
-        roman: "si-gan-i heu-reu-da / si-gan-i heul-reot-tta",
-        zh: "時間流逝／時間過去了",
-        grammar: "ㅡ 脫落不規則變化：흐르다 遇母音 -었- 時，詞幹最後母音 ㅡ 脫落並加上 ㄹ 形成 흘렀다（時間過去了）。",
+        kr: "시간 낭비하지 말고 우리 헤어지자.",
+        speechKr: "시간 낭비하지 말고 우리 헤어지자.",
+        roman: "Si-gan nang-bi-ha-ji mal-go u-ri he-eo-ji-ja.",
+        zh: "別浪費時間了，我們分手吧。",
+        grammar: "語氣非常直接、帶點果斷與不耐的平語句子。逐段拆解：시간 낭비하지（si-gan nang-bi-ha-ji）由 시간（時間）、낭비하다（浪費）與 -지（接在動詞詞幹後，準備搭配否定／禁止語尾）組成「浪費時間」的否定詞幹；말고（mal-go）表示「不要……，而是……／別……，我們……」，連接前半句「別浪費時間」與後半句「分手吧」，語氣比單純的 -고 更帶轉折與勸阻／命令感；우리（u-ri）指「我們」（伴侶或朋友間最自然的平語／一般說法）；헤어지자（he-eo-ji-ja）由 헤어지다（分手、分開、告別）加上平語共動語尾 -자（he-eo-ji-ja，意為「我們一起……吧」），用在對同輩、伴侶或親近對象提出決定。",
         vocabs: [
           { kr: "시간", zh: "時間" },
-          { kr: "흐르다", zh: "流逝、流動" },
-          { kr: "흘렀다", zh: "流逝了、過去了" }
-        ]
-      },
-      {
-        kr: "따님",
-        speechKr: "따님",
-        roman: "tta-nim",
-        zh: "令媛／您的女兒",
-        grammar: "敬稱接尾詞 -님：接在表示人或稱謂的名詞後方表示尊敬（如 부모님 父母親、선생님 老師、따님 令媛）。",
-        vocabs: [
-          { kr: "따님", zh: "令媛、您的女兒" }
-        ]
-      },
-      {
-        kr: "내 딸",
-        speechKr: "내 딸",
-        roman: "nae ttal",
-        zh: "我的女兒",
-        grammar: "代名詞與名詞搭配：내 為「我的」（나의 的縮寫），直接修飾後方名詞 딸（女兒），不需加助詞即可作名詞片語。",
-        vocabs: [
-          { kr: "내", zh: "我的" },
-          { kr: "딸", zh: "女兒" }
-        ]
-      },
-      {
-        kr: "어이없어（或敬語形式 어이없어요）",
-        speechKr: "어이없어요",
-        roman: "eo-i-eop-seo / eo-i-eop-sseo-yo",
-        zh: "太荒謬了／無語了／傻眼到說不出話",
-        grammar: "複合形容詞어이없다：由 어이（頭緒、道理、荒唐之處）＋ 없다（沒有）組成，詞幹最後母音為 ㅓ，接 -어（어이없어）或 -어요（어이없어요）。",
-        vocabs: [
-          { kr: "어이", zh: "頭緒、道理、荒唐之處" },
-          { kr: "어이없다", zh: "荒謬的、無語的、傻眼的" }
-        ]
-      },
-      {
-        kr: "한번만（或分寫的 한 번만）",
-        speechKr: "한번만",
-        roman: "han-beon-man",
-        zh: "只一次／就一次／拜託再一次",
-        grammar: "限定助詞 -만：單一形態，直接接在名詞或數量詞後方（不區分收尾音），表示「只、僅、就」；한 번 為「一次」，加上 -만 強調「只有一次」。",
-        vocabs: [
-          { kr: "한 번", zh: "一次" },
-          { kr: "만", zh: "只、僅、就（限定助詞）" }
-        ]
-      },
-      {
-        kr: "다시",
-        speechKr: "다시",
-        roman: "da-si",
-        zh: "再一次、重新",
-        grammar: "副詞用法：直接放在動詞或句子前方修飾動作，表示重複或重新進行。",
-        vocabs: [
-          { kr: "다시", zh: "再一次、重新" }
-        ]
-      },
-      {
-        kr: "자랑이다",
-        speechKr: "자랑이다",
-        roman: "ja-rang-i-da",
-        zh: "真讓人驕傲／真值得炫耀",
-        grammar: "名詞 + 이다：자랑 具有收尾音 ㅇ，接肯定指定詞 -이다（자랑이다），常搭配「내 자랑이다（是我的驕傲）」使用。",
-        vocabs: [
-          { kr: "자랑", zh: "炫耀、驕傲" }
-        ]
-      },
-      {
-        kr: "자랑해!",
-        speechKr: "자랑해!",
-        roman: "ja-rang-hae!",
-        zh: "快炫耀一下吧！／你這是在炫耀嗎？",
-        grammar: "半語命令／反問 -해：자랑하다 去掉 다 並將 하다 轉為 -해，依語氣可作鼓勵炫耀或帶點調侃的反問。",
-        vocabs: [
-          { kr: "자랑하다", zh: "炫耀、感到自豪" }
-        ]
-      },
-      {
-        kr: "남자친구/여자친구 자랑하다",
-        speechKr: "남자친구 자랑하다",
-        roman: "nam-ja-chin-gu / yeo-ja-chin-gu ja-rang-ha-da",
-        zh: "放閃／炫耀另一半",
-        grammar: "受格助詞 -을/를 省略用法：남자친구（男友）與 여자친구（女友）皆無收尾音，完整形式為 남자친구를 자랑하다，口語中常直接省略 를。",
-        vocabs: [
-          { kr: "남자친구", zh: "男朋友" },
-          { kr: "여자친구", zh: "女朋友" },
-          { kr: "자랑하다", zh: "炫耀" }
-        ]
-      },
-      {
-        kr: "힘들어",
-        speechKr: "힘들어",
-        roman: "him-deul-eo",
-        zh: "好累／好辛苦／吃不消",
-        grammar: "形容詞詞幹接 -어：힘들다 詞幹最後母音為 ㅡ（非 ㅏ、ㅗ），接 -어 構成半語形容詞 힘들어（敬語為 힘들어요），表達身心吃力或撐不住。",
-        vocabs: [
-          { kr: "힘들다", zh: "辛苦的、累的、吃不消的" }
-        ]
-      },
-      {
-        kr: "못 참겠어",
-        speechKr: "못 참겠어",
-        roman: "mot cham-get-sseo",
-        zh: "忍不住了／受不了了",
-        grammar: "能力限制副詞 못 ＋ 推測／意志 -겠- ＋ 過去式 -었-：못 放在動詞前方表「無法、忍不住」；참다 + -겠- + -어 成為 참겠어（敬語為 못 참겠어요）。",
-        vocabs: [
-          { kr: "못", zh: "無法、不能、忍不住" },
-          { kr: "참다", zh: "忍耐、憋住" }
-        ]
-      },
-      {
-        kr: "미치겠어",
-        speechKr: "미치겠어",
-        roman: "mi-chi-get-sseo",
-        zh: "快瘋了／受不了",
-        grammar: "動詞詞幹 + -겠- + -어：미치다 詞幹最後母音為 ㅣ，接 -겠- 與過去／狀態語尾 -어（미치겠어，敬語為 미치겠어요），情緒激動、傻眼、煩躁或心動時都極常使用。",
-        vocabs: [
-          { kr: "미치다", zh: "發瘋、瘋狂、抓狂" }
-        ]
-      },
-      {
-        kr: "내가 못 살아",
-        speechKr: "내가 못 살아",
-        roman: "nae-ga mot sal-a",
-        zh: "我受不了了！／快被搞瘋了！",
-        grammar: "主格助詞 -가 ＋ ㄹ 尾音動詞接 -아：나（我）加上主格助詞 -가 變成 내가；살다 尾音為 ㄹ，接 -아 時保留 ㄹ 並合併為 살아（敬語為 못 살아요）。",
-        vocabs: [
-          { kr: "내가", zh: "我（主格）" },
-          { kr: "못", zh: "無法、受不了" },
-          { kr: "살다", zh: "活著、生活" }
-        ]
-      },
-      {
-        kr: "앉으세요",
-        speechKr: "앉으세요",
-        roman: "an-jeu-se-yo",
-        zh: "請坐",
-        grammar: "禮貌請求 -(으)세요：앉다 詞幹有收尾音 ㅈ，因此接 -으세요 成為 앉으세요（連音讀作 [안즈세요]）。",
-        vocabs: [
-          { kr: "앉다", zh: "坐" }
+          { kr: "낭비하다", zh: "浪費" },
+          { kr: "말고", zh: "別……、不要……而是……" },
+          { kr: "우리", zh: "我們" },
+          { kr: "헤어지다", zh: "分手、分開、告別" }
         ]
       }
     ];
@@ -712,7 +428,6 @@
     function syncDisplayMode() {
       document.body.classList.toggle("listening-mode", isListeningTraining);
       document.body.classList.toggle("compact-mode", !isListeningTraining && isCompact);
-
       compactBtn.classList.toggle("active", isCompact && !isListeningTraining);
       compactBtn.disabled = isListeningTraining;
       compactBtn.textContent = isListeningTraining
@@ -723,12 +438,10 @@
     function renderPhrases(list) {
       currentList = list;
       counterBar.textContent = `顯示 ${list.length} / ${phraseData.length} 組短句`;
-
       if (!list.length) {
         container.innerHTML = `<div class="phrase-card">找不到符合「${searchInput.value}」的短句，請嘗試其他關鍵字。</div>`;
         return;
       }
-
       container.innerHTML = list.map((item, idx) => {
         const originalIndex = phraseData.indexOf(item) + 1;
         return `
@@ -741,19 +454,15 @@
               </div>
               <button type="button" class="speak-btn" onclick="speakSingleSentence('${item.speechKr.replace(/'/g, "\\'")}', ${idx})">🔊 朗讀</button>
             </div>
-
             <div class="roman-line">${item.roman}</div>
             <div class="zh-line">${item.zh}</div>
-
             <div class="detail-box">
-              <div class="grammar-note"><span class="label-tag">文法說明：</span>${item.grammar}</div>
+              <div class="grammar-note"><span class="label-tag">文法與語感解析：</span>${item.grammar}</div>
               <div class="vocab-chips">
                 <span class="label-tag">字彙：</span>
                 ${item.vocabs.map(v => `
                   <button type="button" class="vocab-chip" onclick="speakKorean('${v.kr.replace(/'/g, "\\'")}')">
-                    <span>🔈</span>
-                    <strong>${v.kr}</strong>
-                    <span>（${v.zh}）</span>
+                    <span>🔈</span> <strong>${v.kr}</strong> <span>（${v.zh}）</span>
                   </button>
                 `).join("")}
               </div>
@@ -826,7 +535,6 @@
       clearTrainingHighlight();
       highlightTrainingCard(idx);
       window.speechSynthesis.cancel();
-
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = "ko-KR";
       utterance.rate = parseFloat(document.getElementById("rateSelect").value);
@@ -837,7 +545,6 @@
       window.speechSynthesis.speak(utterance);
     }
 
-    // 全篇短句（聽力訓練）：只顯示全部韓文及中文翻譯，每句朗讀「韓文2次 + 中文1次 + 韓文2次」，並特別標示目前短句
     function startListeningTraining() {
       if (!("speechSynthesis" in window)) {
         alert("您的瀏覽器不支援語音朗讀功能，建議使用 Chrome、Edge 或 Safari。");
@@ -847,14 +554,11 @@
         alert("目前沒有可進行聽力訓練的短句。");
         return;
       }
-
       clearTimeout(trainingTimer);
       window.speechSynthesis.cancel();
-
       isListeningTraining = true;
       syncDisplayMode();
 
-      // 每句朗讀序列：韓文1、韓文2、中文1、韓文3、韓文4（韓文2次 + 中文1次 + 韓文2次）
       const steps = [];
       currentList.forEach((item, listIdx) => {
         steps.push({ listIdx, text: item.speechKr, lang: "ko-KR", label: `第 ${listIdx + 1}/${currentList.length} 句｜韓文 (1/2)` });
@@ -865,7 +569,6 @@
       });
 
       let stepIndex = 0;
-
       function runStep() {
         if (!isListeningTraining) return;
         if (stepIndex >= steps.length) {
@@ -873,17 +576,12 @@
           trainingStatus.textContent = "全篇短句聽力訓練已完成！";
           return;
         }
-
         const step = steps[stepIndex];
         highlightTrainingCard(step.listIdx);
         trainingStatus.textContent = `🎧 聽力訓練中：${step.label}`;
-
         const utterance = new SpeechSynthesisUtterance(step.text);
         utterance.lang = step.lang;
-        utterance.rate = step.lang === "ko-KR"
-          ? parseFloat(document.getElementById("rateSelect").value)
-          : 1.0;
-
+        utterance.rate = step.lang === "ko-KR" ? parseFloat(document.getElementById("rateSelect").value) : 1.0;
         utterance.onend = () => {
           if (!isListeningTraining) return;
           stepIndex++;
@@ -891,16 +589,13 @@
           const pauseMs = nextStep && nextStep.listIdx !== step.listIdx ? 550 : 280;
           trainingTimer = setTimeout(runStep, pauseMs);
         };
-
         utterance.onerror = () => {
           if (!isListeningTraining) return;
           stepIndex++;
           trainingTimer = setTimeout(runStep, 280);
         };
-
         window.speechSynthesis.speak(utterance);
       }
-
       runStep();
     }
 
