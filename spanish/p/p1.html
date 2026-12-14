@@ -1,0 +1,4215 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>西班牙文日常與職場短句 | 西班牙文短句 (P)</title>
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --primary-light: #eff6ff;
+      --accent: #db2777;
+      --highlight-bg: #fef9c3;
+      --highlight-border: #eab308;
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 60px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .breadcrumb { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px; }
+    .breadcrumb a { color: var(--primary); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      padding: 24px 28px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(30, 58, 138, 0.16);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.7rem; }
+    header p { margin: 0; color: #dbeafe; font-size: 0.95rem; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin-bottom: 14px;
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    .controls-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 1; }
+    .search-input {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.9rem;
+      min-width: 190px;
+      flex: 1;
+      max-width: 280px;
+    }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-listen { background: #d97706; color: #ffffff; }
+    .btn-listen:hover { background: #b45309; }
+    .btn-stop { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+    .btn-stop:hover { background: #e2e8f0; }
+    .btn-toggle { background: #ffffff; color: var(--primary-dark); border: 1px solid var(--primary); }
+    .btn-toggle.active { background: var(--primary); color: #ffffff; }
+    .speed-box { display: flex; align-items: center; gap: 6px; font-size: 0.9rem; color: var(--text-muted); }
+    select { padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem; background: #ffffff; }
+    .info-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+    .training-status { font-weight: 600; color: #b45309; }
+    .phrase-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      transition: all 0.25s ease;
+    }
+    .phrase-card.training-active {
+      background-color: var(--highlight-bg);
+      border-color: var(--highlight-border);
+      border-left-color: #d97706;
+      box-shadow: 0 6px 20px rgba(234, 179, 8, 0.32);
+      transform: scale(1.008);
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 6px; }
+    .title-badges { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .phrase-no {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .training-badge {
+      display: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: #d97706;
+      padding: 2px 10px;
+      border-radius: 999px;
+      animation: pulse 1.2s infinite;
+    }
+    .phrase-card.training-active .training-badge { display: inline-block; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
+    .kr-main { font-size: 1.22rem; font-weight: 700; color: #0f172a; }
+    .roman-line { font-size: 0.9rem; color: var(--accent); font-weight: 600; margin: 4px 0; }
+    .zh-line { font-size: 1.02rem; font-weight: 600; color: #1e293b; margin-bottom: 10px; }
+    body.listening-mode .zh-line { margin-bottom: 0; font-size: 1.06rem; }
+    .speak-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .speak-btn:hover { background: var(--primary-dark); }
+    .detail-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+    }
+    body.listening-mode .detail-box,
+    body.listening-mode .roman-line,
+    body.compact-mode .detail-box,
+    body.compact-mode .roman-line { display: none; }
+    .grammar-note { color: #334155; margin-bottom: 8px; }
+    .label-tag { font-weight: 700; color: var(--primary-dark); }
+    .vocab-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .vocab-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 0.86rem;
+      color: #0f172a;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .vocab-chip:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="../../index.html">主頁</a> &gt; <a href="../index.html">西班牙文 (Spanish)</a> &gt; 短句 (P)
+    </div>
+    <header>
+      <h1>🇪🇸 西班牙文日常與職場短句</h1>
+      <p>高頻口語與商務短句（已移除重複句）：支援全篇短句（聽力訓練）循環跟讀、自動高亮標示、詞彙發音與精簡模式</p>
+    </header>
+    <div class="toolbar">
+      <div class="controls-left">
+        <button type="button" class="btn btn-listen" onclick="startListeningTraining()">🎧 全篇短句（聽力訓練）</button>
+        <button type="button" class="btn btn-stop" onclick="stopTraining()">⏹ 停止</button>
+        <button type="button" id="compactBtn" class="btn btn-toggle" onclick="toggleCompactMode()">📖 只顯示西班牙文與翻譯</button>
+        <input type="search" id="searchInput" class="search-input" placeholder="搜尋西班牙文、中文、英文或文法…" oninput="applyFilter()">
+      </div>
+      <div class="speed-box">
+        <label for="rateSelect">語速：</label>
+        <select id="rateSelect">
+          <option value="0.95" selected>正常 (0.95x)</option>
+          <option value="0.72">慢速跟讀 (0.72x)</option>
+        </select>
+      </div>
+    </div>
+    <div class="info-bar">
+      <span id="counterBar">載入中...</span>
+      <span id="trainingStatus" class="training-status">聽力訓練規則：每句朗讀「西班牙文 2 次 → 中文 1 次 → 西班牙文 2 次」</span>
+    </div>
+    <main id="phraseContainer"></main>
+  </div>
+
+  <script>
+    const rawPhraseData = [
+      {
+        kr: "Él debería devolvérselo a él.",
+        speechKr: "Él debería devolvérselo a él.",
+        roman: "He should return it to him.",
+        zh: "他應該把它還給他。",
+        grammar: "條件式 deber + 原形動詞（表「應該」）；雙受格代名詞連寫時，間接受格 le/les 在直接受格 lo/la/los/las 前變為 se，並加上重音符號（devolvérselo），句末可加 a él 釐清對象。",
+        vocabs: [
+          { kr: "debería", zh: "應該（條件式）" },
+          { kr: "devolver", zh: "歸還、退還" },
+          { kr: "se + lo", zh: "給他＋它" }
+        ]
+      },
+      {
+        kr: "¿Cuándo abrirá?",
+        speechKr: "¿Cuándo abrirá?",
+        roman: "When will it open?",
+        zh: "它什麼時候會開／開幕？",
+        grammar: "疑問詞 cuándo（何時）＋ 簡單未來式 abrirá（abrir 第三人稱單數未來式，表未來時間或推測）。",
+        vocabs: [
+          { kr: "cuándo", zh: "何時" },
+          { kr: "abrir", zh: "打開、開幕" }
+        ]
+      },
+      {
+        kr: "Mantenerse positivo es importante.",
+        speechKr: "Mantenerse positivo es importante.",
+        roman: "Staying positive is important.",
+        zh: "保持正面心態很重要。",
+        grammar: "反身動詞原形 mantenerse 作主語（相當於英文動名詞 staying），搭配 ser + 形容詞（es importante）作主語補語。",
+        vocabs: [
+          { kr: "mantenerse", zh: "保持（狀態）" },
+          { kr: "positivo", zh: "正面的、樂觀的" },
+          { kr: "importante", zh: "重要的" }
+        ]
+      },
+      {
+        kr: "¿Puede ella enviárnoslos?",
+        speechKr: "¿Puede ella enviárnoslos?",
+        roman: "Can she send them to us?",
+        zh: "她可以把那些東西寄給我們嗎？",
+        grammar: "poder + 動詞原形（enviar）表「可以／能夠」；代名詞 nos（給我們）＋ los（它們）附在原形動詞後連寫，並加尖音符保持重音。",
+        vocabs: [
+          { kr: "puede", zh: "可以、能夠" },
+          { kr: "enviar", zh: "寄送、發送" },
+          { kr: "nos + los", zh: "給我們＋它們" }
+        ]
+      },
+      {
+        kr: "Apreciamos sus comentarios.",
+        speechKr: "Apreciamos sus comentarios.",
+        roman: "We appreciate their/your feedback.",
+        zh: "我們感謝他們的意見／您的回饋。",
+        grammar: "apreciar 第一人稱複數現在式（apreciamos）＋ 複數物主形容詞 sus（他/她/他們/您的，隨後方名詞 comentarios 複數變化）。",
+        vocabs: [
+          { kr: "apreciar", zh: "感謝、欣賞" },
+          { kr: "sus", zh: "他們的／您的（複數）" },
+          { kr: "comentarios", zh: "意見、評論" }
+        ]
+      },
+      {
+        kr: "¿Dónde será?",
+        speechKr: "¿Dónde será?",
+        roman: "Where will it be?",
+        zh: "（活動／會議）會在哪裡舉行？",
+        grammar: "疑問詞 dónde（在哪裡）＋ ser 的未來式 será；表示事件、會議或活動發生的地點時，西班牙文通常使用 ser 而非 estar。",
+        vocabs: [
+          { kr: "dónde", zh: "哪裡" },
+          { kr: "será", zh: "將會是／將會在（ser 未來式）" }
+        ]
+      },
+      {
+        kr: "Él debería dármelo.",
+        speechKr: "Él debería dármelo.",
+        roman: "He should give it to me.",
+        zh: "他應該把它給我。",
+        grammar: "debería + 原形動詞 dar（給），後方連綴 me（給我）＋ lo（它）形成 dármelo。",
+        vocabs: [
+          { kr: "debería", zh: "應該" },
+          { kr: "dar", zh: "給" },
+          { kr: "me + lo", zh: "給我＋它" }
+        ]
+      },
+      {
+        kr: "Este es nuestro proyecto.",
+        speechKr: "Este es nuestro proyecto.",
+        roman: "This is our project.",
+        zh: "這是我們的專案。",
+        grammar: "指示代名詞 este（這，陽性單數）＋ ser（es）＋ 第一人稱複數物主形容詞 nuestro（我們的，依陽性單數名詞 proyecto 詞尾變化）。",
+        vocabs: [
+          { kr: "este", zh: "這個（陽性單數）" },
+          { kr: "nuestro", zh: "我們的（陽性單數）" },
+          { kr: "proyecto", zh: "專案、計畫" }
+        ]
+      },
+      {
+        kr: "Este es su momento.",
+        speechKr: "Este es su momento.",
+        roman: "This is their/his/her moment.",
+        zh: "這是他們的時刻／他的時刻／她的時刻。",
+        grammar: "este + es + su（第三人稱單數物主形容詞，可指他/她/他們/您的）＋ momento（時刻）。",
+        vocabs: [
+          { kr: "su", zh: "他/她/他們的／您的" },
+          { kr: "momento", zh: "時刻、時機" }
+        ]
+      },
+      {
+        kr: "¿Cuál es su objetivo?",
+        speechKr: "¿Cuál es su objetivo?",
+        roman: "What's their/his/her goal?",
+        zh: "他們的目標是什麼？",
+        grammar: "疑問代名詞 cuál（哪一個／什麼，在定義或屬性提問中常與 ser 搭配）＋ es + su objetivo。",
+        vocabs: [
+          { kr: "cuál", zh: "哪一個、什麼" },
+          { kr: "objetivo", zh: "目標、目的" }
+        ]
+      },
+      {
+        kr: "Apoyamos su iniciativa.",
+        speechKr: "Apoyamos su iniciativa.",
+        roman: "We support their/his/her initiative.",
+        zh: "我們支持他們的倡議／提案。",
+        grammar: "apoyar（支持）現在式第一人稱複數 apoyamos ＋ 單數物主形容詞 su ＋ 陰性名詞 iniciativa。",
+        vocabs: [
+          { kr: "apoyar", zh: "支持" },
+          { kr: "iniciativa", zh: "倡議、主動性" }
+        ]
+      },
+      {
+        kr: "Necesitamos ganar cuota de mercado.",
+        speechKr: "Necesitamos ganar cuota de mercado.",
+        roman: "We need to gain market share.",
+        zh: "我們需要搶占／擴大市場占有率。",
+        grammar: "necesitar + 動詞原形（ganar，表「需要做某事」）＋ 固定商務搭配 cuota de mercado（市場占有率）。",
+        vocabs: [
+          { kr: "necesitamos", zh: "我們需要" },
+          { kr: "ganar", zh: "贏得、獲得" },
+          { kr: "cuota de mercado", zh: "市場占有率" }
+        ]
+      },
+      {
+        kr: "Nos reunimos ayer por la mañana.",
+        speechKr: "Nos reunimos ayer por la mañana.",
+        roman: "We met yesterday morning.",
+        zh: "我們昨天早上開會／見面了。",
+        grammar: "reunirse（開會、集合）簡單過去式第一人稱複數 reunimos（與現在式拼法相同，靠時間副詞 ayer 判斷為過去式）；por la mañana 表示「在上午／早上」。",
+        vocabs: [
+          { kr: "reunirse", zh: "開會、相聚" },
+          { kr: "ayer", zh: "昨天" },
+          { kr: "por la mañana", zh: "在早上" }
+        ]
+      },
+      {
+        kr: "Sus ideas son innovadoras.",
+        speechKr: "Sus ideas son innovadoras.",
+        roman: "Her/their ideas are innovative.",
+        zh: "她的點子／他們的想法很有創意。",
+        grammar: "複數物主形容詞 sus ＋ 陰性複數名詞 ideas ＋ ser 複數 son ＋ 陰性複數形容詞 innovadoras（性數一致）。",
+        vocabs: [
+          { kr: "ideas", zh: "想法、點子" },
+          { kr: "innovadoras", zh: "創新的（陰性複數）" }
+        ]
+      },
+      {
+        kr: "Revisemos la propuesta.",
+        speechKr: "Revisemos la propuesta.",
+        roman: "Let's review the proposal.",
+        zh: "我們來檢視／審閱這份提案吧。",
+        grammar: "第一人稱複數祈使語氣（nosotros 命令式，表「我們一起……吧」）：-ar 動詞詞尾 -ar 改為 -emos（revisar → revisemos）。",
+        vocabs: [
+          { kr: "revisemos", zh: "我們來審閱／檢查吧" },
+          { kr: "propuesta", zh: "提案、建議" }
+        ]
+      },
+      {
+        kr: "Por favor, dale a me gusta y suscríbete.",
+        speechKr: "Por favor, dale a me gusta y suscríbete.",
+        roman: "Please like and subscribe.",
+        zh: "請按讚並訂閱。",
+        grammar: "dar（給）的 tú 命令式為 da，加上間接受格 le（指影片/頻道）成 dale；suscríbete 為 suscribirse（訂閱）的 tú 命令式加上反身代名詞 te。",
+        vocabs: [
+          { kr: "dale", zh: "給它按（命令式）" },
+          { kr: "me gusta", zh: "喜歡（按讚）" },
+          { kr: "suscríbete", zh: "訂閱吧" }
+        ]
+      },
+      {
+        kr: "Su proyecto va por buen camino.",
+        speechKr: "Su proyecto va por buen camino.",
+        roman: "His/her project is on track.",
+        zh: "他／她的專案進展順利（走在正軌上）。",
+        grammar: "ir（第三人稱單數現在式 va）＋ 片語 por buen camino（走上正軌／進展順利），bueno 在陽性單數名詞 camino 前縮略為 buen。",
+        vocabs: [
+          { kr: "va", zh: "進行、走（ir 現在式）" },
+          { kr: "por buen camino", zh: "走在正軌上、進展順利" }
+        ]
+      },
+      {
+        kr: "Dejé mis notas.",
+        speechKr: "Dejé mis notas.",
+        roman: "I left my notes.",
+        zh: "我把筆記留下了。",
+        grammar: "dejar（留下、放下）簡單過去式第一人稱單數 dejé ＋ 複數物主形容詞 mis ＋ notas（筆記）。",
+        vocabs: [
+          { kr: "dejé", zh: "我留下了（dejar 過去式）" },
+          { kr: "mis", zh: "我的（複數）" },
+          { kr: "notas", zh: "筆記" }
+        ]
+      },
+      {
+        kr: "Yo podría pasárselos a ella.",
+        speechKr: "Yo podría pasárselos a ella.",
+        roman: "I could pass them to her.",
+        zh: "我可以把它們傳給她。",
+        grammar: "poder 條件式 podría（我可以／或許可以）＋ pasar（傳遞）＋ se（替 le，指她）＋ los（指它們，複數陽性），加上 a ella 明確指出對象為「她」。",
+        vocabs: [
+          { kr: "podría", zh: "我可以、或許可以" },
+          { kr: "pasar", zh: "傳遞、交給" },
+          { kr: "se + los", zh: "給她＋它們" }
+        ]
+      },
+      {
+        kr: "Esta es nuestra máxima prioridad.",
+        speechKr: "Esta es nuestra máxima prioridad.",
+        roman: "This is our top priority.",
+        zh: "這是我們最優先的事項。",
+        grammar: "陰性單數指示代名詞 esta ＋ es ＋ 陰性單數物主形容詞 nuestra ＋ 最高級/強調形容詞 máxima ＋ prioridad（優先事項）。",
+        vocabs: [
+          { kr: "esta", zh: "這個（陰性單數）" },
+          { kr: "nuestra", zh: "我們的（陰性單數）" },
+          { kr: "máxima prioridad", zh: "最高優先順序" }
+        ]
+      },
+      {
+        kr: "¿Cuál es el camino crítico?",
+        speechKr: "¿Cuál es el camino crítico?",
+        roman: "What's the critical path?",
+        zh: "關鍵路徑是什麼？",
+        grammar: "疑問代名詞 cuál ＋ es ＋ 專案管理詞彙 el camino crítico（關鍵路徑，形容詞 crítico 與陽性單數名詞 camino 性數一致）。",
+        vocabs: [
+          { kr: "camino", zh: "路徑、道路" },
+          { kr: "crítico", zh: "關鍵的、危急的" }
+        ]
+      },
+      {
+        kr: "¿Te unirás a nosotros?",
+        speechKr: "¿Te unirás a nosotros?",
+        roman: "Will you join us?",
+        zh: "你會加入我們嗎？",
+        grammar: "unirse a + 人（加入某人/某群體）的簡單未來式 tú 形式 unirás，反身代名詞 te 置於變位動詞前方。",
+        vocabs: [
+          { kr: "te unirás", zh: "你將會加入" },
+          { kr: "a nosotros", zh: "加入我們" }
+        ]
+      },
+      {
+        kr: "Evaluemos los resultados.",
+        speechKr: "Evaluemos los resultados.",
+        roman: "Let's evaluate the results.",
+        zh: "我們來評估一下成果吧。",
+        grammar: "evaluar（評估）的第一人稱複數命令式 evaluemos（表「我們一起評估吧」），後接受格 los resultados。",
+        vocabs: [
+          { kr: "evaluemos", zh: "我們來評估吧" },
+          { kr: "resultados", zh: "結果、成果" }
+        ]
+      },
+      {
+        kr: "¿Dónde está su gerente?",
+        speechKr: "¿Dónde está su gerente?",
+        roman: "Where is his/her manager?",
+        zh: "他／她的主管在哪裡？",
+        grammar: "詢問人或物所在位置使用 estar（está）搭配 dónde；gerente 為通性名詞，依語境可指男主管或女主管。",
+        vocabs: [
+          { kr: "está", zh: "在（estar 現在式）" },
+          { kr: "gerente", zh: "經理、主管" }
+        ]
+      },
+      {
+        kr: "Mi vuelo sale pronto.",
+        speechKr: "Mi vuelo sale pronto.",
+        roman: "My flight leaves soon.",
+        zh: "我的航班很快就要起飛／出發了。",
+        grammar: "物主形容詞 mi ＋ vuelo（航班）＋ salir 第三人稱單數現在式 sale（可用現在式表示即將發生的既定行程）＋ 副詞 pronto（很快）。",
+        vocabs: [
+          { kr: "vuelo", zh: "航班、飛行" },
+          { kr: "sale", zh: "出發、起飛" },
+          { kr: "pronto", zh: "很快、不久" }
+        ]
+      },
+      {
+        kr: "Empecemos.",
+        speechKr: "Empecemos.",
+        roman: "Let's start.",
+        zh: "我們開始吧。",
+        grammar: "empezar（開始）的第一人稱複數命令式 empecemos；因 z 在 e 前需變為 c（拼法變化），表「我們開始吧」。",
+        vocabs: [
+          { kr: "empecemos", zh: "我們開始吧" },
+          { kr: "empezar", zh: "開始" }
+        ]
+      },
+      {
+        kr: "¿A qué te dedicas?",
+        speechKr: "¿A qué te dedicas?",
+        roman: "What do you do for a living?",
+        zh: "你是做什麼工作的？／你的職業是什麼？",
+        grammar: "固定問句 dedicarse a + 名詞/動詞原形（從事……工作／致力於……），tú 現在式為 te dedicas。",
+        vocabs: [
+          { kr: "¿a qué te dedicas?", zh: "你從事什麼工作？" },
+          { kr: "dedicarse", zh: "致力於、從事" }
+        ]
+      },
+      {
+        kr: "Dale su informe.",
+        speechKr: "Dale su informe.",
+        roman: "Give him/her his/her report.",
+        zh: "把報告交給他／她。",
+        grammar: "dar 的 tú 命令式 da ＋ 間接受格代名詞 le 合成 dale，後接 su informe（他/她的報告）。",
+        vocabs: [
+          { kr: "dale", zh: "給他／她（命令式）" },
+          { kr: "informe", zh: "報告" }
+        ]
+      },
+      {
+        kr: "Respetamos sus políticas.",
+        speechKr: "Respetamos sus políticas.",
+        roman: "We respect their policies.",
+        zh: "我們尊重他們的政策／規定。",
+        grammar: "respetar（尊重）第一人稱複數現在式 respetamos ＋ 複數物主形容詞 sus ＋ políticas（政策、方針）。",
+        vocabs: [
+          { kr: "respetamos", zh: "我們尊重" },
+          { kr: "políticas", zh: "政策、制度" }
+        ]
+      },
+      {
+        kr: "Echa un vistazo.",
+        speechKr: "Echa un vistazo.",
+        roman: "Take a look.",
+        zh: "看一眼／瞧瞧看。",
+        grammar: "固定口語片語 echar un vistazo（看一眼、瀏覽），此處用 echar 的 tú 命令式 echa。",
+        vocabs: [
+          { kr: "echa", zh: "投、看（echar 命令式）" },
+          { kr: "un vistazo", zh: "一眼、一瞥" }
+        ]
+      },
+      {
+        kr: "Necesito mi credencial.",
+        speechKr: "Necesito mi credencial.",
+        roman: "I need my badge/credential.",
+        zh: "我需要我的證件／識別證。",
+        grammar: "necesitar 第一人稱單數現在式 necesito ＋ 單數物主形容詞 mi ＋ credencial（證件、憑證）。",
+        vocabs: [
+          { kr: "necesito", zh: "我需要" },
+          { kr: "mi", zh: "我的" },
+          { kr: "credencial", zh: "證件、識別證" }
+        ]
+      },
+      {
+        kr: "¿Puedes confirmar tu asistencia?",
+        speechKr: "¿Puedes confirmar tu asistencia?",
+        roman: "Can you confirm your attendance?",
+        zh: "你可以確認你的出席嗎？",
+        grammar: "poder（tú 現在式 puedes）＋ 動詞原形 confirmar（確認）＋ tu asistencia（你的出席）。",
+        vocabs: [
+          { kr: "puedes", zh: "你可以" },
+          { kr: "confirmar", zh: "確認" },
+          { kr: "asistencia", zh: "出席、參加" }
+        ]
+      },
+      {
+        kr: "Ella comparte su conocimiento.",
+        speechKr: "Ella comparte su conocimiento.",
+        roman: "She shares her knowledge.",
+        zh: "她分享她的知識。",
+        grammar: "compartir（分享）第三人稱單數現在式 comparte ＋ su conocimiento（她的知識）。",
+        vocabs: [
+          { kr: "comparte", zh: "分享（compartir 現在式）" },
+          { kr: "conocimiento", zh: "知識" }
+        ]
+      },
+      {
+        kr: "Necesito su aprobación.",
+        speechKr: "Necesito su aprobación.",
+        roman: "I need his/her/their approval.",
+        zh: "我需要他／她／他們的核准／批准。",
+        grammar: "necesito ＋ 單數物主形容詞 su ＋ 陰性名詞 aprobación（核准、批准）。",
+        vocabs: [
+          { kr: "aprobación", zh: "核准、批准" }
+        ]
+      },
+      {
+        kr: "Revisa tu calendario ahora.",
+        speechKr: "Revisa tu calendario ahora.",
+        roman: "Check your schedule now.",
+        zh: "現在就查看你的行事曆。",
+        grammar: "revisar 的 tú 命令式 revisa ＋ tu calendario（你的行事曆）＋ 時間副詞 ahora（現在）。",
+        vocabs: [
+          { kr: "revisa", zh: "查看、檢查（命令式）" },
+          { kr: "calendario", zh: "行事曆、日程表" },
+          { kr: "ahora", zh: "現在" }
+        ]
+      },
+      {
+        kr: "¿Puedes enviarme un resumen?",
+        speechKr: "¿Puedes enviarme un resumen?",
+        roman: "Can you send me a summary?",
+        zh: "你可以寄給我一份摘要嗎？",
+        grammar: "puedes + enviar + me（給我）連寫為 enviarme，後接 un resumen（一份摘要）。",
+        vocabs: [
+          { kr: "enviarme", zh: "寄給我" },
+          { kr: "un resumen", zh: "一份摘要、總結" }
+        ]
+      },
+      {
+        kr: "Es bueno resolviendo problemas.",
+        speechKr: "Es bueno resolviendo problemas.",
+        roman: "He's good at solving problems.",
+        zh: "他很擅長解決問題。",
+        grammar: "ser bueno + 副詞分詞（gerundio，resolviendo）表「擅長做某事」；problemas 雖以 -ma 結尾但為陽性複數。",
+        vocabs: [
+          { kr: "bueno", zh: "擅長的、好的" },
+          { kr: "resolviendo", zh: "解決（resolver 副詞分詞）" },
+          { kr: "problemas", zh: "問題" }
+        ]
+      },
+      {
+        kr: "Lo espero con ansias.",
+        speechKr: "Lo espero con ansias.",
+        roman: "I look forward to it.",
+        zh: "我非常期待這件事。",
+        grammar: "esperar（期待、等候）第一人稱單數 espero，直接受格代名詞 lo 置於變位動詞前；con ansias 為固定片語，表「熱切地、期盼地」。",
+        vocabs: [
+          { kr: "lo espero", zh: "我期待它" },
+          { kr: "con ansias", zh: "熱切地、盼望地" }
+        ]
+      },
+      {
+        kr: "Él se fue hace una hora.",
+        speechKr: "Él se fue hace una hora.",
+        roman: "He left an hour ago.",
+        zh: "他一小時前離開了。",
+        grammar: "irse（離開）簡單過去式第三人稱單數 se fue；hace + 時間段（hace una hora）表示「……以前」。",
+        vocabs: [
+          { kr: "se fue", zh: "他離開了（irse 過去式）" },
+          { kr: "hace una hora", zh: "一小時前" }
+        ]
+      },
+      {
+        kr: "Esta es tu oportunidad.",
+        speechKr: "Esta es tu oportunidad.",
+        roman: "This is your opportunity.",
+        zh: "這是你的機會。",
+        grammar: "esta（陰性單數）＋ es ＋ tu（你的，無重音）＋ oportunidad（機會）。",
+        vocabs: [
+          { kr: "tu", zh: "你的" },
+          { kr: "oportunidad", zh: "機會" }
+        ]
+      },
+      {
+        kr: "Enviaré una invitación.",
+        speechKr: "Enviaré una invitación.",
+        roman: "I will send an invitation.",
+        zh: "我會發送一份邀請。",
+        grammar: "enviar 簡單未來式第一人稱單數 enviaré ＋ 不定冠詞 una ＋ invitación（邀請）。",
+        vocabs: [
+          { kr: "enviaré", zh: "我將發送" },
+          { kr: "invitación", zh: "邀請、請柬" }
+        ]
+      },
+      {
+        kr: "¿Cuáles son los riesgos potenciales?",
+        speechKr: "¿Cuáles son los riesgos potenciales?",
+        roman: "What are the potential risks?",
+        zh: "潛在的風險有哪些？",
+        grammar: "疑問代名詞複數 cuáles ＋ ser 複數 son ＋ los riesgos potenciales（性數皆為陽性複數）。",
+        vocabs: [
+          { kr: "cuáles", zh: "哪些" },
+          { kr: "riesgos", zh: "風險" },
+          { kr: "potenciales", zh: "潛在的" }
+        ]
+      },
+      {
+        kr: "Se supone que debe mejorar.",
+        speechKr: "Se supone que debe mejorar.",
+        roman: "It's supposed to improve.",
+        zh: "按理說應該會改善／變好。",
+        grammar: "無人稱句型 se supone que + 陳述式（表「按理說／據說應該」），後接 deber + mejorar（改善）。",
+        vocabs: [
+          { kr: "se supone que", zh: "按理說、應該" },
+          { kr: "debe", zh: "應該" },
+          { kr: "mejorar", zh: "改善、進步" }
+        ]
+      },
+      {
+        kr: "Véndenoslo.",
+        speechKr: "Véndenoslo.",
+        roman: "Sell it to us.",
+        zh: "把它賣給我們吧。",
+        grammar: "vender 的 tú 命令式 vende ＋ nos（給我們）＋ lo（它），合成 véndenoslo（加重音符號維持重音在 vé-）。",
+        vocabs: [
+          { kr: "vende", zh: "賣（vender 命令式）" },
+          { kr: "nos + lo", zh: "給我們＋它" }
+        ]
+      },
+      {
+        kr: "Gestionemos las expectativas.",
+        speechKr: "Gestionemos las expectativas.",
+        roman: "Let's manage expectations.",
+        zh: "我們來管理／引導一下期望吧。",
+        grammar: "gestionar（管理、處理）的第一人稱複數命令式 gestionemos，後接陰性複數受格 las expectativas。",
+        vocabs: [
+          { kr: "gestionemos", zh: "我們來管理吧" },
+          { kr: "expectativas", zh: "期望、預期" }
+        ]
+      },
+      {
+        kr: "Necesitan encontrar su camino.",
+        speechKr: "Necesitan encontrar su camino.",
+        roman: "They need to find their way.",
+        zh: "他們需要找到自己的方向／路。",
+        grammar: "necesitar 第三人稱複數現在式 necesitan ＋ 動詞原形 encontrar（找到）＋ su camino（他們的方向/路）。",
+        vocabs: [
+          { kr: "necesitan", zh: "他們需要" },
+          { kr: "encontrar", zh: "找到、發現" },
+          { kr: "camino", zh: "路、方向" }
+        ]
+      },
+      {
+        kr: "Este es nuestro equipo.",
+        speechKr: "Este es nuestro equipo.",
+        roman: "This is our team.",
+        zh: "這是我們的團隊。",
+        grammar: "este + es + nuestro equipo（陽性單數性數一致）。",
+        vocabs: [
+          { kr: "equipo", zh: "團隊、設備" },
+          { kr: "nuestro", zh: "我們的" }
+        ]
+      },
+      {
+        kr: "¿Dónde está nuestra reunión?",
+        speechKr: "¿Dónde está nuestra reunión?",
+        roman: "Where is our meeting?",
+        zh: "我們的會議在哪裡？",
+        grammar: "dónde + está + nuestra reunión（reunión 為陰性單數名詞，故用 nuestra）。",
+        vocabs: [
+          { kr: "nuestra", zh: "我們的（陰性單數）" },
+          { kr: "reunión", zh: "會議" }
+        ]
+      },
+      {
+        kr: "Mi papel es fundamental.",
+        speechKr: "Mi papel es fundamental.",
+        roman: "My role is critical.",
+        zh: "我的角色至關重要。",
+        grammar: "mi papel（我的角色/職責）＋ ser 第三人稱單數 es ＋ 形容詞 fundamental（根本的、至關重要的）。",
+        vocabs: [
+          { kr: "papel", zh: "角色、職責" },
+          { kr: "fundamental", zh: "根本的、至關重要的" }
+        ]
+      },
+      {
+        kr: "Nos conocimos la semana pasada.",
+        speechKr: "Nos conocimos la semana pasada.",
+        roman: "We met last week.",
+        zh: "我們上週認識／見面的。",
+        grammar: "conocerse（認識、相識）簡單過去式第一人稱複數 nos conocimos；la semana pasada 表示「上週」。",
+        vocabs: [
+          { kr: "nos conocimos", zh: "我們認識／見面了" },
+          { kr: "la semana pasada", zh: "上週" }
+        ]
+      },
+      {
+        kr: "Es un buen punto.",
+        speechKr: "Es un buen punto.",
+        roman: "That's a good point.",
+        zh: "這是個好論點／好主意。",
+        grammar: "es + un + bueno 在陽性單數名詞 punto 前縮略為 buen，表「很好的觀點／重點」。",
+        vocabs: [
+          { kr: "buen", zh: "好的（縮略式）" },
+          { kr: "punto", zh: "觀點、要點" }
+        ]
+      },
+      {
+        kr: "Nuestros objetivos son ambiciosos.",
+        speechKr: "Nuestros objetivos son ambiciosos.",
+        roman: "Our goals are ambitious.",
+        zh: "我們的目標很有企圖心。",
+        grammar: "nuestros objetivos（陽性複數）＋ ser 複數 son ＋ ambiciosos（陽性複數）。",
+        vocabs: [
+          { kr: "nuestros", zh: "我們的（陽性複數）" },
+          { kr: "objetivos", zh: "目標" },
+          { kr: "ambiciosos", zh: "有企圖心的、遠大的" }
+        ]
+      },
+      {
+        kr: "Defendamos nuestra posición.",
+        speechKr: "Defendamos nuestra posición.",
+        roman: "Let's defend our position.",
+        zh: "我們來捍衛我們的立場吧。",
+        grammar: "defender（捍衛、辯護，e→ie 詞幹變化動詞）在第一人稱複數命令式 defendamos 恢復為 e，後接 nuestra posición。",
+        vocabs: [
+          { kr: "defendamos", zh: "我們來捍衛吧" },
+          { kr: "posición", zh: "立場、位置" }
+        ]
+      },
+      {
+        kr: "¿Cómo nos impacta esto?",
+        speechKr: "¿Cómo nos impacta esto?",
+        roman: "How does this impact us?",
+        zh: "這件事對我們有什麼影響？",
+        grammar: "疑問副詞 cómo ＋ 間接/直接受格 nos ＋ impactar 第三人稱單數 impacta ＋ 中性指示代名詞 esto（這件事）。",
+        vocabs: [
+          { kr: "cómo", zh: "如何、怎麼" },
+          { kr: "impacta", zh: "影響、衝擊" },
+          { kr: "esto", zh: "這件事（中性）" }
+        ]
+      },
+      {
+        kr: "Necesitamos ser flexibles.",
+        speechKr: "Necesitamos ser flexibles.",
+        roman: "We need to be flexible.",
+        zh: "我們需要保持彈性。",
+        grammar: "necesitamos + ser（動詞原形）＋ 複數形容詞 flexibles（配合主語我們，使用複數形）。",
+        vocabs: [
+          { kr: "ser", zh: "成為、是" },
+          { kr: "flexibles", zh: "有彈性的、靈活的" }
+        ]
+      },
+      {
+        kr: "Necesitamos ampliar nuestro alcance.",
+        speechKr: "Necesitamos ampliar nuestro alcance.",
+        roman: "We need to expand our reach.",
+        zh: "我們需要擴大我們的影響範圍／觸及率。",
+        grammar: "necesitamos + ampliar（擴大、擴展）＋ nuestro alcance（我們的範圍/觸及率）。",
+        vocabs: [
+          { kr: "ampliar", zh: "擴大、擴展" },
+          { kr: "alcance", zh: "範圍、觸及率" }
+        ]
+      },
+      {
+        kr: "Ya había hecho el trabajo.",
+        speechKr: "Ya había hecho el trabajo.",
+        roman: "I had already done the work.",
+        zh: "我已經把工作做完了。",
+        grammar: "過去完成式：haber 未完成過去式 había ＋ hacer 的過去分詞 hecho（不規則）；ya 表示「已經」。",
+        vocabs: [
+          { kr: "ya", zh: "已經" },
+          { kr: "había hecho", zh: "已經做完了（過去完成式）" },
+          { kr: "el trabajo", zh: "工作" }
+        ]
+      },
+      {
+        kr: "Visibilidad clara ahora.",
+        speechKr: "Visibilidad clara ahora.",
+        roman: "Clear visibility now.",
+        zh: "現在能見度／掌握度很清楚。",
+        grammar: "精簡名詞片語：visibilidad（陰性單數）＋ clara（陰性單數）＋ ahora（現在）。",
+        vocabs: [
+          { kr: "visibilidad", zh: "能見度、透明度" },
+          { kr: "clara", zh: "清楚的" }
+        ]
+      },
+      {
+        kr: "Nuestra confianza es mutua.",
+        speechKr: "Nuestra confianza es mutua.",
+        roman: "Our trust is mutual.",
+        zh: "我們的信任是相互的。",
+        grammar: "nuestra confianza（陰性單數）＋ es ＋ mutua（相互的，陰性單數）。",
+        vocabs: [
+          { kr: "confianza", zh: "信任、信心" },
+          { kr: "mutua", zh: "相互的、彼此的" }
+        ]
+      },
+      {
+        kr: "La tecnología está cambiando.",
+        speechKr: "La tecnología está cambiando.",
+        roman: "Technology is changing.",
+        zh: "科技正在改變。",
+        grammar: "現在進行式：estar 現在式 está ＋ cambiar 的副詞分詞 cambiando，表示正在進行的變化。",
+        vocabs: [
+          { kr: "tecnología", zh: "科技、技術" },
+          { kr: "está cambiando", zh: "正在改變" }
+        ]
+      },
+      {
+        kr: "Asumiré la responsabilidad de esto.",
+        speechKr: "Asumiré la responsabilidad de esto.",
+        roman: "I will take responsibility for this.",
+        zh: "我會承擔這件事的責任。",
+        grammar: "asumir 簡單未來式第一人稱單數 asumiré ＋ la responsabilidad ＋ de esto（對此事的）。",
+        vocabs: [
+          { kr: "asumiré", zh: "我將承擔" },
+          { kr: "responsabilidad", zh: "責任" },
+          { kr: "de esto", zh: "關於這件事" }
+        ]
+      },
+      {
+        kr: "Nuestra empresa valora la diversidad.",
+        speechKr: "Nuestra empresa valora la diversidad.",
+        roman: "Our company values diversity.",
+        zh: "我們公司重視多元性。",
+        grammar: "nuestra empresa（我們公司）＋ valorar（重視）第三人稱單數 valora ＋ la diversidad（多元性）。",
+        vocabs: [
+          { kr: "empresa", zh: "公司、企業" },
+          { kr: "valora", zh: "重視、珍視" },
+          { kr: "diversidad", zh: "多元性" }
+        ]
+      },
+      {
+        kr: "Pregúntale sobre ello.",
+        speechKr: "Pregúntale sobre ello.",
+        roman: "Ask him/her about it.",
+        zh: "去問他／她關於那件事。",
+        grammar: "preguntar 的 tú 命令式 pregunta ＋ le（問他/她）合成 pregúntale；sobre ello 表示「關於此事」。",
+        vocabs: [
+          { kr: "pregúntale", zh: "問他／她吧" },
+          { kr: "sobre ello", zh: "關於那件事" }
+        ]
+      },
+      {
+        kr: "Revisaré su calendario.",
+        speechKr: "Revisaré su calendario.",
+        roman: "I will check his/her calendar.",
+        zh: "我會查看他／她的行事曆。",
+        grammar: "revisar 簡單未來式第一人稱單數 revisaré ＋ su calendario。",
+        vocabs: [
+          { kr: "revisaré", zh: "我將查看" },
+          { kr: "calendario", zh: "行事曆" }
+        ]
+      },
+      {
+        kr: "¿Puedes guiarme a través de esto?",
+        speechKr: "¿Puedes guiarme a través de esto?",
+        roman: "Can you walk me through this?",
+        zh: "你可以帶我走過／了解這一部分嗎？",
+        grammar: "puedes + guiar（引導、帶領）＋ me（我）連寫為 guiarme；a través de + 名詞表「透過／逐步帶過」。",
+        vocabs: [
+          { kr: "guiarme", zh: "引導我、帶我了解" },
+          { kr: "a través de", zh: "透過、貫穿" }
+        ]
+      },
+      {
+        kr: "Terminé el trabajo.",
+        speechKr: "Terminé el trabajo.",
+        roman: "I finished the work.",
+        zh: "我做完工作了。",
+        grammar: "terminar（完成、結束）簡單過去式第一人稱單數 terminé ＋ el trabajo。",
+        vocabs: [
+          { kr: "terminé", zh: "我完成了" },
+          { kr: "trabajo", zh: "工作" }
+        ]
+      },
+      {
+        kr: "Este es nuestro momento.",
+        speechKr: "Este es nuestro momento.",
+        roman: "This is our moment.",
+        zh: "這是我們的時刻。",
+        grammar: "este + es + nuestro momento（陽性單數性數一致）。",
+        vocabs: [
+          { kr: "nuestro momento", zh: "我們的時刻" }
+        ]
+      },
+      {
+        kr: "Prioridad número uno.",
+        speechKr: "Prioridad número uno.",
+        roman: "Priority number one.",
+        zh: "第一優先事項。",
+        grammar: "名詞片語 prioridad ＋ número uno（第一號／首要）。",
+        vocabs: [
+          { kr: "prioridad", zh: "優先事項" },
+          { kr: "número uno", zh: "第一、首要" }
+        ]
+      },
+      {
+        kr: "Su departamento está creciendo.",
+        speechKr: "Su departamento está creciendo.",
+        roman: "His/her/their department is growing.",
+        zh: "他／她／他們的部門正在成長。",
+        grammar: "su departamento ＋ estar 現在式 está ＋ crecer 副詞分詞 creciendo（正在成長/擴張）。",
+        vocabs: [
+          { kr: "departamento", zh: "部門" },
+          { kr: "está creciendo", zh: "正在成長" }
+        ]
+      },
+      {
+        kr: "Esto es nuestra responsabilidad.",
+        speechKr: "Esto es nuestra responsabilidad.",
+        roman: "This is our responsibility.",
+        zh: "這是我們的責任。",
+        grammar: "中性指示代名詞 esto ＋ es ＋ nuestra responsabilidad（陰性單數）。",
+        vocabs: [
+          { kr: "nuestra responsabilidad", zh: "我們的責任" }
+        ]
+      },
+      {
+        kr: "Su fuerza reside en la unidad.",
+        speechKr: "Su fuerza reside en la unidad.",
+        roman: "Their strength lies in unity.",
+        zh: "他們的力量在於團結。",
+        grammar: "su fuerza（他/她/他們的力量）＋ residir en（在於、存在於）＋ la unidad（團結、一致）。",
+        vocabs: [
+          { kr: "fuerza", zh: "力量、實力" },
+          { kr: "reside en", zh: "在於" },
+          { kr: "unidad", zh: "團結、整體" }
+        ]
+      },
+      {
+        kr: "Aprecio tu consejo.",
+        speechKr: "Aprecio tu consejo.",
+        roman: "I appreciate your advice.",
+        zh: "我很感謝你的建議。",
+        grammar: "apreciar 第一人稱單數現在式 aprecio ＋ tu consejo（你的建議，陽性單數）。",
+        vocabs: [
+          { kr: "aprecio", zh: "我感謝、我重視" },
+          { kr: "consejo", zh: "建議、忠告" }
+        ]
+      },
+      {
+        kr: "Su motor necesita reparación.",
+        speechKr: "Su motor necesita reparación.",
+        roman: "Its/his/her engine needs repair.",
+        zh: "它／他／她的引擎需要維修。",
+        grammar: "su motor（陽性單數）＋ necesitar 第三人稱單數 necesita ＋ reparación（維修）。",
+        vocabs: [
+          { kr: "motor", zh: "引擎、馬達" },
+          { kr: "reparación", zh: "維修、修理" }
+        ]
+      },
+      {
+        kr: "Gracias por tu ayuda.",
+        speechKr: "Gracias por tu ayuda.",
+        roman: "Thank you for your help.",
+        zh: "謝謝你的幫忙。",
+        grammar: "gracias por + 名詞（感謝某人的……）＋ tu ayuda（你的幫助）。",
+        vocabs: [
+          { kr: "gracias por", zh: "感謝……的" },
+          { kr: "ayuda", zh: "幫助、協助" }
+        ]
+      },
+      {
+        kr: "Sus ideas son excelentes.",
+        speechKr: "Sus ideas son excelentes.",
+        roman: "His/her/their ideas are great.",
+        zh: "他／她／他們的點子都很棒。",
+        grammar: "sus ideas ＋ ser 複數 son ＋ excelentes（複數形容詞，-e 結尾不分陰陽性，複數加 -s）。",
+        vocabs: [
+          { kr: "excelentes", zh: "極好的、優秀的" }
+        ]
+      },
+      {
+        kr: "Su propuesta vence.",
+        speechKr: "Su propuesta vence.",
+        roman: "His/her/their proposal is expiring.",
+        zh: "他／她／他們的提案即將到期。",
+        grammar: "su propuesta ＋ vencer（到期、期滿）第三人稱單數現在式 vence。",
+        vocabs: [
+          { kr: "propuesta", zh: "提案" },
+          { kr: "vence", zh: "到期、失效" }
+        ]
+      },
+      {
+        kr: "Su tarjeta de acceso caducó.",
+        speechKr: "Su tarjeta de acceso caducó.",
+        roman: "His access card expired.",
+        zh: "他的門禁卡／通行證過期了。",
+        grammar: "su tarjeta de acceso（門禁卡）＋ caducar（過期、作廢）簡單過去式第三人稱單數 caducó。",
+        vocabs: [
+          { kr: "tarjeta de acceso", zh: "門禁卡、通行證" },
+          { kr: "caducó", zh: "過期了（caducar 過去式）" }
+        ]
+      },
+      {
+        kr: "Nuestra comunidad es solidaria.",
+        speechKr: "Nuestra comunidad es solidaria.",
+        roman: "Our community is supportive.",
+        zh: "我們的社群很有凝聚力／互相扶持。",
+        grammar: "nuestra comunidad（陰性單數）＋ es ＋ solidaria（團結互助的，陰性單數）。",
+        vocabs: [
+          { kr: "comunidad", zh: "社群、社區" },
+          { kr: "solidaria", zh: "團結的、互助支持的" }
+        ]
+      },
+      {
+        kr: "Valió la pena el esfuerzo.",
+        speechKr: "Valió la pena el esfuerzo.",
+        roman: "It was worth the effort.",
+        zh: "這份努力是值得的。",
+        grammar: "valer la pena（值得）簡單過去式 valió la pena ＋ 主語 el esfuerzo（努力）。",
+        vocabs: [
+          { kr: "valió la pena", zh: "值得了" },
+          { kr: "esfuerzo", zh: "努力、心力" }
+        ]
+      },
+      {
+        kr: "Dirigir un negocio es difícil.",
+        speechKr: "Dirigir un negocio es difícil.",
+        roman: "Running a business is hard.",
+        zh: "經營事業是很難的。",
+        grammar: "動詞原形片語 dirigir un negocio（經營生意）作主語 ＋ es difícil（很難）。",
+        vocabs: [
+          { kr: "dirigir", zh: "經營、管理" },
+          { kr: "negocio", zh: "生意、事業" },
+          { kr: "difícil", zh: "困難的" }
+        ]
+      },
+      {
+        kr: "Háblenlo.",
+        speechKr: "Háblenlo.",
+        roman: "Talk it out.",
+        zh: "你們把這件事談開／討論清楚吧。",
+        grammar: "hablar 的 ustedes 命令式 hablen ＋ 直接受格 lo 合成 háblenlo（加重音符號維持重音在 há-）。",
+        vocabs: [
+          { kr: "hablen", zh: "你們說／談吧" },
+          { kr: "lo", zh: "它、這件事" }
+        ]
+      },
+      {
+        kr: "Estoy tratando de conseguirlo mañana.",
+        speechKr: "Estoy tratando de conseguirlo mañana.",
+        roman: "I'm trying to get it tomorrow.",
+        zh: "我正試著在明天拿到它。",
+        grammar: "estar 現在進行式 estoy tratando + de + 原形動詞 conseguir（取得、獲得）＋ lo 合成 conseguirlo；mañana 表示「明天」。",
+        vocabs: [
+          { kr: "estoy tratando de", zh: "我正試著" },
+          { kr: "conseguirlo", zh: "拿到它、取得它" },
+          { kr: "mañana", zh: "明天" }
+        ]
+      },
+      {
+        kr: "Muéstraselo.",
+        speechKr: "Muéstraselo.",
+        roman: "Show it to him/her/them.",
+        zh: "把它拿給他／她／他們看吧。",
+        grammar: "mostrar（展示、給……看，o→ue 詞幹變化）的 tú 命令式 muestra ＋ se（替 le）＋ lo（它），合成 muéstraselo。",
+        vocabs: [
+          { kr: "muestra", zh: "展示、給……看" },
+          { kr: "se + lo", zh: "給他/她/他們＋它" }
+        ]
+      },
+      {
+        kr: "Finalicemos nuestra propuesta.",
+        speechKr: "Finalicemos nuestra propuesta.",
+        roman: "Let's finalize our proposal.",
+        zh: "我們來定案／完成這份提案吧。",
+        grammar: "finalizar（完成、定案）第一人稱複數命令式 finalicemos（z→c 拼法變化），後接 nuestra propuesta。",
+        vocabs: [
+          { kr: "finalicemos", zh: "我們來定案吧" },
+          { kr: "nuestra propuesta", zh: "我們的提案" }
+        ]
+      },
+      {
+        kr: "Escríbeselo.",
+        speechKr: "Escríbeselo.",
+        roman: "Write it to him/her/them.",
+        zh: "把它寫給他／她／他們吧。",
+        grammar: "escribir 的 tú 命令式 escribe ＋ se（替 le）＋ lo（它），合成 escríbeselo。",
+        vocabs: [
+          { kr: "escribe", zh: "寫（escribir 命令式）" },
+          { kr: "se + lo", zh: "給他/她/他們＋它" }
+        ]
+      },
+      {
+        kr: "Apagón debido a la tormenta.",
+        speechKr: "Apagón debido a la tormenta.",
+        roman: "Power outage due to the storm.",
+        zh: "因暴風雨造成的停電。",
+        grammar: "名詞片語 apagón（停電）＋ 介系詞片語 debido a + 名詞（由於……）＋ la tormenta（暴風雨）。",
+        vocabs: [
+          { kr: "apagón", zh: "停電" },
+          { kr: "debido a", zh: "由於、因為" },
+          { kr: "tormenta", zh: "暴風雨" }
+        ]
+      },
+      {
+        kr: "El cliente aprobó su diseño.",
+        speechKr: "El cliente aprobó su diseño.",
+        roman: "The client approved their/his/her design.",
+        zh: "客戶核准了他們的設計。",
+        grammar: "aprobar（核准、贊同，o→ue 詞幹變化動詞）簡單過去式第三人稱單數 aprobó，後接 su diseño。",
+        vocabs: [
+          { kr: "cliente", zh: "客戶" },
+          { kr: "aprobó", zh: "核准了（aprobar 過去式）" },
+          { kr: "diseño", zh: "設計" }
+        ]
+      },
+      {
+        kr: "Enviaré el informe.",
+        speechKr: "Enviaré el informe.",
+        roman: "I will send the report.",
+        zh: "我會把報告寄出。",
+        grammar: "enviar 簡單未來式第一人稱單數 enviaré ＋ el informe。",
+        vocabs: [
+          { kr: "enviaré", zh: "我將寄出" },
+          { kr: "el informe", zh: "這份報告" }
+        ]
+      },
+      {
+        kr: "¿Cuál es su preocupación?",
+        speechKr: "¿Cuál es su preocupación?",
+        roman: "What is his/her/their concern?",
+        zh: "他／她／他們擔憂的是什麼？",
+        grammar: "cuál + es + su preocupación（陰性單數，表「疑慮、擔憂」）。",
+        vocabs: [
+          { kr: "preocupación", zh: "擔憂、疑慮" }
+        ]
+      },
+      {
+        kr: "Empezar un nuevo trabajo es emocionante.",
+        speechKr: "Empezar un nuevo trabajo es emocionante.",
+        roman: "Starting a new job is exciting.",
+        zh: "開始一份新工作令人興奮。",
+        grammar: "動詞原形片語 empezar un nuevo trabajo 作主語（nuevo 在陽性單數名詞前）＋ ser 第三人稱單數 es ＋ emocionante（令人興奮的）。",
+        vocabs: [
+          { kr: "empezar", zh: "開始" },
+          { kr: "nuevo trabajo", zh: "新工作" },
+          { kr: "emocionante", zh: "令人興奮的" }
+        ]
+      },
+      {
+        kr: "Estamos pensando en cambiar el menú.",
+        speechKr: "Estamos pensando en cambiar el menú.",
+        roman: "We're thinking about changing the menu.",
+        zh: "我們正在考慮更換菜單。",
+        grammar: "estar 現在進行式 estamos pensando + en + 原形動詞 cambiar（表「考慮做某事」）＋ el menú。",
+        vocabs: [
+          { kr: "pensando en", zh: "考慮、想著" },
+          { kr: "cambiar", zh: "更換、改變" },
+          { kr: "menú", zh: "菜單" }
+        ]
+      },
+      {
+        kr: "Él dio su palabra.",
+        speechKr: "Él dio su palabra.",
+        roman: "He gave his word.",
+        zh: "他許下了承諾／給出承諾。",
+        grammar: "dar 簡單過去式第三人稱單數 dio（無重音符號）＋ su palabra（他的承諾/話）。",
+        vocabs: [
+          { kr: "dio", zh: "給了（dar 過去式）" },
+          { kr: "palabra", zh: "話、承諾" }
+        ]
+      },
+      {
+        kr: "Por favor, revisa mi trabajo.",
+        speechKr: "Por favor, revisa mi trabajo.",
+        roman: "Please check my work.",
+        zh: "請幫我檢查一下我的工作／成果。",
+        grammar: "revisar 的 tú 命令式 revisa ＋ mi trabajo。",
+        vocabs: [
+          { kr: "revisa", zh: "檢查、審閱" },
+          { kr: "mi trabajo", zh: "我的工作" }
+        ]
+      },
+      {
+        kr: "¿Puedo compartir mis pensamientos?",
+        speechKr: "¿Puedo compartir mis pensamientos?",
+        roman: "Can I share my thoughts?",
+        zh: "我可以分享我的想法嗎？",
+        grammar: "poder 第一人稱單數 puedo + compartir（分享）＋ mis pensamientos（複數）。",
+        vocabs: [
+          { kr: "puedo", zh: "我可以" },
+          { kr: "compartir", zh: "分享" },
+          { kr: "pensamientos", zh: "想法、思緒" }
+        ]
+      },
+      {
+        kr: "Nuestra reunión comienza ahora.",
+        speechKr: "Nuestra reunión comienza ahora.",
+        roman: "Our meeting starts now.",
+        zh: "我們的會議現在開始。",
+        grammar: "nuestra reunión ＋ comenzar（開始，e→ie 詞幹變化）第三人稱單數 comienza ＋ ahora。",
+        vocabs: [
+          { kr: "comienza", zh: "開始（comenzar 現在式）" },
+          { kr: "ahora", zh: "現在" }
+        ]
+      },
+      {
+        kr: "Por favor, recuérdamelo.",
+        speechKr: "Por favor, recuérdamelo.",
+        roman: "Please remind me of it.",
+        zh: "請提醒我這件事。",
+        grammar: "recordar（提醒，o→ue 詞幹變化）的 tú 命令式 recuerda ＋ me（給我/我）＋ lo（它），合成 recuérdamelo。",
+        vocabs: [
+          { kr: "recuerda", zh: "提醒、記得" },
+          { kr: "me + lo", zh: "我＋它" }
+        ]
+      },
+      {
+        kr: "Me gusta mi trabajo.",
+        speechKr: "Me gusta mi trabajo.",
+        roman: "I like my job.",
+        zh: "我喜歡我的工作。",
+        grammar: "gustar 句型：受格 me ＋ gusta（配合單數主語 mi trabajo），字面為「我的工作令我喜歡」。",
+        vocabs: [
+          { kr: "me gusta", zh: "我喜歡（單數）" },
+          { kr: "mi trabajo", zh: "我的工作" }
+        ]
+      },
+      {
+        kr: "¿Cuál es la expectativa del cliente?",
+        speechKr: "¿Cuál es la expectativa del cliente?",
+        roman: "What is the client's expectation?",
+        zh: "客戶的期望是什麼？",
+        grammar: "cuál + es + la expectativa + del（de + el 縮寫）cliente。",
+        vocabs: [
+          { kr: "expectativa", zh: "期望、預期" },
+          { kr: "del cliente", zh: "客戶的" }
+        ]
+      },
+      {
+        kr: "Su contribución fue valiosa.",
+        speechKr: "Su contribución fue valiosa.",
+        roman: "His/her/their contribution was valuable.",
+        zh: "他／她／他們的貢獻很有價值。",
+        grammar: "su contribución（陰性單數）＋ ser 簡單過去式 fue ＋ valiosa（有價值的，陰性單數）。",
+        vocabs: [
+          { kr: "contribución", zh: "貢獻" },
+          { kr: "fue", zh: "是／曾經是（過去式）" },
+          { kr: "valiosa", zh: "有價值的" }
+        ]
+      },
+      {
+        kr: "¿Cuál es tu opinión sobre esto?",
+        speechKr: "¿Cuál es tu opinión sobre esto?",
+        roman: "What is your opinion on this?",
+        zh: "你對此事的看法是什麼？",
+        grammar: "cuál + es + tu opinión（陰性單數）＋ sobre esto（關於這件事）。",
+        vocabs: [
+          { kr: "opinión", zh: "意見、看法" },
+          { kr: "sobre esto", zh: "關於這件事" }
+        ]
+      },
+      {
+        kr: "Necesito tu opinión.",
+        speechKr: "Necesito tu opinión.",
+        roman: "I need your input.",
+        zh: "我需要你的意見／想法。",
+        grammar: "necesito + tu opinión。",
+        vocabs: [
+          { kr: "necesito", zh: "我需要" },
+          { kr: "tu opinión", zh: "你的意見" }
+        ]
+      },
+      {
+        kr: "Sus esfuerzos fueron reconocidos.",
+        speechKr: "Sus esfuerzos fueron reconocidos.",
+        roman: "His/her/their efforts were recognized.",
+        zh: "他／她／他們的努力獲得了肯定。",
+        grammar: "sus esfuerzos（陽性複數）＋ ser 簡單過去式複數 fueron ＋ 過去分詞 reconocidos（被認可的，陽性複數）。",
+        vocabs: [
+          { kr: "esfuerzos", zh: "努力" },
+          { kr: "fueron reconocidos", zh: "獲得認可／被肯定了" }
+        ]
+      },
+      {
+        kr: "¿Me ayudarás?",
+        speechKr: "¿Me ayudarás?",
+        roman: "Will you help me?",
+        zh: "你會幫我嗎？",
+        grammar: "ayudar（幫助）簡單未來式 tú 形式 ayudarás，直接受格 me 置於動詞前。",
+        vocabs: [
+          { kr: "me ayudarás", zh: "你會幫我嗎" },
+          { kr: "ayudar", zh: "幫助" }
+        ]
+      },
+      {
+        kr: "La economía está creciendo.",
+        speechKr: "La economía está creciendo.",
+        roman: "The economy is growing.",
+        zh: "經濟正在成長。",
+        grammar: "la economía ＋ estar 現在式 está ＋ creciendo（正在成長）。",
+        vocabs: [
+          { kr: "economía", zh: "經濟" },
+          { kr: "creciendo", zh: "成長中" }
+        ]
+      },
+      {
+        kr: "Podría dar detalles.",
+        speechKr: "Podría dar detalles.",
+        roman: "I/he/she could give details.",
+        zh: "我／他／她可以提供細節。",
+        grammar: "poder 條件式第一/三人稱單數 podría ＋ dar（提供/給）＋ detalles（細節）。",
+        vocabs: [
+          { kr: "podría", zh: "可以／或許能" },
+          { kr: "dar", zh: "提供、給予" },
+          { kr: "detalles", zh: "細節" }
+        ]
+      },
+      {
+        kr: "Quiero arreglar...",
+        speechKr: "Quiero arreglar...",
+        roman: "I want to fix...",
+        zh: "我想修理／解決……",
+        grammar: "querer（想要，e→ie 詞幹變化）第一人稱單數 quiero ＋ 動詞原形 arreglar（修理、整理、解決）。",
+        vocabs: [
+          { kr: "quiero", zh: "我想要" },
+          { kr: "arreglar", zh: "修理、解決、安排" }
+        ]
+      },
+      {
+        kr: "Estoy experimentando un problema.",
+        speechKr: "Estoy experimentando un problema.",
+        roman: "I am experiencing a problem.",
+        zh: "我正在遇到一個問題。",
+        grammar: "estar 現在進行式 estoy experimentando（經歷、遇到）＋ un problema。",
+        vocabs: [
+          { kr: "experimentando", zh: "經歷、遇到" },
+          { kr: "problema", zh: "問題" }
+        ]
+      },
+      {
+        kr: "¿Dónde está mi informe?",
+        speechKr: "¿Dónde está mi informe?",
+        roman: "Where is my report?",
+        zh: "我的報告在哪裡？",
+        grammar: "dónde + está + mi informe。",
+        vocabs: [
+          { kr: "mi informe", zh: "我的報告" }
+        ]
+      },
+      {
+        kr: "¿Podemos vernos el martes?",
+        speechKr: "¿Podemos vernos el martes?",
+        roman: "Can we meet on Tuesday?",
+        zh: "我們週二可以見面嗎？",
+        grammar: "poder 第一人稱複數 podemos + ver + nos 連寫為 vernos（見面）；星期前加定冠詞 el martes 表「在週二」。",
+        vocabs: [
+          { kr: "podemos", zh: "我們可以" },
+          { kr: "vernos", zh: "見面（我們彼此見面）" },
+          { kr: "el martes", zh: "在週二" }
+        ]
+      },
+      {
+        kr: "¿Cuál es su mayor logro?",
+        speechKr: "¿Cuál es su mayor logro?",
+        roman: "What is his/her/their greatest achievement?",
+        zh: "他／她／他們最大的成就是什麼？",
+        grammar: "cuál + es + su mayor logro（mayor 在名詞前表「最大的／最重大的」）。",
+        vocabs: [
+          { kr: "mayor", zh: "最大的、較大的" },
+          { kr: "logro", zh: "成就、成果" }
+        ]
+      },
+      {
+        kr: "Su equipo se desempeñó bien.",
+        speechKr: "Su equipo se desempeñó bien.",
+        roman: "Her team performed well.",
+        zh: "她的團隊表現得很好。",
+        grammar: "su equipo ＋ desempeñarse（表現、發揮）簡單過去式 se desempeñó ＋ 副詞 bien（好）。",
+        vocabs: [
+          { kr: "equipo", zh: "團隊" },
+          { kr: "se desempeñó", zh: "表現了" },
+          { kr: "bien", zh: "好、良好" }
+        ]
+      },
+      {
+        kr: "Aproximadamente 30 personas.",
+        speechKr: "Aproximadamente 30 personas.",
+        roman: "Approximately 30 people.",
+        zh: "大約 30 人。",
+        grammar: "副詞 aproximadamente（大約）＋ 數字與複數名詞 personas。",
+        vocabs: [
+          { kr: "aproximadamente", zh: "大約、近似" },
+          { kr: "personas", zh: "人、人們" }
+        ]
+      },
+      {
+        kr: "Este es su turno.",
+        speechKr: "Este es su turno.",
+        roman: "This is his/her/their turn.",
+        zh: "這是他／她／他們的輪次／換他們了。",
+        grammar: "este + es + su turno（輪次、順序）。",
+        vocabs: [
+          { kr: "turno", zh: "輪次、輪流" }
+        ]
+      },
+      {
+        kr: "Poca visibilidad.",
+        speechKr: "Poca visibilidad.",
+        roman: "Low visibility.",
+        zh: "能見度低／掌握度不高。",
+        grammar: "poco（少、低）在陰性單數名詞 visibilidad 前變為 poca。",
+        vocabs: [
+          { kr: "poca", zh: "少的、低的（陰性單數）" },
+          { kr: "visibilidad", zh: "能見度" }
+        ]
+      },
+      {
+        kr: "El aprendizaje nunca se detiene.",
+        speechKr: "El aprendizaje nunca se detiene.",
+        roman: "Learning never stops.",
+        zh: "學習永不止步。",
+        grammar: "el aprendizaje（學習）＋ nunca（從不）＋ detenerse（停止，e→ie 詞幹變化）第三人稱單數 se detiene。",
+        vocabs: [
+          { kr: "aprendizaje", zh: "學習" },
+          { kr: "nunca", zh: "從不" },
+          { kr: "se detiene", zh: "停止、停下來" }
+        ]
+      },
+      {
+        kr: "Definamos el alcance.",
+        speechKr: "Definamos el alcance.",
+        roman: "Let's define the scope.",
+        zh: "我們來定義範圍吧。",
+        grammar: "definir（定義）第一人稱複數命令式 definamos，後接 el alcance（範圍）。",
+        vocabs: [
+          { kr: "definamos", zh: "我們來定義吧" },
+          { kr: "alcance", zh: "範圍、範疇" }
+        ]
+      },
+      {
+        kr: "Haré mi mejor esfuerzo.",
+        speechKr: "Haré mi mejor esfuerzo.",
+        roman: "I will do my best.",
+        zh: "我會盡我最大的努力。",
+        grammar: "hacer 簡單未來式第一人稱單數 haré ＋ mi mejor esfuerzo（我最大的努力）。",
+        vocabs: [
+          { kr: "haré", zh: "我將做／我會盡力" },
+          { kr: "mejor", zh: "最好的" },
+          { kr: "esfuerzo", zh: "努力" }
+        ]
+      },
+      {
+        kr: "¿Dónde están nuestros archivos?",
+        speechKr: "¿Dónde están nuestros archivos?",
+        roman: "Where are our files?",
+        zh: "我們的檔案在哪裡？",
+        grammar: "dónde + estar 複數 están（配合複數主語 nuestros archivos）。",
+        vocabs: [
+          { kr: "están", zh: "在（複數）" },
+          { kr: "nuestros archivos", zh: "我們的檔案" }
+        ]
+      },
+      {
+        kr: "Estamos pensando en abrir una tienda.",
+        speechKr: "Estamos pensando en abrir una tienda.",
+        roman: "We're thinking about opening a store.",
+        zh: "我們正在考慮開一家店。",
+        grammar: "estamos pensando en + 原形動詞 abrir（開/開設）＋ una tienda（一家店）。",
+        vocabs: [
+          { kr: "abrir", zh: "打開、開設" },
+          { kr: "tienda", zh: "商店、店鋪" }
+        ]
+      },
+      {
+        kr: "1984.",
+        speechKr: "1984.",
+        roman: "1984.",
+        zh: "1984 年。",
+        grammar: "年份或數字表示：mil novecientos ochenta y cuatro。",
+        vocabs: [
+          { kr: "1984", zh: "1984" }
+        ]
+      },
+      {
+        kr: "El producto cumplió con su fecha límite.",
+        speechKr: "El producto cumplió con su fecha límite.",
+        roman: "The product met its deadline.",
+        zh: "這項產品準時達成了截止期限。",
+        grammar: "cumplir con（履行、符合、準時達成）簡單過去式 cumplió con ＋ su fecha límite（截止日期）。",
+        vocabs: [
+          { kr: "producto", zh: "產品" },
+          { kr: "cumplió con", zh: "達成了、符合了" },
+          { kr: "fecha límite", zh: "截止日期" }
+        ]
+      },
+      {
+        kr: "Prepararé la agenda.",
+        speechKr: "Prepararé la agenda.",
+        roman: "I will prepare the agenda.",
+        zh: "我會準備議程。",
+        grammar: "preparar 簡單未來式第一人稱單數 prepararé ＋ la agenda（議程、日程）。",
+        vocabs: [
+          { kr: "prepararé", zh: "我將準備" },
+          { kr: "agenda", zh: "議程、日程" }
+        ]
+      },
+      {
+        kr: "¿Cuál es su visión estratégica?",
+        speechKr: "¿Cuál es su visión estratégica?",
+        roman: "What is his/her/their strategic vision?",
+        zh: "他／她／他們的策略願景是什麼？",
+        grammar: "cuál + es + su visión（陰性單數）＋ estratégica（策略的，陰性單數）。",
+        vocabs: [
+          { kr: "visión", zh: "願景、視野" },
+          { kr: "estratégica", zh: "策略性的" }
+        ]
+      },
+      {
+        kr: "Nuestro esfuerzo colectivo dio sus frutos.",
+        speechKr: "Nuestro esfuerzo colectivo dio sus frutos.",
+        roman: "Our collective effort paid off.",
+        zh: "我們集體的努力有了成果／收穫。",
+        grammar: "nuestro esfuerzo colectivo ＋ dar sus frutos（固定片語，表「開花結果、取得成效」），dar 過去式為 dio。",
+        vocabs: [
+          { kr: "colectivo", zh: "集體的、共同的" },
+          { kr: "dio sus frutos", zh: "開花結果、有了成效" }
+        ]
+      },
+      {
+        kr: "Haz que me lo envíen.",
+        speechKr: "Haz que me lo envíen.",
+        roman: "Have them send it to me.",
+        zh: "讓他們把它寄給我。",
+        grammar: "hacer（tú 命令式 haz）＋ que + 虛擬式（enviar 的 ustedes/ellos 虛擬式 envíen，表「讓某人做某事」），me lo 置於虛擬式動詞前。",
+        vocabs: [
+          { kr: "haz que", zh: "讓……（命令式）" },
+          { kr: "envíen", zh: "寄送（現在式虛擬式）" },
+          { kr: "me lo", zh: "給我＋它" }
+        ]
+      },
+      {
+        kr: "Discutamos esto más a fondo.",
+        speechKr: "Discutamos esto más a fondo.",
+        roman: "Let's discuss this further.",
+        zh: "我們更深入地討論這件事吧。",
+        grammar: "discutir（討論）第一人稱複數命令式 discutamos ＋ esto ＋ más a fondo（更深入地）。",
+        vocabs: [
+          { kr: "discutamos", zh: "我們來討論吧" },
+          { kr: "más a fondo", zh: "更深入地" }
+        ]
+      },
+      {
+        kr: "¿Cuál es nuestra estrategia?",
+        speechKr: "¿Cuál es nuestra estrategia?",
+        roman: "What is our strategy?",
+        zh: "我們的策略是什麼？",
+        grammar: "cuál + es + nuestra estrategia（陰性單數）。",
+        vocabs: [
+          { kr: "estrategia", zh: "策略" }
+        ]
+      },
+      {
+        kr: "Esta es su decisión.",
+        speechKr: "Esta es su decisión.",
+        roman: "This is his/her/their decision.",
+        zh: "這是他／她／他們的決定。",
+        grammar: "esta + es + su decisión（陰性單數）。",
+        vocabs: [
+          { kr: "decisión", zh: "決定" }
+        ]
+      },
+      {
+        kr: "Hagamos oír nuestras voces.",
+        speechKr: "Hagamos oír nuestras voces.",
+        roman: "Let's make our voices heard.",
+        zh: "讓我們發出聲音／讓外界聽見我們的聲音吧。",
+        grammar: "hacer 第一人稱複數命令式 hagamos ＋ oír（聽見）＋ nuestras voces（voz 的複數為 voces）。",
+        vocabs: [
+          { kr: "hagamos", zh: "我們讓……吧" },
+          { kr: "oír", zh: "聽見" },
+          { kr: "voces", zh: "聲音（voz 複數）" }
+        ]
+      },
+      {
+        kr: "Mira su trabajo reciente.",
+        speechKr: "Mira su trabajo reciente.",
+        roman: "Look at his/her/their recent work.",
+        zh: "看看他／她／他們最近的作品／工作成果。",
+        grammar: "mirar 的 tú 命令式 mira ＋ su trabajo reciente（最近的）。",
+        vocabs: [
+          { kr: "mira", zh: "看、瞧（mirar 命令式）" },
+          { kr: "reciente", zh: "最近的" }
+        ]
+      },
+      {
+        kr: "¿Cuál es su estado actual?",
+        speechKr: "¿Cuál es su estado actual?",
+        roman: "What is his/her/their current status?",
+        zh: "他／她／他們目前的狀態是什麼？",
+        grammar: "cuál + es + su estado（狀態）＋ actual（目前的、現今的）。",
+        vocabs: [
+          { kr: "estado", zh: "狀態、狀況" },
+          { kr: "actual", zh: "目前的、現行的" }
+        ]
+      },
+      {
+        kr: "Termina...",
+        speechKr: "Termina...",
+        roman: "It ends / End up...",
+        zh: "結束了……／最後變成……",
+        grammar: "terminar 第三人稱單數現在式（表「結束」）或 tú 命令式（表「結束吧」）。",
+        vocabs: [
+          { kr: "termina", zh: "結束、完成" }
+        ]
+      },
+      {
+        kr: "Esta es mi responsabilidad.",
+        speechKr: "Esta es mi responsabilidad.",
+        roman: "This is my responsibility.",
+        zh: "這是我的責任。",
+        grammar: "esta + es + mi responsabilidad。",
+        vocabs: [
+          { kr: "mi responsabilidad", zh: "我的責任" }
+        ]
+      },
+      {
+        kr: "¿Es esta tu estación de trabajo?",
+        speechKr: "¿Es esta tu estación de trabajo?",
+        roman: "Is this your workstation?",
+        zh: "這是你的工作站／座位嗎？",
+        grammar: "ser 疑問句 es + esta + tu estación de trabajo（工作站）。",
+        vocabs: [
+          { kr: "estación de trabajo", zh: "工作站、辦公桌位" }
+        ]
+      },
+      {
+        kr: "Esta es nuestra decisión.",
+        speechKr: "Esta es nuestra decisión.",
+        roman: "This is our decision.",
+        zh: "這是我們的決定。",
+        grammar: "esta + es + nuestra decisión。",
+        vocabs: [
+          { kr: "nuestra decisión", zh: "我們的決定" }
+        ]
+      },
+      {
+        kr: "Te responderé.",
+        speechKr: "Te responderé.",
+        roman: "I'll get back to you.",
+        zh: "我會回覆你的。",
+        grammar: "responder 簡單未來式第一人稱單數 responderé，受格 te 置於動詞前。",
+        vocabs: [
+          { kr: "te responderé", zh: "我會回覆你" },
+          { kr: "responder", zh: "回答、回覆" }
+        ]
+      },
+      {
+        kr: "Tomaré notas.",
+        speechKr: "Tomaré notas.",
+        roman: "I will take notes.",
+        zh: "我會做筆記。",
+        grammar: "tomar notas（做筆記）的簡單未來式第一人稱單數 tomaré notas。",
+        vocabs: [
+          { kr: "tomaré", zh: "我將做／拿" },
+          { kr: "notas", zh: "筆記" }
+        ]
+      },
+      {
+        kr: "Su opinión es valiosa.",
+        speechKr: "Su opinión es valiosa.",
+        roman: "His/her/their feedback is valuable.",
+        zh: "他／她／他們的意見很有價值。",
+        grammar: "su opinión（陰性單數）＋ es ＋ valiosa（陰性單數）。",
+        vocabs: [
+          { kr: "su opinión", zh: "他/她/他們的意見" },
+          { kr: "valiosa", zh: "有價值的" }
+        ]
+      },
+      {
+        kr: "No estoy seguro de eso.",
+        speechKr: "No estoy seguro de eso.",
+        roman: "I'm not sure about that.",
+        zh: "我對那件事不太確定。",
+        grammar: "否定 no + estar 現在式 estoy + 形容詞 seguro（確定的，男性說話者用 seguro，女性用 segura）＋ de eso（關於那件事）。",
+        vocabs: [
+          { kr: "no estoy seguro", zh: "我不確定" },
+          { kr: "de eso", zh: "關於那件事" }
+        ]
+      },
+      {
+        kr: "Su empresa se está expandiendo.",
+        speechKr: "Su empresa se está expandiendo.",
+        roman: "His/her/their company is expanding.",
+        zh: "他／她／他們的公司正在擴張。",
+        grammar: "expandirse（擴張）現在進行式 se está expandiendo。",
+        vocabs: [
+          { kr: "su empresa", zh: "他/她/他們的公司" },
+          { kr: "expandiendo", zh: "擴張中" }
+        ]
+      },
+      {
+        kr: "¿Quién llama, por favor?",
+        speechKr: "¿Quién llama, por favor?",
+        roman: "Who is calling, please?",
+        zh: "請問是哪一位在來電？",
+        grammar: "疑問代名詞 quién ＋ llamar 第三人稱單數現在式 llama ＋ por favor。",
+        vocabs: [
+          { kr: "quién", zh: "誰" },
+          { kr: "llama", zh: "打電話、呼叫" }
+        ]
+      },
+      {
+        kr: "Ten eso en cuenta.",
+        speechKr: "Ten eso en cuenta.",
+        roman: "Keep that in mind.",
+        zh: "把那件事放在心上／納入考量。",
+        grammar: "tener en cuenta（考慮到、記住）的 tú 命令式（tener 不規則命令式為 ten）＋ eso。",
+        vocabs: [
+          { kr: "ten", zh: "拿、保有（tener 命令式）" },
+          { kr: "en cuenta", zh: "考量、記在心上" }
+        ]
+      },
+      {
+        kr: "Necesitamos fomentar la innovación.",
+        speechKr: "Necesitamos fomentar la innovación.",
+        roman: "We need to foster innovation.",
+        zh: "我們需要促進／鼓勵創新。",
+        grammar: "necesitamos + fomentar（促進、培養）＋ la innovación。",
+        vocabs: [
+          { kr: "fomentar", zh: "促進、鼓勵、培養" },
+          { kr: "innovación", zh: "創新" }
+        ]
+      },
+      {
+        kr: "6 días a la semana.",
+        speechKr: "6 días a la semana.",
+        roman: "Six days a week.",
+        zh: "一週六天。",
+        grammar: "數量片語 seis días ＋ 頻率介系詞片語 a la semana（每週）。",
+        vocabs: [
+          { kr: "días", zh: "天、日子" },
+          { kr: "a la semana", zh: "每週" }
+        ]
+      },
+      {
+        kr: "Ya almorzamos.",
+        speechKr: "Ya almorzamos.",
+        roman: "We already had lunch.",
+        zh: "我們已經吃過午餐了。",
+        grammar: "ya ＋ almorzar（吃午餐，o→ue 詞幹變化）簡單過去式第一人稱複數 almorzamos（與現在式拼法相同，依語境判別）。",
+        vocabs: [
+          { kr: "ya", zh: "已經" },
+          { kr: "almorzamos", zh: "我們吃午餐了" }
+        ]
+      },
+      {
+        kr: "Tomemos una decisión.",
+        speechKr: "Tomemos una decisión.",
+        roman: "Let's make a decision.",
+        zh: "我們來做個決定吧。",
+        grammar: "tomar una decisión（做決定）第一人稱複數命令式 tomemos una decisión。",
+        vocabs: [
+          { kr: "tomemos", zh: "我們來做／採取吧" },
+          { kr: "una decisión", zh: "一個決定" }
+        ]
+      },
+      {
+        kr: "Esto necesita atención inmediata.",
+        speechKr: "Esto necesita atención inmediata.",
+        roman: "This needs immediate attention.",
+        zh: "這件事需要立即處理／關注。",
+        grammar: "esto ＋ necesitar 第三人稱單數 necesita ＋ atención inmediata（陰性單數）。",
+        vocabs: [
+          { kr: "necesita", zh: "需要" },
+          { kr: "atención inmediata", zh: "立即關注／處理" }
+        ]
+      },
+      {
+        kr: "Su presentación es la siguiente.",
+        speechKr: "Su presentación es la siguiente.",
+        roman: "Her presentation is next.",
+        zh: "她的簡報／報告是下一個。",
+        grammar: "su presentación（陰性單數）＋ es ＋ la siguiente（下一個的）。",
+        vocabs: [
+          { kr: "presentación", zh: "簡報、發表" },
+          { kr: "siguiente", zh: "下一個的、接下來的" }
+        ]
+      },
+      {
+        kr: "Pídeselo.",
+        speechKr: "Pídeselo.",
+        roman: "Ask him/her for it.",
+        zh: "向他／她要那樣東西吧。",
+        grammar: "pedir（請求、要求，e→i 詞幹變化）的 tú 命令式 pide ＋ se（替 le）＋ lo（它），合成 pídeselo。",
+        vocabs: [
+          { kr: "pide", zh: "要求、要（pedir 命令式）" },
+          { kr: "se + lo", zh: "向他/她要＋它" }
+        ]
+      },
+      {
+        kr: "Revisemos el presupuesto.",
+        speechKr: "Revisemos el presupuesto.",
+        roman: "Let's review the budget.",
+        zh: "我們來檢視一下預算吧。",
+        grammar: "revisar 第一人稱複數命令式 revisemos ＋ el presupuesto（預算）。",
+        vocabs: [
+          { kr: "revisemos", zh: "我們來檢視吧" },
+          { kr: "presupuesto", zh: "預算" }
+        ]
+      },
+      {
+        kr: "No estoy seguro.",
+        speechKr: "No estoy seguro.",
+        roman: "I'm not sure.",
+        zh: "我不確定。",
+        grammar: "no estoy seguro（表「我不確定／沒把握」）。",
+        vocabs: [
+          { kr: "seguro", zh: "確定的、安全的" }
+        ]
+      },
+      {
+        kr: "¿Puedo usar mi portátil?",
+        speechKr: "¿Puedo usar mi portátil?",
+        roman: "Can I use my laptop?",
+        zh: "我可以使用我的筆電嗎？",
+        grammar: "puedo + usar（使用）＋ mi portátil（西班牙常用詞彙，指筆記型電腦）。",
+        vocabs: [
+          { kr: "usar", zh: "使用" },
+          { kr: "portátil", zh: "筆記型電腦" }
+        ]
+      },
+      {
+        kr: "¿Dónde está su oficina?",
+        speechKr: "¿Dónde está su oficina?",
+        roman: "Where is her office?",
+        zh: "她的辦公室在哪裡？",
+        grammar: "dónde + está + su oficina。",
+        vocabs: [
+          { kr: "oficina", zh: "辦公室" }
+        ]
+      },
+      {
+        kr: "Estoy esperando escuchar...",
+        speechKr: "Estoy esperando escuchar...",
+        roman: "I'm waiting to hear...",
+        zh: "我正在等著聽／等消息……",
+        grammar: "estar 現在進行式 estoy esperando（等待、期待）＋ 原形動詞 escuchar（聽、聽到消息）。",
+        vocabs: [
+          { kr: "esperando", zh: "等待、期盼" },
+          { kr: "escuchar", zh: "聽、聆聽" }
+        ]
+      },
+      {
+        kr: "Nuestra misión está clara.",
+        speechKr: "Nuestra misión está clara.",
+        roman: "Our mission is clear.",
+        zh: "我們的使命很明確。",
+        grammar: "nuestra misión ＋ estar 第三人稱單數 está ＋ clara（明確的、清楚的）。",
+        vocabs: [
+          { kr: "misión", zh: "使命、任務" },
+          { kr: "clara", zh: "清楚的、明確的" }
+        ]
+      },
+      {
+        kr: "¿Cuál es nuestra arma secreta?",
+        speechKr: "¿Cuál es nuestra arma secreta?",
+        roman: "What is our secret weapon?",
+        zh: "我們的秘密武器是什麼？",
+        grammar: "arma 為陰性名詞，單數使用 el/nuestra 避免母音連讀衝突（el arma / nuestra arma），形容詞 secreta 保持陰性單數。",
+        vocabs: [
+          { kr: "arma", zh: "武器" },
+          { kr: "secreta", zh: "秘密的（陰性單數）" }
+        ]
+      },
+      {
+        kr: "El robot completó su misión.",
+        speechKr: "El robot completó su misión.",
+        roman: "The robot completed its mission.",
+        zh: "機器人完成了它的任務。",
+        grammar: "el robot ＋ completar 簡單過去式第三人稱單數 completó ＋ su misión。",
+        vocabs: [
+          { kr: "robot", zh: "機器人" },
+          { kr: "completó", zh: "完成了" },
+          { kr: "misión", zh: "任務、使命" }
+        ]
+      },
+      {
+        kr: "Me gustó tu idea.",
+        speechKr: "Me gustó tu idea.",
+        roman: "I liked your idea.",
+        zh: "我喜歡你的點子。",
+        grammar: "gustar 簡單過去式第三人稱單數 gustó（配合單數主語 tu idea）＋ 受格 me，表「我當時覺得你的想法不錯／喜歡」。",
+        vocabs: [
+          { kr: "me gustó", zh: "我喜歡（過去式）" },
+          { kr: "tu idea", zh: "你的想法" }
+        ]
+      },
+      {
+        kr: "Ellos se lo entregaron a ella.",
+        speechKr: "Ellos se lo entregaron a ella.",
+        roman: "They handed it to her.",
+        zh: "他們把它交給她了。",
+        grammar: "entregar（遞交、交付）簡單過去式第三人稱複數 entregaron ＋ se（替 le）＋ lo（它），句尾加 a ella 明確對象。",
+        vocabs: [
+          { kr: "entregaron", zh: "遞交了、交給了" },
+          { kr: "se + lo", zh: "給她＋它" },
+          { kr: "a ella", zh: "給她" }
+        ]
+      },
+      {
+        kr: "Ella debe enviárselos a él.",
+        speechKr: "Ella debe enviárselos a él.",
+        roman: "She must send them to him.",
+        zh: "她必須把它們寄給他。",
+        grammar: "deber + enviar ＋ se（替 le）＋ los（它們，複數），連寫成 enviárselos，句尾加 a él 說明對象為他。",
+        vocabs: [
+          { kr: "debe", zh: "必須、應該" },
+          { kr: "enviárselos", zh: "寄給他那些東西" },
+          { kr: "a él", zh: "給他" }
+        ]
+      },
+      {
+        kr: "Estamos esperando el final.",
+        speechKr: "Estamos esperando el final.",
+        roman: "We're waiting for the ending/end.",
+        zh: "我們正在等待結局／最後階段。",
+        grammar: "estamos esperando + el final（結尾、結局，陽性名詞）。",
+        vocabs: [
+          { kr: "esperando", zh: "等待" },
+          { kr: "el final", zh: "結尾、結局" }
+        ]
+      },
+      {
+        kr: "Respeto su decisión.",
+        speechKr: "Respeto su decisión.",
+        roman: "I respect her decision.",
+        zh: "我尊重她的決定。",
+        grammar: "respetar 第一人稱單數現在式 respeto ＋ su decisión。",
+        vocabs: [
+          { kr: "respeto", zh: "我尊重" },
+          { kr: "decisión", zh: "決定" }
+        ]
+      },
+      {
+        kr: "Prioricemos las tareas.",
+        speechKr: "Prioricemos las tareas.",
+        roman: "Let's prioritize tasks.",
+        zh: "我們來排定任務優先順序吧。",
+        grammar: "priorizar（排定優先順序）第一人稱複數命令式 prioricemos（z→c），後接 las tareas。",
+        vocabs: [
+          { kr: "prioricemos", zh: "我們來排優先順序吧" },
+          { kr: "tareas", zh: "任務、作業" }
+        ]
+      },
+      {
+        kr: "Ella me devolvió la llamada.",
+        speechKr: "Ella me devolvió la llamada.",
+        roman: "She called me back.",
+        zh: "她回電給我了。",
+        grammar: "devolver la llamada（回電）簡單過去式第三人稱單數 devolvió（o→u 詞幹變化），受格 me 置於動詞前。",
+        vocabs: [
+          { kr: "me devolvió", zh: "回覆給我" },
+          { kr: "la llamada", zh: "電話、來電" }
+        ]
+      },
+      {
+        kr: "Su éxito es visible.",
+        speechKr: "Su éxito es visible.",
+        roman: "His/her/their success is visible.",
+        zh: "他／她／他們的成功是顯而易見的。",
+        grammar: "su éxito（陽性單數）＋ es ＋ visible（可見的、明顯的）。",
+        vocabs: [
+          { kr: "éxito", zh: "成功" },
+          { kr: "visible", zh: "可見的、顯著的" }
+        ]
+      },
+      {
+        kr: "Necesitamos una nueva estrategia.",
+        speechKr: "Necesitamos una nueva estrategia.",
+        roman: "We need a new strategy.",
+        zh: "我們需要一套新策略。",
+        grammar: "necesitamos + una nueva estrategia（nueva 置於名詞前帶有一種「新的／另一種」的語感）。",
+        vocabs: [
+          { kr: "una nueva estrategia", zh: "一套新策略" }
+        ]
+      },
+      {
+        kr: "¿Podrías explicármelo?",
+        speechKr: "¿Podrías explicármelo?",
+        roman: "Could you explain it to me?",
+        zh: "你可以向我解釋一下這件事嗎？",
+        grammar: "poder 條件式 tú 形式 podrías ＋ explicar ＋ me（給我）＋ lo（它），合成 explicármelo。",
+        vocabs: [
+          { kr: "podrías", zh: "你可以嗎（委婉）" },
+          { kr: "explicármelo", zh: "向我解釋它" }
+        ]
+      },
+      {
+        kr: "El software tiene sus errores.",
+        speechKr: "El software tiene sus errores.",
+        roman: "The software has its bugs.",
+        zh: "這套軟體有它的 Bug／錯誤。",
+        grammar: "el software ＋ tener 第三人稱單數 tiene（e→ie 詞幹變化）＋ sus errores（錯誤/漏洞）。",
+        vocabs: [
+          { kr: "tiene", zh: "有、擁有" },
+          { kr: "sus errores", zh: "它的錯誤／漏洞" }
+        ]
+      },
+      {
+        kr: "Nos encontraremos más tarde.",
+        speechKr: "Nos encontraremos más tarde.",
+        roman: "We'll meet later.",
+        zh: "我們晚點見／晚點再碰面。",
+        grammar: "encontrarse（碰面、見面）簡單未來式第一人稱複數 nos encontraremos ＋ más tarde（稍後、晚點）。",
+        vocabs: [
+          { kr: "nos encontraremos", zh: "我們將會碰面" },
+          { kr: "más tarde", zh: "稍後、晚點" }
+        ]
+      },
+      {
+        kr: "Más vale tarde que nunca.",
+        speechKr: "Más vale tarde que nunca.",
+        roman: "Better late than never.",
+        zh: "遲到總比不到好／亡羊補牢猶未晚。",
+        grammar: "諺語固定句型：valer más + 比較級/副詞 + que + 比較對象（más vale tarde que nunca）。",
+        vocabs: [
+          { kr: "más vale", zh: "……總比……好" },
+          { kr: "tarde", zh: "晚、遲" },
+          { kr: "nunca", zh: "從不" }
+        ]
+      },
+      {
+        kr: "¿Es este tu cliente?",
+        speechKr: "¿Es este tu cliente?",
+        roman: "Is this your client?",
+        zh: "這是你的客戶嗎？",
+        grammar: "es + este + tu cliente。",
+        vocabs: [
+          { kr: "este", zh: "這個" },
+          { kr: "tu cliente", zh: "你的客戶" }
+        ]
+      },
+      {
+        kr: "Establezcamos una nueva fecha límite.",
+        speechKr: "Establezcamos una nueva fecha límite.",
+        roman: "Let's set a new deadline.",
+        zh: "我們來設定一個新的截止日期吧。",
+        grammar: "establecer（建立、設定，c→zc 拼法變化）第一人稱複數命令式 establezcamos ＋ una nueva fecha límite。",
+        vocabs: [
+          { kr: "establezcamos", zh: "我們來設定吧" },
+          { kr: "nueva fecha límite", zh: "新的截止日期" }
+        ]
+      },
+      {
+        kr: "¿Podrías aclarar, por favor? ¿Es esta tu respuesta final?",
+        speechKr: "¿Podrías aclarar, por favor? ¿Es esta tu respuesta final?",
+        roman: "Could you clarify, please? Is this your final answer?",
+        zh: "請問你可以釐清一下嗎？這是你的最終答案嗎？",
+        grammar: "委婉提問 podrías + aclarar（釐清、說明）＋ 疑問句 es esta tu respuesta final（最終回答）。",
+        vocabs: [
+          { kr: "aclarar", zh: "釐清、說明" },
+          { kr: "respuesta final", zh: "最終答案" }
+        ]
+      },
+      {
+        kr: "¿Podemos acelerar esto?",
+        speechKr: "¿Podemos acelerar esto?",
+        roman: "Can we speed this up?",
+        zh: "我們可以把這件事加快一點嗎？",
+        grammar: "podemos + acelerar（加快、加速）＋ esto。",
+        vocabs: [
+          { kr: "acelerar", zh: "加快、加速" },
+          { kr: "esto", zh: "這件事" }
+        ]
+      },
+      {
+        kr: "¿Cuál es su trabajo actual?",
+        speechKr: "¿Cuál es su trabajo actual?",
+        roman: "What is his/her/their current job?",
+        zh: "他／她／他們目前的工作是什麼？",
+        grammar: "cuál + es + su trabajo actual。",
+        vocabs: [
+          { kr: "su trabajo", zh: "他/她/他們的工作" },
+          { kr: "actual", zh: "目前的" }
+        ]
+      },
+      {
+        kr: "Ya habíamos terminado el año.",
+        speechKr: "Ya habíamos terminado el año.",
+        roman: "We had already finished the year.",
+        zh: "我們那時已經結束那一年／年度了。",
+        grammar: "過去完成式第一人稱複數：habíamos terminado；ya 表示「已經」。",
+        vocabs: [
+          { kr: "habíamos terminado", zh: "我們已經完成了" },
+          { kr: "el año", zh: "年份、一年" }
+        ]
+      },
+      {
+        kr: "¿Cuál es la mejor estrategia?",
+        speechKr: "¿Cuál es la mejor estrategia?",
+        roman: "What is the best strategy?",
+        zh: "最好的策略是什麼？",
+        grammar: "cuál + es + la mejor estrategia（mejor 在名詞前表「最好的」）。",
+        vocabs: [
+          { kr: "la mejor estrategia", zh: "最好的策略" }
+        ]
+      },
+      {
+        kr: "Va a durar...",
+        speechKr: "Va a durar...",
+        roman: "It's going to last...",
+        zh: "這將會持續……",
+        grammar: "ir a + 動詞原形（表即將發生或未來的趨勢）＋ durar（持續）。",
+        vocabs: [
+          { kr: "va a durar", zh: "將會持續" },
+          { kr: "durar", zh: "持續、維持" }
+        ]
+      },
+      {
+        kr: "Necesito su información de contacto.",
+        speechKr: "Necesito su información de contacto.",
+        roman: "I need his/her/their contact information.",
+        zh: "我需要他／她／他們的聯絡資訊。",
+        grammar: "necesito + su información de contacto（聯絡資訊）。",
+        vocabs: [
+          { kr: "información de contacto", zh: "聯絡資訊" }
+        ]
+      },
+      {
+        kr: "Empecemos con mi presentación.",
+        speechKr: "Empecemos con mi presentación.",
+        roman: "Let's start with my presentation.",
+        zh: "我們從我的簡報開始吧。",
+        grammar: "empecemos + con + mi presentación。",
+        vocabs: [
+          { kr: "empecemos", zh: "我們開始吧" },
+          { kr: "con mi presentación", zh: "從我的簡報" }
+        ]
+      },
+      {
+        kr: "¿Cuáles son los detalles del proyecto?",
+        speechKr: "¿Cuáles son los detalles del proyecto?",
+        roman: "What are the project details?",
+        zh: "專案的細節有哪些？",
+        grammar: "cuáles + son + los detalles del proyecto。",
+        vocabs: [
+          { kr: "detalles", zh: "細節" },
+          { kr: "del proyecto", zh: "專案的" }
+        ]
+      },
+      {
+        kr: "Compilaré los datos.",
+        speechKr: "Compilaré los datos.",
+        roman: "I will compile the data.",
+        zh: "我會彙整／編譯這些資料。",
+        grammar: "compilar（彙整、編譯）簡單未來式第一人稱單數 compilaré ＋ los datos（資料/數據）。",
+        vocabs: [
+          { kr: "compilaré", zh: "我將彙整" },
+          { kr: "los datos", zh: "資料、數據" }
+        ]
+      },
+      {
+        kr: "¿Cómo puedo ayudar?",
+        speechKr: "¿Cómo puedo ayudar?",
+        roman: "How can I help?",
+        zh: "我可以怎麼幫忙？",
+        grammar: "cómo + puedo + ayudar。",
+        vocabs: [
+          { kr: "cómo", zh: "如何" },
+          { kr: "puedo ayudar", zh: "我可以幫忙" }
+        ]
+      },
+      {
+        kr: "Su sistema necesita una actualización.",
+        speechKr: "Su sistema necesita una actualización.",
+        roman: "His/her/their system needs an update.",
+        zh: "他／她／他們的系統需要更新。",
+        grammar: "sistema 為陽性名詞（su sistema），後接 una actualización（陰性單數，表「更新」）。",
+        vocabs: [
+          { kr: "sistema", zh: "系統" },
+          { kr: "actualización", zh: "更新、升級" }
+        ]
+      },
+      {
+        kr: "¿Tienes alguna pregunta?",
+        speechKr: "¿Tienes alguna pregunta?",
+        roman: "Do you have any questions?",
+        zh: "你有任何問題嗎？",
+        grammar: "tener（tú 現在式 tienes）＋ alguna（algún 的陰性單數，表「任何/一些」）＋ pregunta（問題）。",
+        vocabs: [
+          { kr: "tienes", zh: "你有" },
+          { kr: "alguna pregunta", zh: "任何問題" }
+        ]
+      },
+      {
+        kr: "Necesitamos abordar esto.",
+        speechKr: "Necesitamos abordar esto.",
+        roman: "We need to address this.",
+        zh: "我們需要處理／面對這件事。",
+        grammar: "necesitamos + abordar（處理、著手解決）＋ esto。",
+        vocabs: [
+          { kr: "abordar", zh: "處理、應對" },
+          { kr: "esto", zh: "這件事" }
+        ]
+      },
+      {
+        kr: "Necesitamos adaptarnos.",
+        speechKr: "Necesitamos adaptarnos.",
+        roman: "We need to adapt.",
+        zh: "我們需要適應。",
+        grammar: "necesitamos + adaptarse（適應）＋ nos（我們）連寫為 adaptarnos。",
+        vocabs: [
+          { kr: "adaptarnos", zh: "我們適應" },
+          { kr: "adaptarse", zh: "適應、調整" }
+        ]
+      },
+      {
+        kr: "Asignaré los recursos.",
+        speechKr: "Asignaré los recursos.",
+        roman: "I will assign the resources.",
+        zh: "我會分配資源。",
+        grammar: "asignar（分配、指派）簡單未來式第一人稱單數 asignaré ＋ los recursos。",
+        vocabs: [
+          { kr: "asignaré", zh: "我將分配" },
+          { kr: "recursos", zh: "資源" }
+        ]
+      },
+      {
+        kr: "Necesitamos colaborar más.",
+        speechKr: "Necesitamos colaborar más.",
+        roman: "We need to collaborate more.",
+        zh: "我們需要更多合作／協作。",
+        grammar: "necesitamos + colaborar（合作、協作）＋ más。",
+        vocabs: [
+          { kr: "colaborar", zh: "合作、協作" },
+          { kr: "más", zh: "更多" }
+        ]
+      },
+      {
+        kr: "Compartimos nuestras ideas.",
+        speechKr: "Compartimos nuestras ideas.",
+        roman: "We share our ideas.",
+        zh: "我們分享彼此的想法。",
+        grammar: "compartir 第一人稱複數現在式 compartimos ＋ nuestras ideas。",
+        vocabs: [
+          { kr: "compartimos", zh: "我們分享" },
+          { kr: "nuestras ideas", zh: "我們的想法" }
+        ]
+      },
+      {
+        kr: "Su escritorio está vacío.",
+        speechKr: "Su escritorio está vacío.",
+        roman: "His/her/their desk is empty.",
+        zh: "他／她／他們的書桌／辦公桌是空的。",
+        grammar: "su escritorio（陽性單數）＋ estar 現在式 está ＋ vacío（空的，陽性單數）。",
+        vocabs: [
+          { kr: "escritorio", zh: "書桌、辦公桌" },
+          { kr: "vacío", zh: "空的" }
+        ]
+      },
+      {
+        kr: "Terminé el trabajo tarde.",
+        speechKr: "Terminé el trabajo tarde.",
+        roman: "I finished work late.",
+        zh: "我很晚才做完工作。",
+        grammar: "terminé + el trabajo + tarde（晚、遲）。",
+        vocabs: [
+          { kr: "tarde", zh: "晚、遲" }
+        ]
+      },
+      {
+        kr: "¿Cuál es tu profesión?",
+        speechKr: "¿Cuál es tu profesión?",
+        roman: "What is your profession?",
+        zh: "你的職業是什麼？",
+        grammar: "cuál + es + tu profesión（陰性單數）。",
+        vocabs: [
+          { kr: "profesión", zh: "職業" }
+        ]
+      },
+      {
+        kr: "Actualizaré la hoja de cálculo.",
+        speechKr: "Actualizaré la hoja de cálculo.",
+        roman: "I will update the spreadsheet.",
+        zh: "我會更新試算表。",
+        grammar: "actualizar（更新）簡單未來式第一人稱單數 actualizaré ＋ la hoja de cálculo（試算表）。",
+        vocabs: [
+          { kr: "actualizaré", zh: "我將更新" },
+          { kr: "hoja de cálculo", zh: "試算表" }
+        ]
+      },
+      {
+        kr: "Estamos pensando en un enfoque diferente.",
+        speechKr: "Estamos pensando en un enfoque diferente.",
+        roman: "We're thinking about a different approach.",
+        zh: "我們正在考慮不同的做法／切入點。",
+        grammar: "estamos pensando en + un enfoque（方法、切入點）＋ diferente。",
+        vocabs: [
+          { kr: "enfoque", zh: "方法、切入點、焦點" },
+          { kr: "diferente", zh: "不同的" }
+        ]
+      },
+      {
+        kr: "¿Podrías ofrecérmelo?",
+        speechKr: "¿Podrías ofrecérmelo?",
+        roman: "Could you offer it to me?",
+        zh: "你可以把它提供／報價給我嗎？",
+        grammar: "podrías + ofrecer + me + lo 連寫為 ofrecérmelo。",
+        vocabs: [
+          { kr: "ofrecer", zh: "提供、提出、報價" },
+          { kr: "ofrecérmelo", zh: "提供它給我" }
+        ]
+      },
+      {
+        kr: "¿Dónde es nuestra próxima reunión?",
+        speechKr: "¿Dónde es nuestra próxima reunión?",
+        roman: "Where is our next meeting?",
+        zh: "我們下次會議在哪裡舉行？",
+        grammar: "詢問會議舉辦地點用 ser（es）＋ dónde ＋ nuestra próxima reunión。",
+        vocabs: [
+          { kr: "próxima", zh: "下一次的、即將到來的" },
+          { kr: "reunión", zh: "會議" }
+        ]
+      },
+      {
+        kr: "¿Cuál es mi presupuesto?",
+        speechKr: "¿Cuál es mi presupuesto?",
+        roman: "What is my budget?",
+        zh: "我的預算是多少？",
+        grammar: "cuál + es + mi presupuesto。",
+        vocabs: [
+          { kr: "mi presupuesto", zh: "我的預算" }
+        ]
+      },
+      {
+        kr: "Respeto tu privacidad.",
+        speechKr: "Respeto tu privacidad.",
+        roman: "I respect your privacy.",
+        zh: "我尊重你的隱私。",
+        grammar: "respeto + tu privacidad（陰性單數）。",
+        vocabs: [
+          { kr: "privacidad", zh: "隱私" }
+        ]
+      },
+      {
+        kr: "Su función es clara.",
+        speechKr: "Su función es clara.",
+        roman: "His/her/their role is clear.",
+        zh: "他／她／他們的職責／功能很清楚。",
+        grammar: "su función（功能、職責，陰性單數）＋ es ＋ clara。",
+        vocabs: [
+          { kr: "función", zh: "功能、職責" }
+        ]
+      },
+      {
+        kr: "Necesitamos ser proactivos.",
+        speechKr: "Necesitamos ser proactivos.",
+        roman: "We need to be proactive.",
+        zh: "我們需要更主動積極。",
+        grammar: "necesitamos + ser + proactivos（陽性複數，若全為女性團隊則用 proactivas）。",
+        vocabs: [
+          { kr: "proactivos", zh: "主動積極的" }
+        ]
+      },
+      {
+        kr: "Nuestro éxito depende de esto.",
+        speechKr: "Nuestro éxito depende de esto.",
+        roman: "Our success depends on this.",
+        zh: "我們的成功取決於這件事。",
+        grammar: "nuestro éxito ＋ depender de（取決於、依靠）第三人稱單數 depende de esto。",
+        vocabs: [
+          { kr: "éxito", zh: "成功" },
+          { kr: "depende de", zh: "取決於" }
+        ]
+      },
+      {
+        kr: "Necesitaré aprobación para esto.",
+        speechKr: "Necesitaré aprobación para esto.",
+        roman: "I will need approval for this.",
+        zh: "這件事我需要核准。",
+        grammar: "necesitar 簡單未來式第一人稱單數 necesitaré ＋ aprobación ＋ para esto（為了這件事）。",
+        vocabs: [
+          { kr: "necesitaré", zh: "我將需要" },
+          { kr: "para esto", zh: "為了這件事" }
+        ]
+      },
+      {
+        kr: "Dio un buen discurso.",
+        speechKr: "Dio un buen discurso.",
+        roman: "He/she gave a good speech.",
+        zh: "他／她發表了一場很棒的演講。",
+        grammar: "dar un discurso（發表演講）簡單過去式 dio un buen discurso（bueno 縮略為 buen）。",
+        vocabs: [
+          { kr: "dio", zh: "發表了、給了" },
+          { kr: "discurso", zh: "演講、致詞" }
+        ]
+      },
+      {
+        kr: "Ese es su ordenador.",
+        speechKr: "Ese es su ordenador.",
+        roman: "That is his computer.",
+        zh: "那是他的電腦。",
+        grammar: "指示代名詞 ese（那個，陽性單數）＋ es ＋ su ordenador（西班牙常用詞彙，指電腦）。",
+        vocabs: [
+          { kr: "ese", zh: "那個（陽性單數）" },
+          { kr: "ordenador", zh: "電腦" }
+        ]
+      },
+      {
+        kr: "La visibilidad es baja.",
+        speechKr: "La visibilidad es baja.",
+        roman: "Visibility is low.",
+        zh: "能見度／掌握度偏低。",
+        grammar: "la visibilidad ＋ ser 第三人稱單數 es ＋ baja（低的，陰性單數）。",
+        vocabs: [
+          { kr: "baja", zh: "低的（陰性單數）" }
+        ]
+      },
+      {
+        kr: "¿Cuál es el objetivo?",
+        speechKr: "¿Cuál es el objetivo?",
+        roman: "What is the goal?",
+        zh: "目標是什麼？",
+        grammar: "cuál + es + el objetivo。",
+        vocabs: [
+          { kr: "el objetivo", zh: "目標" }
+        ]
+      },
+      {
+        kr: "Programemos una reunión.",
+        speechKr: "Programemos una reunión.",
+        roman: "Let's schedule a meeting.",
+        zh: "我們來安排／排定一場會議吧。",
+        grammar: "programar（排程、安排）第一人稱複數命令式 programemos ＋ una reunión。",
+        vocabs: [
+          { kr: "programemos", zh: "我們來安排吧" },
+          { kr: "una reunión", zh: "一場會議" }
+        ]
+      },
+      {
+        kr: "Discutamos sus planes.",
+        speechKr: "Discutamos sus planes.",
+        roman: "Let's discuss their/his/her plans.",
+        zh: "我們來討論他／她／他們的計畫吧。",
+        grammar: "discutamos + sus planes（plan 的複數為 planes）。",
+        vocabs: [
+          { kr: "sus planes", zh: "他/她/他們的計畫" }
+        ]
+      },
+      {
+        kr: "¿Cuál es el mejor momento?",
+        speechKr: "¿Cuál es el mejor momento?",
+        roman: "What is the best time?",
+        zh: "最好的時機／時間點是什麼？",
+        grammar: "cuál + es + el mejor momento。",
+        vocabs: [
+          { kr: "el mejor momento", zh: "最好的時機" }
+        ]
+      },
+      {
+        kr: "Regístrate.",
+        speechKr: "Regístrate.",
+        roman: "Check in / Sign in",
+        zh: "請登記／簽到／註冊。",
+        grammar: "registrarse 的 tú 命令式 registra ＋ te 合成 regístrate。",
+        vocabs: [
+          { kr: "regístrate", zh: "登記／簽到吧" }
+        ]
+      },
+      {
+        kr: "Es buena haciendo planes.",
+        speechKr: "Es buena haciendo planes.",
+        roman: "She is good at making plans.",
+        zh: "她很擅長做計畫。",
+        grammar: "ser buena（陰性，指女性）＋ hacer 副詞分詞 haciendo ＋ planes。",
+        vocabs: [
+          { kr: "buena", zh: "擅長的（陰性）" },
+          { kr: "haciendo planes", zh: "做計畫中" }
+        ]
+      },
+      {
+        kr: "Estoy de acuerdo contigo.",
+        speechKr: "Estoy de acuerdo contigo.",
+        roman: "I agree with you.",
+        zh: "我同意你的看法。",
+        grammar: "estar de acuerdo（同意）＋ contigo（con + tú 的特殊合寫形式，表「跟你/你」）。",
+        vocabs: [
+          { kr: "estoy de acuerdo", zh: "我同意" },
+          { kr: "contigo", zh: "跟你、和你" }
+        ]
+      },
+      {
+        kr: "Necesitamos agilizar las operaciones.",
+        speechKr: "Necesitamos agilizar las operaciones.",
+        roman: "We need to streamline operations.",
+        zh: "我們需要精簡／加快營運流程。",
+        grammar: "necesitamos + agilizar（加快、精簡）＋ las operaciones。",
+        vocabs: [
+          { kr: "agilizar", zh: "加快、精簡" },
+          { kr: "operaciones", zh: "營運、作業" }
+        ]
+      },
+      {
+        kr: "Estaré allí pronto.",
+        speechKr: "Estaré allí pronto.",
+        roman: "I will be there soon.",
+        zh: "我很快就會到那裡。",
+        grammar: "estar 簡單未來式第一人稱單數 estaré ＋ allí（那裡）＋ pronto。",
+        vocabs: [
+          { kr: "estaré", zh: "我將會在" },
+          { kr: "allí", zh: "那裡" }
+        ]
+      },
+      {
+        kr: "Terminó de leer el informe.",
+        speechKr: "Terminó de leer el informe.",
+        roman: "He/she finished reading the report.",
+        zh: "他／她讀完那份報告了。",
+        grammar: "terminar de + 動詞原形（表「做完某事」）簡單過去式 terminó de leer ＋ el informe。",
+        vocabs: [
+          { kr: "terminó de", zh: "做完了、結束了" },
+          { kr: "leer", zh: "閱讀、讀" }
+        ]
+      },
+      {
+        kr: "Es buena para hablar en público.",
+        speechKr: "Es buena para hablar en público.",
+        roman: "She is good at public speaking.",
+        zh: "她很擅長公開演講。",
+        grammar: "ser buena para + 原形動詞 hablar en público（在公眾場合說話/演講）。",
+        vocabs: [
+          { kr: "hablar en público", zh: "公開演講、當眾說話" }
+        ]
+      },
+      {
+        kr: "Defendamos su posición.",
+        speechKr: "Defendamos su posición.",
+        roman: "Let's defend his/her/their position.",
+        zh: "我們來捍衛他／她／他們的立場吧。",
+        grammar: "defendamos + su posición。",
+        vocabs: [
+          { kr: "defendamos", zh: "我們來捍衛吧" }
+        ]
+      },
+      {
+        kr: "Establezcamos una meta.",
+        speechKr: "Establezcamos una meta.",
+        roman: "Let's set a goal.",
+        zh: "我們來設定一個目標吧。",
+        grammar: "establezcamos + una meta（目標）。",
+        vocabs: [
+          { kr: "establezcamos", zh: "我們來設定吧" },
+          { kr: "meta", zh: "目標、終點" }
+        ]
+      },
+      {
+        kr: "Calificación de cinco estrellas.",
+        speechKr: "Calificación de cinco estrellas.",
+        roman: "Five-star rating.",
+        zh: "五星評價。",
+        grammar: "名詞片語 calificación（評價、評分）＋ de cinco estrellas（五星的）。",
+        vocabs: [
+          { kr: "calificación", zh: "評分、評價" },
+          { kr: "cinco estrellas", zh: "五星" }
+        ]
+      },
+      {
+        kr: "Cubriré su turno.",
+        speechKr: "Cubriré su turno.",
+        roman: "I will cover his/her/their shift.",
+        zh: "我會幫他／她／他們代班。",
+        grammar: "cubrir（覆蓋、代班）簡單未來式第一人稱單數 cubriré ＋ su turno（班次/輪值）。",
+        vocabs: [
+          { kr: "cubriré", zh: "我將代班／覆蓋" },
+          { kr: "turno", zh: "班次、輪值" }
+        ]
+      },
+      {
+        kr: "Espero que sí también.",
+        speechKr: "Espero que sí también.",
+        roman: "I hope so too.",
+        zh: "我也希望如此。",
+        grammar: "espero que sí（我希望如此）＋ también（也）。",
+        vocabs: [
+          { kr: "espero que sí", zh: "我希望如此" },
+          { kr: "también", zh: "也" }
+        ]
+      },
+      {
+        kr: "Esto es nuestro legado.",
+        speechKr: "Esto es nuestro legado.",
+        roman: "This is our legacy.",
+        zh: "這是我們的傳承／遺產。",
+        grammar: "esto + es + nuestro legado（陽性單數，表「傳承、留下的資產」）。",
+        vocabs: [
+          { kr: "legado", zh: "傳承、遺產" }
+        ]
+      },
+      {
+        kr: "No perdiste los estribos.",
+        speechKr: "No perdiste los estribos.",
+        roman: "You didn't lose your temper.",
+        zh: "你沒有發脾氣／失控。",
+        grammar: "perder los estribos（發脾氣、失去冷靜）簡單過去式 tú 形式 no perdiste los estribos。",
+        vocabs: [
+          { kr: "no perdiste", zh: "你沒有失去" },
+          { kr: "perder los estribos", zh: "發脾氣、動怒" }
+        ]
+      },
+      {
+        kr: "Estoy empezando a buscarlo.",
+        speechKr: "Estoy empezando a buscarlo.",
+        roman: "I'm starting to look for it.",
+        zh: "我正開始找它。",
+        grammar: "estoy empezando a + 原形動詞 buscar（尋找）＋ lo 合成 buscarlo。",
+        vocabs: [
+          { kr: "empezando a", zh: "開始……" },
+          { kr: "buscarlo", zh: "尋找它" }
+        ]
+      },
+      {
+        kr: "Su futuro parece brillante.",
+        speechKr: "Su futuro parece brillante.",
+        roman: "His/her/their future looks bright.",
+        zh: "他／她／他們的未來看起來很光明。",
+        grammar: "su futuro ＋ parecer（看起來、似乎）第三人稱單數 parece ＋ brillante（光明的、燦爛的）。",
+        vocabs: [
+          { kr: "futuro", zh: "未來" },
+          { kr: "parece", zh: "看起來" },
+          { kr: "brillante", zh: "光明的、傑出的" }
+        ]
+      },
+      {
+        kr: "Sus comentarios son importantes.",
+        speechKr: "Sus comentarios son importantes.",
+        roman: "His/her/their comments are important.",
+        zh: "他／她／他們的意見很重要。",
+        grammar: "sus comentarios + son + importantes（複數）。",
+        vocabs: [
+          { kr: "comentarios", zh: "評論、意見" },
+          { kr: "importantes", zh: "重要的" }
+        ]
+      },
+      {
+        kr: "Está ocupado mirando la hora.",
+        speechKr: "Está ocupado mirando la hora.",
+        roman: "He is busy looking at the time.",
+        zh: "他正忙著看時間。",
+        grammar: "estar 現在式 está ＋ ocupado（忙的）＋ mirar la hora 副詞分詞 mirando la hora。",
+        vocabs: [
+          { kr: "ocupado", zh: "忙碌的" },
+          { kr: "mirando la hora", zh: "看著時間" }
+        ]
+      },
+      {
+        kr: "El producto necesita una actualización.",
+        speechKr: "El producto necesita una actualización.",
+        roman: "The product needs an update.",
+        zh: "這項產品需要更新。",
+        grammar: "el producto + necesita + una actualización。",
+        vocabs: [
+          { kr: "actualización", zh: "更新" }
+        ]
+      },
+      {
+        kr: "Ella te llamará más tarde.",
+        speechKr: "Ella te llamará más tarde.",
+        roman: "She will call you later.",
+        zh: "她晚點會打電話給你。",
+        grammar: "llamar 簡單未來式第三人稱單數 llamará，受格 te 置於動詞前；más tarde。",
+        vocabs: [
+          { kr: "te llamará", zh: "她將打電話給你" },
+          { kr: "más tarde", zh: "稍後" }
+        ]
+      },
+      {
+        kr: "Su evaluación de desempeño.",
+        speechKr: "Su evaluación de desempeño.",
+        roman: "Her performance review.",
+        zh: "她的績效考核／表現評估。",
+        grammar: "名詞片語 su evaluación（評估）＋ de desempeño（績效、表現）。",
+        vocabs: [
+          { kr: "evaluación", zh: "評估、考核" },
+          { kr: "desempeño", zh: "績效、表現" }
+        ]
+      },
+      {
+        kr: "Parecías extremadamente ocupado.",
+        speechKr: "Parecías extremadamente ocupado.",
+        roman: "You looked extremely busy.",
+        zh: "你看起來非常忙碌。",
+        grammar: "parecer 未完成過去式 tú 形式 parecías（表過去一段時間看起來的狀態）＋ extremadamente ocupado。",
+        vocabs: [
+          { kr: "parecías", zh: "你看起來" },
+          { kr: "extremadamente", zh: "極度地、非常" }
+        ]
+      },
+      {
+        kr: "Necesitamos a nuestro gerente.",
+        speechKr: "Necesitamos a nuestro gerente.",
+        roman: "We need our manager.",
+        zh: "我們需要我們的主管。",
+        grammar: "necesitamos + 個人受格介系詞 a（指特定的人）＋ nuestro gerente。",
+        vocabs: [
+          { kr: "a nuestro gerente", zh: "我們的主管" }
+        ]
+      },
+      {
+        kr: "Su propósito es claro.",
+        speechKr: "Su propósito es claro.",
+        roman: "His/her/their purpose is clear.",
+        zh: "他／她／他們的目的是明確的。",
+        grammar: "su propósito（目的、意圖，陽性單數）＋ es ＋ claro。",
+        vocabs: [
+          { kr: "propósito", zh: "目的、意圖" }
+        ]
+      },
+      {
+        kr: "Sabe lo que hace.",
+        speechKr: "Sabe lo que hace.",
+        roman: "He/she knows what he/she is doing.",
+        zh: "他／她知道自己在做什麼。",
+        grammar: "saber 第三人稱單數 sabe ＋ lo que hace（關係子句，lo que 表「所……的事物」）。",
+        vocabs: [
+          { kr: "sabe", zh: "知道" },
+          { kr: "lo que hace", zh: "他/她所做的事" }
+        ]
+      },
+      {
+        kr: "Este es nuestro turno.",
+        speechKr: "Este es nuestro turno.",
+        roman: "This is our turn.",
+        zh: "這是我們的輪次／輪到我們了。",
+        grammar: "este + es + nuestro turno。",
+        vocabs: [
+          { kr: "nuestro turno", zh: "我們的輪次" }
+        ]
+      },
+      {
+        kr: "¿Cuáles son sus metas?",
+        speechKr: "¿Cuáles son sus metas?",
+        roman: "What are his/her/their goals?",
+        zh: "他／她／他們的目標有哪些？",
+        grammar: "cuáles + son + sus metas（陰性複數）。",
+        vocabs: [
+          { kr: "metas", zh: "目標" }
+        ]
+      },
+      {
+        kr: "Su computadora está desconectada.",
+        speechKr: "Su computadora está desconectada.",
+        roman: "His/her/their computer is disconnected.",
+        zh: "他／她／他們的電腦斷線／未連線了。",
+        grammar: "su computadora（陰性單數，拉丁美洲常用「電腦」）＋ estar 現在式 está ＋ desconectada（陰性單數分詞作狀態形容詞）。",
+        vocabs: [
+          { kr: "computadora", zh: "電腦" },
+          { kr: "desconectada", zh: "斷線的、未連接的" }
+        ]
+      },
+      {
+        kr: "Por favor, toma asiento.",
+        speechKr: "Por favor, toma asiento.",
+        roman: "Please take a seat.",
+        zh: "請入座／請坐。",
+        grammar: "tomar asiento（就座、坐下）的 tú 命令式 toma asiento。",
+        vocabs: [
+          { kr: "toma asiento", zh: "請坐、就座" }
+        ]
+      },
+      {
+        kr: "Estará abierto.",
+        speechKr: "Estará abierto.",
+        roman: "It will be open.",
+        zh: "它到時會是開著／營業的。",
+        grammar: "estar 簡單未來式 estará ＋ abrir 的過去分詞 abierto（表「開著的」狀態）。",
+        vocabs: [
+          { kr: "estará", zh: "將會處於……狀態" },
+          { kr: "abierto", zh: "開著的、營業的" }
+        ]
+      },
+      {
+        kr: "10 de 10.",
+        speechKr: "10 de 10.",
+        roman: "10 out of 10.",
+        zh: "滿分十分（10 分中的 10 分）。",
+        grammar: "diez de diez，表示滿分或極高評價。",
+        vocabs: [
+          { kr: "10 de 10", zh: "十分滿分" }
+        ]
+      },
+      {
+        kr: "Sigamos nuestra intuición.",
+        speechKr: "Sigamos nuestra intuición.",
+        roman: "Let's follow our intuition.",
+        zh: "我們跟著直覺走吧。",
+        grammar: "seguir（跟隨、遵循，e→i 詞幹變化）第一人稱複數命令式 sigamos ＋ nuestra intuición。",
+        vocabs: [
+          { kr: "sigamos", zh: "我們遵循／跟隨吧" },
+          { kr: "intuición", zh: "直覺" }
+        ]
+      },
+      {
+        kr: "Avanzar es el objetivo.",
+        speechKr: "Avanzar es el objetivo.",
+        roman: "Moving forward is the goal.",
+        zh: "持續前進就是目標。",
+        grammar: "動詞原形 avanzar（前進）作主語 ＋ es + el objetivo。",
+        vocabs: [
+          { kr: "avanzar", zh: "前進、推進" },
+          { kr: "el objetivo", zh: "目標" }
+        ]
+      },
+      {
+        kr: "¿Podrías explicárselo a él?",
+        speechKr: "¿Podrías explicárselo a él?",
+        roman: "Could you explain it to him?",
+        zh: "你可以向他解釋一下這件事嗎？",
+        grammar: "podrías + explicar + se（替 le）＋ lo（它）合成 explicárselo，句尾加 a él 說明對象。",
+        vocabs: [
+          { kr: "explicárselo", zh: "向他解釋它" },
+          { kr: "a él", zh: "給他／對他" }
+        ]
+      },
+      {
+        kr: "Consultaré mi calendario.",
+        speechKr: "Consultaré mi calendario.",
+        roman: "I will check my schedule.",
+        zh: "我會查閱我的行事曆。",
+        grammar: "consultar（查閱、諮詢）簡單未來式第一人稱單數 consultaré ＋ mi calendario。",
+        vocabs: [
+          { kr: "consultaré", zh: "我將查閱" },
+          { kr: "mi calendario", zh: "我的行事曆" }
+        ]
+      },
+      {
+        kr: "Habíamos terminado el proyecto antes de tiempo.",
+        speechKr: "Habíamos terminado el proyecto antes de tiempo.",
+        roman: "We had finished the project ahead of time.",
+        zh: "我們提前把專案做完了。",
+        grammar: "過去完成式 habíamos terminado ＋ el proyecto ＋ antes de tiempo（提前、提早）。",
+        vocabs: [
+          { kr: "antes de tiempo", zh: "提前、提早" }
+        ]
+      },
+      {
+        kr: "¿Cuál es mi próximo paso?",
+        speechKr: "¿Cuál es mi próximo paso?",
+        roman: "What is my next step?",
+        zh: "我的下一步是什麼？",
+        grammar: "cuál + es + mi próximo paso（próximo 在名詞前表「下一個」）。",
+        vocabs: [
+          { kr: "próximo paso", zh: "下一步" }
+        ]
+      },
+      {
+        kr: "Me robó la idea.",
+        speechKr: "Me robó la idea.",
+        roman: "He/she stole my idea.",
+        zh: "他／她偷走了我的點子。",
+        grammar: "robar（偷走、搶走）簡單過去式第三人稱單數 robó，間接受格 me 表「對我／從我這裡」。",
+        vocabs: [
+          { kr: "me robó", zh: "偷走了我的／從我這偷走" },
+          { kr: "la idea", zh: "點子、想法" }
+        ]
+      },
+      {
+        kr: "¿Puedes revisar su horario?",
+        speechKr: "¿Puedes revisar su horario?",
+        roman: "Can you check his/her/their schedule?",
+        zh: "你可以查看他／她／他們的時間表嗎？",
+        grammar: "puedes + revisar + su horario（時間表、作息表）。",
+        vocabs: [
+          { kr: "revisar", zh: "查看、檢查" },
+          { kr: "horario", zh: "時間表、行程表" }
+        ]
+      },
+      {
+        kr: "Retrocede.",
+        speechKr: "Retrocede.",
+        roman: "Back up / Step back",
+        zh: "後退／退後一步。",
+        grammar: "retroceder（後退、退縮）的 tú 命令式 retrocede。",
+        vocabs: [
+          { kr: "retrocede", zh: "後退吧" }
+        ]
+      },
+      {
+        kr: "Nosotros se los ofrecimos.",
+        speechKr: "Nosotros se los ofrecimos.",
+        roman: "We offered them to him/her/them.",
+        zh: "我們把它們提供給他／她／他們了。",
+        grammar: "ofrecer（提供）簡單過去式第一人稱複數 ofrecimos，搭配 se（替 le/les）＋ los（它們，複數）。",
+        vocabs: [
+          { kr: "ofrecimos", zh: "我們提供了" },
+          { kr: "se + los", zh: "給他/她/他們＋它們" }
+        ]
+      },
+      {
+        kr: "Pagué la cuenta.",
+        speechKr: "Pagué la cuenta.",
+        roman: "I paid the bill.",
+        zh: "我付清帳單了。",
+        grammar: "pagar（付錢、付款）簡單過去式第一人稱單數 pagué（g→gu 拼法變化）＋ la cuenta（帳單）。",
+        vocabs: [
+          { kr: "pagué", zh: "我付了款" },
+          { kr: "la cuenta", zh: "帳單" }
+        ]
+      },
+      {
+        kr: "Podemos encontrar un compromiso.",
+        speechKr: "Podemos encontrar un compromiso.",
+        roman: "We can find a compromise.",
+        zh: "我們可以找到折衷方案／共識。",
+        grammar: "podemos + encontrar + un compromiso（此處指「折衷、妥協、共識」）。",
+        vocabs: [
+          { kr: "encontrar", zh: "找到" },
+          { kr: "compromiso", zh: "折衷、妥協、承諾" }
+        ]
+      },
+      {
+        kr: "Confirmaré los detalles.",
+        speechKr: "Confirmaré los detalles.",
+        roman: "I will confirm the details.",
+        zh: "我會確認這些細節。",
+        grammar: "confirmar 簡單未來式第一人稱單數 confirmaré ＋ los detalles。",
+        vocabs: [
+          { kr: "confirmaré", zh: "我將確認" },
+          { kr: "los detalles", zh: "細節" }
+        ]
+      },
+      {
+        kr: "Ya habíamos cerrado la tienda.",
+        speechKr: "Ya habíamos cerrado la tienda.",
+        roman: "We had already closed the shop.",
+        zh: "我們那時已經把店關了。",
+        grammar: "過去完成式 habíamos cerrado（cerrar 過去分詞為 cerrado）＋ la tienda；ya 表示「已經」。",
+        vocabs: [
+          { kr: "habíamos cerrado", zh: "我們已經關門了" },
+          { kr: "la tienda", zh: "商店" }
+        ]
+      },
+      {
+        kr: "Busco ayudar.",
+        speechKr: "Busco ayudar.",
+        roman: "I'm looking to help.",
+        zh: "我想幫忙／尋求協助的機會。",
+        grammar: "buscar（尋找、謀求）第一人稱單數 busco ＋ 原形動詞 ayudar。",
+        vocabs: [
+          { kr: "busco", zh: "我尋找、我想" },
+          { kr: "ayudar", zh: "幫忙" }
+        ]
+      },
+      {
+        kr: "Sigue el ritmo.",
+        speechKr: "Sigue el ritmo.",
+        roman: "Keep up the pace.",
+        zh: "跟上節奏／保持步調。",
+        grammar: "seguir（跟隨、保持，e→i 詞幹變化）的 tú 命令式 sigue ＋ el ritmo（節奏、步調）。",
+        vocabs: [
+          { kr: "sigue", zh: "跟隨、保持" },
+          { kr: "el ritmo", zh: "節奏、步調" }
+        ]
+      },
+      {
+        kr: "Necesito hablar con él.",
+        speechKr: "Necesito hablar con él.",
+        roman: "I need to talk to him.",
+        zh: "我需要跟他談談。",
+        grammar: "necesito + hablar + con él。",
+        vocabs: [
+          { kr: "hablar con él", zh: "跟他談談" }
+        ]
+      },
+      {
+        kr: "¿Lo terminaste?",
+        speechKr: "¿Lo terminaste?",
+        roman: "Did you finish it?",
+        zh: "你做完了嗎？",
+        grammar: "terminar 簡單過去式 tú 形式 terminaste，直接受格 lo 置於動詞前。",
+        vocabs: [
+          { kr: "lo terminaste", zh: "你把它做完了嗎" }
+        ]
+      },
+      {
+        kr: "Gestionaré el proyecto.",
+        speechKr: "Gestionaré el proyecto.",
+        roman: "I will manage the project.",
+        zh: "我會負責管理這個專案。",
+        grammar: "gestionar 簡單未來式第一人稱單數 gestionaré ＋ el proyecto。",
+        vocabs: [
+          { kr: "gestionaré", zh: "我將管理" },
+          { kr: "el proyecto", zh: "專案" }
+        ]
+      },
+      {
+        kr: "¿Puedo hacer una pregunta?",
+        speechKr: "¿Puedo hacer una pregunta?",
+        roman: "Can I ask a question?",
+        zh: "我可以問一個問題嗎？",
+        grammar: "puedo + hacer una pregunta（提問、問問題）。",
+        vocabs: [
+          { kr: "hacer una pregunta", zh: "問問題" }
+        ]
+      },
+      {
+        kr: "¿Cuál es nuestra meta?",
+        speechKr: "¿Cuál es nuestra meta?",
+        roman: "What is our goal?",
+        zh: "我們的目標是什麼？",
+        grammar: "cuál + es + nuestra meta（陰性單數）。",
+        vocabs: [
+          { kr: "nuestra meta", zh: "我們的目標" }
+        ]
+      },
+      {
+        kr: "¿Le enviaste el correo electrónico?",
+        speechKr: "¿Le enviaste el correo electrónico?",
+        roman: "Did you send him/her the email?",
+        zh: "你有寄電子郵件給他／她嗎？",
+        grammar: "enviar 簡單過去式 tú 形式 enviaste，間接受格 le 置於動詞前，後接 el correo electrónico。",
+        vocabs: [
+          { kr: "le enviaste", zh: "你寄給他/她了嗎" },
+          { kr: "correo electrónico", zh: "電子郵件" }
+        ]
+      },
+      {
+        kr: "Esta es mi opinión.",
+        speechKr: "Esta es mi opinión.",
+        roman: "This is my opinion.",
+        zh: "這是我的看法。",
+        grammar: "esta + es + mi opinión。",
+        vocabs: [
+          { kr: "mi opinión", zh: "我的看法" }
+        ]
+      },
+      {
+        kr: "Necesitamos priorizar.",
+        speechKr: "Necesitamos priorizar.",
+        roman: "We need to prioritize.",
+        zh: "我們需要排出優先順序。",
+        grammar: "necesitamos + priorizar（排定優先順序）。",
+        vocabs: [
+          { kr: "priorizar", zh: "排定優先順序" }
+        ]
+      },
+      {
+        kr: "El proyecto alcanzó su límite.",
+        speechKr: "El proyecto alcanzó su límite.",
+        roman: "The project reached its limit.",
+        zh: "這個專案達到了它的上限／極限。",
+        grammar: "alcanzar（達到、觸及）簡單過去式第三人稱單數 alcanzó（z→c）＋ su límite（上限/極限）。",
+        vocabs: [
+          { kr: "alcanzó", zh: "達到了" },
+          { kr: "su límite", zh: "它的上限" }
+        ]
+      },
+      {
+        kr: "Arregla...",
+        speechKr: "Arregla...",
+        roman: "Fix...",
+        zh: "修理／解決……吧。",
+        grammar: "arreglar 的 tú 命令式 arregla。",
+        vocabs: [
+          { kr: "arregla", zh: "修理、解決（命令式）" }
+        ]
+      },
+      {
+        kr: "Cada sistema tiene sus fallos.",
+        speechKr: "Cada sistema tiene sus fallos.",
+        roman: "Every system has its flaws.",
+        zh: "每個系統都有它的缺失／毛病。",
+        grammar: "cada + 單數名詞 sistema ＋ tiene ＋ sus fallos（故障/缺點）。",
+        vocabs: [
+          { kr: "cada", zh: "每一個（單數）" },
+          { kr: "fallos", zh: "故障、缺失" }
+        ]
+      },
+      {
+        kr: "¿Cuál es mi contraseña?",
+        speechKr: "¿Cuál es mi contraseña?",
+        roman: "What is my password?",
+        zh: "我的密碼是什麼？",
+        grammar: "cuál + es + mi contraseña（陰性單數）。",
+        vocabs: [
+          { kr: "contraseña", zh: "密碼" }
+        ]
+      },
+      {
+        kr: "Su rendimiento está disminuyendo.",
+        speechKr: "Su rendimiento está disminuyendo.",
+        roman: "His/her/their performance is declining.",
+        zh: "他／她／他們的表現正在下滑。",
+        grammar: "su rendimiento（表現/效能）＋ estar 現在式 está ＋ disminuir 副詞分詞 disminuyendo（y 代替 i）。",
+        vocabs: [
+          { kr: "rendimiento", zh: "表現、效能" },
+          { kr: "disminuyendo", zh: "下降中、減少中" }
+        ]
+      },
+      {
+        kr: "Su proyecto está...",
+        speechKr: "Su proyecto está...",
+        roman: "His/her/their project is...",
+        zh: "他／她／他們的專案正在……",
+        grammar: "su proyecto + estar 現在式 está（後接狀態或進行式）。",
+        vocabs: [
+          { kr: "su proyecto", zh: "他/她/他們的專案" }
+        ]
+      },
+      {
+        kr: "La organización cambió su logo.",
+        speechKr: "La organización cambió su logo.",
+        roman: "The organization changed its logo.",
+        zh: "這個組織更換了它的標誌／Logo。",
+        grammar: "la organización ＋ cambiar 簡單過去式第三人稱單數 cambió ＋ su logo。",
+        vocabs: [
+          { kr: "organización", zh: "組織、機構" },
+          { kr: "cambió", zh: "更改了" },
+          { kr: "logo", zh: "標誌、商標" }
+        ]
+      },
+      {
+        kr: "Concluyamos esto.",
+        speechKr: "Concluyamos esto.",
+        roman: "Let's wrap this up.",
+        zh: "我們來總結／結束這件事吧。",
+        grammar: "concluir（結束、總結）第一人稱複數命令式 concluyamos（保留 y）＋ esto。",
+        vocabs: [
+          { kr: "concluyamos", zh: "我們來結束／總結吧" }
+        ]
+      },
+      {
+        kr: "No entendí eso.",
+        speechKr: "No entendí eso.",
+        roman: "I didn't understand that.",
+        zh: "我沒聽懂／沒理解那件事。",
+        grammar: "no + entender（理解、聽懂，e→ie 詞幹變化）簡單過去式第一人稱單數 entendí（恢復 e）＋ eso。",
+        vocabs: [
+          { kr: "no entendí", zh: "我沒聽懂、我沒理解" },
+          { kr: "eso", zh: "那件事" }
+        ]
+      },
+      {
+        kr: "Nuestros recursos son limitados.",
+        speechKr: "Nuestros recursos son limitados.",
+        roman: "Our resources are limited.",
+        zh: "我們的資源是有限的。",
+        grammar: "nuestros recursos（陽性複數）＋ ser 複數 son ＋ limitados（陽性複數）。",
+        vocabs: [
+          { kr: "recursos", zh: "資源" },
+          { kr: "limitados", zh: "有限的" }
+        ]
+      },
+      {
+        kr: "Trabajar duro trae resultados.",
+        speechKr: "Trabajar duro trae resultados.",
+        roman: "Working hard brings results.",
+        zh: "努力工作會帶來成果。",
+        grammar: "動詞原形片語 trabajar duro（努力工作）作主語 ＋ traer 第三人稱單數現在式 trae ＋ resultados。",
+        vocabs: [
+          { kr: "trabajar duro", zh: "努力工作" },
+          { kr: "trae", zh: "帶來（traer 現在式）" }
+        ]
+      },
+      {
+        kr: "¿Puedes dar un presupuesto?",
+        speechKr: "¿Puedes dar un presupuesto?",
+        roman: "Can you give a quote/budget?",
+        zh: "你可以提供一份報價／預算嗎？",
+        grammar: "puedes + dar + un presupuesto（在此情境可指報價單或預算）。",
+        vocabs: [
+          { kr: "un presupuesto", zh: "一份報價／預算" }
+        ]
+      },
+      {
+        kr: "Necesitamos reducir costos.",
+        speechKr: "Necesitamos reducir costos.",
+        roman: "We need to reduce costs.",
+        zh: "我們需要降低成本。",
+        grammar: "necesitamos + reducir（降低、減少）＋ costos（成本，拉丁美洲常用 costos，西班牙常用 costes）。",
+        vocabs: [
+          { kr: "reducir", zh: "降低、減少" },
+          { kr: "costos", zh: "成本、費用" }
+        ]
+      },
+      {
+        kr: "Revisemos las finanzas.",
+        speechKr: "Revisemos las finanzas.",
+        roman: "Let's review the finances.",
+        zh: "我們來檢視一下財務狀況吧。",
+        grammar: "revisemos + las finanzas（財務、金融）。",
+        vocabs: [
+          { kr: "revisemos", zh: "我們來檢視吧" },
+          { kr: "las finanzas", zh: "財務" }
+        ]
+      },
+      {
+        kr: "Su asistente no está.",
+        speechKr: "Su asistente no está.",
+        roman: "His/her assistant is not here.",
+        zh: "他／她的助理不在這裡。",
+        grammar: "su asistente + no está（表不在場/不在這裡）。",
+        vocabs: [
+          { kr: "asistente", zh: "助理" },
+          { kr: "no está", zh: "不在" }
+        ]
+      },
+      {
+        kr: "Mi ordenador se bloqueó.",
+        speechKr: "Mi ordenador se bloqueó.",
+        roman: "My computer crashed.",
+        zh: "我的電腦當機／鎖死了。",
+        grammar: "mi ordenador ＋ bloquearse（卡住、當機、鎖定）簡單過去式 se bloqueó。",
+        vocabs: [
+          { kr: "mi ordenador", zh: "我的電腦" },
+          { kr: "se bloqueó", zh: "當機了、卡住了" }
+        ]
+      },
+      {
+        kr: "¿Cuál es la mejor práctica?",
+        speechKr: "¿Cuál es la mejor práctica?",
+        roman: "What is the best practice?",
+        zh: "最佳實務是什麼？",
+        grammar: "cuál + es + la mejor práctica（陰性單數）。",
+        vocabs: [
+          { kr: "mejor práctica", zh: "最佳實務" }
+        ]
+      },
+      {
+        kr: "Lo enviaré.",
+        speechKr: "Lo enviaré.",
+        roman: "I will send it.",
+        zh: "我會把它寄出去。",
+        grammar: "直接受格 lo + enviar 簡單未來式第一人稱單數 enviaré。",
+        vocabs: [
+          { kr: "lo enviaré", zh: "我將寄出它" }
+        ]
+      },
+      {
+        kr: "Su gerente llamará.",
+        speechKr: "Su gerente llamará.",
+        roman: "His/her manager will call.",
+        zh: "他／她的主管會打電話來。",
+        grammar: "su gerente + llamar 簡單未來式第三人稱單數 llamará。",
+        vocabs: [
+          { kr: "llamará", zh: "將會打電話" }
+        ]
+      },
+      {
+        kr: "Su reunión está pospuesta.",
+        speechKr: "Su reunión está pospuesta.",
+        roman: "His/her/their meeting is postponed.",
+        zh: "他／她／他們的會議延後了。",
+        grammar: "su reunión（陰性單數）＋ estar 現在式 está ＋ posponer 過去分詞 pospuesta（陰性單數，表「被延期的」）。",
+        vocabs: [
+          { kr: "pospuesta", zh: "延期的、推遲的（陰性）" }
+        ]
+      },
+      {
+        kr: "¿Cuál es el tipo de cambio actual?",
+        speechKr: "¿Cuál es el tipo de cambio actual?",
+        roman: "What is the current exchange rate?",
+        zh: "目前的匯率是多少？",
+        grammar: "cuál + es + el tipo de cambio（匯率）＋ actual。",
+        vocabs: [
+          { kr: "tipo de cambio", zh: "匯率" },
+          { kr: "actual", zh: "目前的" }
+        ]
+      },
+      {
+        kr: "El servidor alcanzó su capacidad.",
+        speechKr: "El servidor alcanzó su capacidad.",
+        roman: "The server reached its capacity.",
+        zh: "伺服器達到了它的容量上限。",
+        grammar: "el servidor ＋ alcanzó ＋ su capacidad（容量、能力）。",
+        vocabs: [
+          { kr: "servidor", zh: "伺服器" },
+          { kr: "capacidad", zh: "容量、能力" }
+        ]
+      },
+      {
+        kr: "Necesito 60 más.",
+        speechKr: "Necesito 60 más.",
+        roman: "I need 60 more.",
+        zh: "我還需要 60 個。",
+        grammar: "necesito + sesenta + más（再多 60 個）。",
+        vocabs: [
+          { kr: "60 más", zh: "再多 60 個" }
+        ]
+      },
+      {
+        kr: "¿Dónde está su reunión?",
+        speechKr: "¿Dónde está su reunión?",
+        roman: "Where is their meeting?",
+        zh: "他們的會議在哪裡？",
+        grammar: "dónde + está + su reunión。",
+        vocabs: [
+          { kr: "su reunión", zh: "他們的會議" }
+        ]
+      },
+      {
+        kr: "Su propuesta fue aceptada.",
+        speechKr: "Su propuesta fue aceptada.",
+        roman: "His/her/their proposal was accepted.",
+        zh: "他／她／他們的提案被接受了。",
+        grammar: "su propuesta（陰性單數）＋ ser 過去式 fue ＋ aceptar 過去分詞 aceptada（被動語態，陰性單數）。",
+        vocabs: [
+          { kr: "fue aceptada", zh: "被接受了" }
+        ]
+      },
+      {
+        kr: "Esto es muy importante.",
+        speechKr: "Esto es muy importante.",
+        roman: "This is very important.",
+        zh: "這非常重要。",
+        grammar: "esto + es + muy + importante。",
+        vocabs: [
+          { kr: "muy importante", zh: "非常重要" }
+        ]
+      },
+      {
+        kr: "Estoy intentando arreglarlo.",
+        speechKr: "Estoy intentando arreglarlo.",
+        roman: "I'm trying to fix it.",
+        zh: "我正試著修理／解決它。",
+        grammar: "estoy intentando（intentar 副詞分詞，表「試圖/嘗試」）＋ arreglar + lo 連寫為 arreglarlo。",
+        vocabs: [
+          { kr: "intentando", zh: "嘗試、試圖" },
+          { kr: "arreglarlo", zh: "修理它、解決它" }
+        ]
+      },
+      {
+        kr: "¿Cuál es la agenda?",
+        speechKr: "¿Cuál es la agenda?",
+        roman: "What is the agenda?",
+        zh: "議程是什麼？",
+        grammar: "cuál + es + la agenda。",
+        vocabs: [
+          { kr: "la agenda", zh: "議程" }
+        ]
+      },
+      {
+        kr: "Revisemos el cronograma.",
+        speechKr: "Revisemos el cronograma.",
+        roman: "Let's review the timeline.",
+        zh: "我們來檢視一下時程表吧。",
+        grammar: "revisemos + el cronograma（時程表、進度表，陽性名詞）。",
+        vocabs: [
+          { kr: "cronograma", zh: "時程表、進度表" }
+        ]
+      },
+      {
+        kr: "Revisemos el contrato.",
+        speechKr: "Revisemos el contrato.",
+        roman: "Let's review the contract.",
+        zh: "我們來審閱一下合約吧。",
+        grammar: "revisemos + el contrato（合約）。",
+        vocabs: [
+          { kr: "contrato", zh: "合約、契約" }
+        ]
+      },
+      {
+        kr: "Mi proyecto actual...",
+        speechKr: "Mi proyecto actual...",
+        roman: "My current project...",
+        zh: "我目前的專案……",
+        grammar: "mi proyecto actual（陽性單數）。",
+        vocabs: [
+          { kr: "mi proyecto", zh: "我的專案" }
+        ]
+      },
+      {
+        kr: "Por favor, actualiza tu estado.",
+        speechKr: "Por favor, actualiza tu estado.",
+        roman: "Please update your status.",
+        zh: "請更新你的狀態。",
+        grammar: "actualizar 的 tú 命令式 actualiza ＋ tu estado。",
+        vocabs: [
+          { kr: "actualiza", zh: "更新吧" },
+          { kr: "tu estado", zh: "你的狀態" }
+        ]
+      },
+      {
+        kr: "La plataforma necesita sus pruebas.",
+        speechKr: "La plataforma necesita sus pruebas.",
+        roman: "The platform needs its testing.",
+        zh: "這個平台需要它的測試。",
+        grammar: "la plataforma + necesita + sus pruebas（測試）。",
+        vocabs: [
+          { kr: "plataforma", zh: "平台" },
+          { kr: "pruebas", zh: "測試、試驗" }
+        ]
+      },
+      {
+        kr: "¿Se lo pagarías a ella?",
+        speechKr: "¿Se lo pagarías a ella?",
+        roman: "Would you pay it to her?",
+        zh: "你會把這筆錢付給她嗎？",
+        grammar: "pagar 條件式 tú 形式 pagarías ＋ se（替 le）＋ lo（它），句尾加 a ella 明確對象。",
+        vocabs: [
+          { kr: "pagarías", zh: "你會付（條件式）" },
+          { kr: "se + lo", zh: "給她＋它" }
+        ]
+      },
+      {
+        kr: "Está mejorando.",
+        speechKr: "Está mejorando.",
+        roman: "It/he/she is improving.",
+        zh: "情況／他／她正在好轉／進步。",
+        grammar: "estar 現在式 está ＋ mejorar 副詞分詞 mejorando。",
+        vocabs: [
+          { kr: "mejorando", zh: "改善中、進步中" }
+        ]
+      },
+      {
+        kr: "Mi retroalimentación es positiva.",
+        speechKr: "Mi retroalimentación es positiva.",
+        roman: "My feedback is positive.",
+        zh: "我的回饋是正面的。",
+        grammar: "mi retroalimentación（回饋，陰性單數）＋ es ＋ positiva（陰性單數）。",
+        vocabs: [
+          { kr: "retroalimentación", zh: "回饋、反饋" },
+          { kr: "positiva", zh: "正面的" }
+        ]
+      },
+      {
+        kr: "El plan tiene sus riesgos.",
+        speechKr: "El plan tiene sus riesgos.",
+        roman: "The plan has risks.",
+        zh: "這個計畫有它的風險。",
+        grammar: "el plan + tiene + sus riesgos。",
+        vocabs: [
+          { kr: "el plan", zh: "計畫" },
+          { kr: "sus riesgos", zh: "它的風險" }
+        ]
+      },
+      {
+        kr: "Nuestro viaje continúa.",
+        speechKr: "Nuestro viaje continúa.",
+        roman: "Our journey continues.",
+        zh: "我們的旅程仍在繼續。",
+        grammar: "nuestro viaje（陽性單數）＋ continuar 第三人稱單數現在式 continúa。",
+        vocabs: [
+          { kr: "viaje", zh: "旅程、旅行" },
+          { kr: "continúa", zh: "繼續" }
+        ]
+      },
+      {
+        kr: "¿Estarás libre?",
+        speechKr: "¿Estarás libre?",
+        roman: "Will you be free?",
+        zh: "你到時候會有空嗎？",
+        grammar: "estar 簡單未來式 tú 形式 estarás ＋ libre（有空的、自由的）。",
+        vocabs: [
+          { kr: "estarás", zh: "你將會有（狀態）" },
+          { kr: "libre", zh: "有空的、自由的" }
+        ]
+      },
+      {
+        kr: "¿Es esta mi responsabilidad?",
+        speechKr: "¿Es esta mi responsabilidad?",
+        roman: "Is this my responsibility?",
+        zh: "這是我的責任嗎？",
+        grammar: "es + esta + mi responsabilidad。",
+        vocabs: [
+          { kr: "mi responsabilidad", zh: "我的責任" }
+        ]
+      },
+      {
+        kr: "Alcanzamos nuestro hito.",
+        speechKr: "Alcanzamos nuestro hito.",
+        roman: "We reached our milestone.",
+        zh: "我們達成了我們的里程碑。",
+        grammar: "alcanzar 簡單過去式第一人稱複數 alcanzamos ＋ nuestro hito（里程碑，h 不發音）。",
+        vocabs: [
+          { kr: "alcanzamos", zh: "我們達成了" },
+          { kr: "hito", zh: "里程碑" }
+        ]
+      },
+      {
+        kr: "Necesitamos mantenernos enfocados.",
+        speechKr: "Necesitamos mantenernos enfocados.",
+        roman: "We need to stay focused.",
+        zh: "我們需要保持專注。",
+        grammar: "necesitamos + mantenerse（保持）＋ nos 連寫為 mantenernos ＋ enfocados（專注的，複數）。",
+        vocabs: [
+          { kr: "mantenernos", zh: "我們保持" },
+          { kr: "enfocados", zh: "專注的、集中的" }
+        ]
+      },
+      {
+        kr: "¿Cuál es su próximo movimiento?",
+        speechKr: "¿Cuál es su próximo movimiento?",
+        roman: "What is her next move?",
+        zh: "她的下一步棋／行動是什麼？",
+        grammar: "cuál + es + su próximo movimiento（行動、舉措）。",
+        vocabs: [
+          { kr: "movimiento", zh: "行動、舉措、移動" }
+        ]
+      },
+      {
+        kr: "¿Cuál es nuestro próximo paso?",
+        speechKr: "¿Cuál es nuestro próximo paso?",
+        roman: "What is our next step?",
+        zh: "我們的下一步是什麼？",
+        grammar: "cuál + es + nuestro próximo paso。",
+        vocabs: [
+          { kr: "nuestro próximo paso", zh: "我們的下一步" }
+        ]
+      },
+      {
+        kr: "¿Se los prestamos a él?",
+        speechKr: "¿Se los prestamos a él?",
+        roman: "Should we lend them to him?",
+        zh: "我們要把那些東西借給他嗎？",
+        grammar: "prestar（借出）現在式第一人稱複數 prestamos，搭配 se（替 le）＋ los（它們），句尾加 a él。",
+        vocabs: [
+          { kr: "prestamos", zh: "我們借出" },
+          { kr: "se + los", zh: "給他＋它們" }
+        ]
+      },
+      {
+        kr: "Esa es su opinión.",
+        speechKr: "Esa es su opinión.",
+        roman: "That is his/her/their opinion.",
+        zh: "那是他／她／他們的看法。",
+        grammar: "指示代名詞 esa（那個，陰性單數）＋ es ＋ su opinión。",
+        vocabs: [
+          { kr: "esa", zh: "那個（陰性單數）" }
+        ]
+      },
+      {
+        kr: "Su equipo trabaja duro.",
+        speechKr: "Su equipo trabaja duro.",
+        roman: "His/her/their team works hard.",
+        zh: "他／她／他們的團隊工作很努力。",
+        grammar: "su equipo + trabajar 第三人稱單數 trabaja + duro。",
+        vocabs: [
+          { kr: "trabaja duro", zh: "努力工作" }
+        ]
+      },
+      {
+        kr: "Terminé mi tarea.",
+        speechKr: "Terminé mi tarea.",
+        roman: "I finished my task.",
+        zh: "我完成我的任務／作業了。",
+        grammar: "terminé + mi tarea（陰性單數）。",
+        vocabs: [
+          { kr: "tarea", zh: "任務、作業" }
+        ]
+      },
+      {
+        kr: "Nuestra empresa está creciendo.",
+        speechKr: "Nuestra empresa está creciendo.",
+        roman: "Our company is growing.",
+        zh: "我們公司正在成長。",
+        grammar: "nuestra empresa + está creciendo。",
+        vocabs: [
+          { kr: "nuestra empresa", zh: "我們公司" }
+        ]
+      },
+      {
+        kr: "Es hora de mi descanso.",
+        speechKr: "Es hora de mi descanso.",
+        roman: "Time for my break.",
+        zh: "是我休息的時間了。",
+        grammar: "ser hora de + 名詞片語（該是……的時候了）＋ mi descanso（休息）。",
+        vocabs: [
+          { kr: "es hora de", zh: "該是……的時候了" },
+          { kr: "descanso", zh: "休息" }
+        ]
+      },
+      {
+        kr: "Necesitamos optimizar procesos.",
+        speechKr: "Necesitamos optimizar procesos.",
+        roman: "We need to optimize processes.",
+        zh: "我們需要優化流程。",
+        grammar: "necesitamos + optimizar（優化）＋ procesos（流程、程序）。",
+        vocabs: [
+          { kr: "optimizar", zh: "優化" },
+          { kr: "procesos", zh: "流程、程序" }
+        ]
+      },
+      {
+        kr: "Su implementación es compleja.",
+        speechKr: "Su implementación es compleja.",
+        roman: "Its/his/her/their implementation is complex.",
+        zh: "它／他／她／他們的實施／落地過程很複雜。",
+        grammar: "su implementación（陰性單數）＋ es ＋ compleja（複雜的，陰性單數）。",
+        vocabs: [
+          { kr: "implementación", zh: "實施、導入、落實" },
+          { kr: "compleja", zh: "複雜的" }
+        ]
+      },
+      {
+        kr: "¿Cuál es el mejor enfoque?",
+        speechKr: "¿Cuál es el mejor enfoque?",
+        roman: "What is the best approach?",
+        zh: "最好的做法／切入點是什麼？",
+        grammar: "cuál + es + el mejor enfoque。",
+        vocabs: [
+          { kr: "el mejor enfoque", zh: "最好的做法／切入點" }
+        ]
+      },
+      {
+        kr: "Están planeando quedarse hasta tarde.",
+        speechKr: "Están planeando quedarse hasta tarde.",
+        roman: "They are planning to stay late.",
+        zh: "他們計畫留到很晚／加班到晚。",
+        grammar: "están planeando（planear 副詞分詞，表「計畫」）＋ quedarse（留下）＋ se 連寫為 quedarse ＋ hasta tarde（直到很晚）。",
+        vocabs: [
+          { kr: "planeando", zh: "計畫中" },
+          { kr: "quedarse", zh: "留下、待在" },
+          { kr: "hasta tarde", zh: "直到很晚" }
+        ]
+      },
+      {
+        kr: "Necesitamos reconsiderar nuestro enfoque.",
+        speechKr: "Necesitamos reconsiderar nuestro enfoque.",
+        roman: "We need to reconsider our approach.",
+        zh: "我們需要重新考量我們的做法。",
+        grammar: "necesitamos + reconsiderar（重新考慮）＋ nuestro enfoque。",
+        vocabs: [
+          { kr: "reconsiderar", zh: "重新考慮" }
+        ]
+      },
+      {
+        kr: "Nuestro proyecto es desafiante.",
+        speechKr: "Nuestro proyecto es desafiante.",
+        roman: "Our project is challenging.",
+        zh: "我們的專案很有挑戰性。",
+        grammar: "nuestro proyecto（陽性單數）＋ es ＋ desafiante（具挑戰性的）。",
+        vocabs: [
+          { kr: "desafiante", zh: "具挑戰性的" }
+        ]
+      },
+      {
+        kr: "Logramos nuestro objetivo.",
+        speechKr: "Logramos nuestro objetivo.",
+        roman: "We achieved our goal.",
+        zh: "我們達成了我們的目標。",
+        grammar: "lograr（達成、實現）簡單過去式第一人稱複數 logramos ＋ nuestro objetivo。",
+        vocabs: [
+          { kr: "logramos", zh: "我們達成了" },
+          { kr: "nuestro objetivo", zh: "我們的目標" }
+        ]
+      },
+      {
+        kr: "Prepararé un informe.",
+        speechKr: "Prepararé un informe.",
+        roman: "I will prepare a report.",
+        zh: "我會準備一份報告。",
+        grammar: "prepararé + un informe。",
+        vocabs: [
+          { kr: "un informe", zh: "一份報告" }
+        ]
+      },
+      {
+        kr: "Avísame si necesitas algo.",
+        speechKr: "Avísame si necesitas algo.",
+        roman: "Let me know if you need anything.",
+        zh: "如果你需要什麼，請告訴我。",
+        grammar: "avisar（通知、告知）的 tú 命令式 avisa ＋ me 合成 avísame；si + 陳述式（necesitas algo）表條件「如果……」。",
+        vocabs: [
+          { kr: "avísame", zh: "通知我、告訴我吧" },
+          { kr: "si", zh: "如果" },
+          { kr: "algo", zh: "某事、什麼東西" }
+        ]
+      },
+      {
+        kr: "Ya había enviado el correo electrónico.",
+        speechKr: "Ya había enviado el correo electrónico.",
+        roman: "I had already sent the email.",
+        zh: "我那時已經寄出電子郵件了。",
+        grammar: "過去完成式 había enviado ＋ el correo electrónico；ya 表示「已經」。",
+        vocabs: [
+          { kr: "había enviado", zh: "已經寄出了" }
+        ]
+      },
+      {
+        kr: "Terminaré este proyecto.",
+        speechKr: "Terminaré este proyecto.",
+        roman: "I will finish this project.",
+        zh: "我會完成這個專案。",
+        grammar: "terminar 簡單未來式第一人稱單數 terminaré ＋ este proyecto。",
+        vocabs: [
+          { kr: "terminaré", zh: "我將完成" },
+          { kr: "este proyecto", zh: "這個專案" }
+        ]
+      },
+      {
+        kr: "Tienes que decírmelo.",
+        speechKr: "Tienes que decírmelo.",
+        roman: "You have to tell me.",
+        zh: "你必須告訴我這件事。",
+        grammar: "tener que + 動詞原形（表「必須/得做某事」）tienes que decir ＋ me + lo 連寫為 decírmelo。",
+        vocabs: [
+          { kr: "tienes que", zh: "你必須、你得" },
+          { kr: "decírmelo", zh: "告訴我那件事" }
+        ]
+      },
+      {
+        kr: "Lo siento, está roto.",
+        speechKr: "Lo siento, está roto.",
+        roman: "Sorry, it's broken.",
+        zh: "抱歉，它壞了／破了。",
+        grammar: "lo siento（抱歉/很遺憾）＋ estar 現在式 está ＋ romper 的過去分詞 roto（壞掉的/破掉的）。",
+        vocabs: [
+          { kr: "lo siento", zh: "抱歉、很遺憾" },
+          { kr: "roto", zh: "壞掉的、破掉的" }
+        ]
+      },
+      {
+        kr: "¿Cuál es el pronóstico de ventas?",
+        speechKr: "¿Cuál es el pronóstico de ventas?",
+        roman: "What is the sales forecast?",
+        zh: "銷售預測是多少？",
+        grammar: "cuál + es + el pronóstico de ventas（銷售預測）。",
+        vocabs: [
+          { kr: "pronóstico", zh: "預測、預報" },
+          { kr: "ventas", zh: "銷售、營業額" }
+        ]
+      },
+      {
+        kr: "Sus preocupaciones son válidas.",
+        speechKr: "Sus preocupaciones son válidas.",
+        roman: "His/her/their concerns are valid.",
+        zh: "他／她／他們的擔憂是有道理的／合理的。",
+        grammar: "sus preocupaciones（陰性複數）＋ ser 複數 son ＋ válidas（合理的、有效的，陰性複數）。",
+        vocabs: [
+          { kr: "preocupaciones", zh: "擔憂、疑慮" },
+          { kr: "válidas", zh: "合理的、有效的" }
+        ]
+      },
+      {
+        kr: "Comparten sus ideas.",
+        speechKr: "Comparten sus ideas.",
+        roman: "They share their ideas.",
+        zh: "他們分享彼此的想法。",
+        grammar: "compartir 第三人稱複數現在式 comparten ＋ sus ideas。",
+        vocabs: [
+          { kr: "comparten", zh: "他們分享" },
+          { kr: "sus ideas", zh: "他們的想法" }
+        ]
+      },
+      {
+        kr: "¿Cuál es el retorno de inversión?",
+        speechKr: "¿Cuál es el retorno de inversión?",
+        roman: "What is the return on investment?",
+        zh: "投資報酬率（ROI）是多少？",
+        grammar: "cuál + es + el retorno de inversión（投資報酬）。",
+        vocabs: [
+          { kr: "retorno", zh: "回報、報酬" },
+          { kr: "inversión", zh: "投資" }
+        ]
+      },
+      {
+        kr: "¿Cuál es su costo aproximado?",
+        speechKr: "¿Cuál es su costo aproximado?",
+        roman: "What is its/their approximate cost?",
+        zh: "它／它們的大致成本是多少？",
+        grammar: "cuál + es + su costo aproximado（陽性單數）。",
+        vocabs: [
+          { kr: "costo", zh: "成本、費用" },
+          { kr: "aproximado", zh: "大致的、近似的" }
+        ]
+      },
+      {
+        kr: "¿Cuál es el objetivo general?",
+        speechKr: "¿Cuál es el objetivo general?",
+        roman: "What is the overall goal?",
+        zh: "整體目標是什麼？",
+        grammar: "cuál + es + el objetivo general（總體的、整體的）。",
+        vocabs: [
+          { kr: "general", zh: "總體的、整體的、一般的" }
+        ]
+      },
+      {
+        kr: "Comparte su conocimiento.",
+        speechKr: "Comparte su conocimiento.",
+        roman: "He shares his knowledge.",
+        zh: "他分享他的知識。",
+        grammar: "comparte + su conocimiento。",
+        vocabs: [
+          { kr: "comparte", zh: "分享" }
+        ]
+      },
+      {
+        kr: "Llama a la extensión 100.",
+        speechKr: "Llama a la extensión 100.",
+        roman: "Call extension 100.",
+        zh: "請撥分機 100。",
+        grammar: "llamar 的 tú 命令式 llama ＋ a la extensión cien（分機 100）。",
+        vocabs: [
+          { kr: "llama", zh: "打電話、撥號" },
+          { kr: "extensión", zh: "分機、延伸" }
+        ]
+      },
+      {
+        kr: "¿Puedes compartir tu pantalla?",
+        speechKr: "¿Puedes compartir tu pantalla?",
+        roman: "Can you share your screen?",
+        zh: "你可以分享你的螢幕畫面嗎？",
+        grammar: "puedes + compartir + tu pantalla（螢幕，陰性單數）。",
+        vocabs: [
+          { kr: "tu pantalla", zh: "你的螢幕" }
+        ]
+      },
+      {
+        kr: "Hagamos oír sus voces.",
+        speechKr: "Hagamos oír sus voces.",
+        roman: "Let's make their voices heard.",
+        zh: "讓我們讓他們發出聲音／被聽見吧。",
+        grammar: "hagamos + oír + sus voces。",
+        vocabs: [
+          { kr: "sus voces", zh: "他們的聲音" }
+        ]
+      },
+      {
+        kr: "Sigue sus instrucciones.",
+        speechKr: "Sigue sus instrucciones.",
+        roman: "Follow her instructions.",
+        zh: "按照她的指示／說明去做。",
+        grammar: "seguir 命令式 sigue ＋ sus instrucciones（指示、說明）。",
+        vocabs: [
+          { kr: "instrucciones", zh: "指示、說明" }
+        ]
+      },
+      {
+        kr: "Esta es nuestra visión compartida.",
+        speechKr: "Esta es nuestra visión compartida.",
+        roman: "This is our shared vision.",
+        zh: "這是我們共同的願景。",
+        grammar: "esta + es + nuestra visión（陰性單數）＋ compartida（共同分享的，陰性單數）。",
+        vocabs: [
+          { kr: "compartida", zh: "共同的、分享的（陰性）" }
+        ]
+      },
+      {
+        kr: "Mi objetivo para este trimestre...",
+        speechKr: "Mi objetivo para este trimestre...",
+        roman: "My goal for this quarter...",
+        zh: "我這一季的目標……",
+        grammar: "mi objetivo + para + este trimestre（本季、一季，陽性單數）。",
+        vocabs: [
+          { kr: "trimestre", zh: "季、三個月" }
+        ]
+      },
+      {
+        kr: "¿Cuál es su rol?",
+        speechKr: "¿Cuál es su rol?",
+        roman: "What is his/her/their role?",
+        zh: "他／她／他們的角色是什麼？",
+        grammar: "cuál + es + su rol（角色、職責）。",
+        vocabs: [
+          { kr: "rol", zh: "角色、職能" }
+        ]
+      },
+      {
+        kr: "¿Pueden enseñarle cómo hacerlo?",
+        speechKr: "¿Pueden enseñarle cómo hacerlo?",
+        roman: "Can they teach him/her how to do it?",
+        zh: "他們可以教他／她怎麼做嗎？",
+        grammar: "poder 第三人稱複數 pueden + enseñar + le（教他/她）合成 enseñarle；cómo + hacer + lo 合成 hacerlo。",
+        vocabs: [
+          { kr: "pueden", zh: "他們可以" },
+          { kr: "enseñarle", zh: "教他／她" },
+          { kr: "cómo hacerlo", zh: "怎麼做這件事" }
+        ]
+      },
+      {
+        kr: "Explícamelo.",
+        speechKr: "Explícamelo.",
+        roman: "Explain it to me.",
+        zh: "把它解釋給我聽吧。",
+        grammar: "explicar 的 tú 命令式 explica ＋ me（給我）＋ lo（它），合成 explícamelo。",
+        vocabs: [
+          { kr: "explícamelo", zh: "把它解釋給我聽" }
+        ]
+      },
+      {
+        kr: "¿Cuál es el crecimiento proyectado?",
+        speechKr: "¿Cuál es el crecimiento proyectado?",
+        roman: "What is the projected growth?",
+        zh: "預估的成長幅度是多少？",
+        grammar: "cuál + es + el crecimiento（成長）＋ proyectado（預估的、預測的）。",
+        vocabs: [
+          { kr: "crecimiento", zh: "成長、增長" },
+          { kr: "proyectado", zh: "預估的、預測的" }
+        ]
+      },
+      {
+        kr: "Vale la pena intentarlo.",
+        speechKr: "Vale la pena intentarlo.",
+        roman: "It's worth trying.",
+        zh: "值得一試。",
+        grammar: "valer la pena（值得）＋ intentar（嘗試）＋ lo 合成 intentarlo。",
+        vocabs: [
+          { kr: "vale la pena", zh: "值得" },
+          { kr: "intentarlo", zh: "嘗試它、試試看" }
+        ]
+      },
+      {
+        kr: "Devuélvemelo.",
+        speechKr: "Devuélvemelo.",
+        roman: "Return it to me.",
+        zh: "把它還給我吧。",
+        grammar: "devolver（歸還，o→ue 詞幹變化）的 tú 命令式 devuelve ＋ me（給我）＋ lo（它），合成 devuélvemelo。",
+        vocabs: [
+          { kr: "devuelve", zh: "歸還、退還" },
+          { kr: "me + lo", zh: "給我＋它" }
+        ]
+      }
+    ];
+
+    const seenKeys = new Set();
+    const phraseData = rawPhraseData.filter(item => {
+      const normalizedKey = item.kr.trim().toLowerCase().replace(/\s+/g, " ");
+      if (seenKeys.has(normalizedKey)) return false;
+      seenKeys.add(normalizedKey);
+      return true;
+    });
+
+    const container = document.getElementById("phraseContainer");
+    const counterBar = document.getElementById("counterBar");
+    const trainingStatus = document.getElementById("trainingStatus");
+    const searchInput = document.getElementById("searchInput");
+    const compactBtn = document.getElementById("compactBtn");
+    let currentList = [...phraseData];
+    let isCompact = false;
+    let isListeningTraining = false;
+    let trainingTimer = null;
+
+    function syncDisplayMode() {
+      document.body.classList.toggle("listening-mode", isListeningTraining);
+      document.body.classList.toggle("compact-mode", !isListeningTraining && isCompact);
+      compactBtn.classList.toggle("active", isCompact && !isListeningTraining);
+      compactBtn.disabled = isListeningTraining;
+      compactBtn.textContent = isListeningTraining
+        ? "🎧 聽力訓練中（僅顯示西班牙文與中文）"
+        : (isCompact ? "📚 顯示完整解析" : "📖 只顯示西班牙文與翻譯");
+    }
+
+    function renderPhrases(list) {
+      currentList = list;
+      counterBar.textContent = `顯示 ${list.length} / ${phraseData.length} 組不重複短句`;
+      if (!list.length) {
+        container.innerHTML = `<div class="phrase-card">找不到符合「${searchInput.value}」的短句，請嘗試其他關鍵字。</div>`;
+        return;
+      }
+      container.innerHTML = list.map((item, idx) => {
+        const originalIndex = phraseData.indexOf(item) + 1;
+        return `
+          <article class="phrase-card" id="phrase-card-${idx}">
+            <div class="card-top">
+              <div class="title-badges">
+                <span class="phrase-no">#${originalIndex}</span>
+                <span class="training-badge">🎧 聽力訓練中…</span>
+                <span class="kr-main">${item.kr}</span>
+              </div>
+              <button type="button" class="speak-btn" onclick="speakSingleSentence('${item.speechKr.replace(/'/g, "\\'")}', ${idx})">🔊 朗讀</button>
+            </div>
+            <div class="roman-line">${item.roman}</div>
+            <div class="zh-line">${item.zh}</div>
+            <div class="detail-box">
+              <div class="grammar-note"><span class="label-tag">文法與語感解析：</span>${item.grammar}</div>
+              <div class="vocab-chips">
+                <span class="label-tag">字彙：</span>
+                ${item.vocabs.map(v => `
+                  <button type="button" class="vocab-chip" onclick="speakKorean('${v.kr.replace(/'/g, "\\'")}')">
+                    <span>🔈</span>
+                    <strong>${v.kr}</strong>
+                    <span>（${v.zh}）</span>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function clearTrainingHighlight() {
+      document.querySelectorAll(".phrase-card.training-active").forEach(el => {
+        el.classList.remove("training-active");
+      });
+    }
+
+    function highlightTrainingCard(idx) {
+      clearTrainingHighlight();
+      const card = document.getElementById(`phrase-card-${idx}`);
+      if (card) {
+        card.classList.add("training-active");
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function applyFilter() {
+      if (isListeningTraining) {
+        stopTraining(false);
+      }
+      const kw = searchInput.value.trim().toLowerCase();
+      if (!kw) {
+        renderPhrases(phraseData);
+        return;
+      }
+      const filtered = phraseData.filter(item =>
+        item.kr.toLowerCase().includes(kw) ||
+        item.roman.toLowerCase().includes(kw) ||
+        item.zh.toLowerCase().includes(kw) ||
+        item.grammar.toLowerCase().includes(kw) ||
+        item.vocabs.some(v => v.kr.toLowerCase().includes(kw) || v.zh.toLowerCase().includes(kw))
+      );
+      renderPhrases(filtered);
+    }
+
+    function toggleCompactMode() {
+      if (isListeningTraining) return;
+      isCompact = !isCompact;
+      syncDisplayMode();
+    }
+
+    function speakKorean(text, lang = "es-ES", rateOverride = null) {
+      if (!("speechSynthesis" in window)) {
+        alert("您的瀏覽器不支援語音朗讀功能，建議使用 Chrome、Edge 或 Safari。");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = lang;
+      utterance.rate = rateOverride ?? parseFloat(document.getElementById("rateSelect").value);
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function speakSingleSentence(text, idx) {
+      if (isListeningTraining) {
+        stopTraining(false);
+      }
+      if (!("speechSynthesis" in window)) {
+        alert("您的瀏覽器不支援語音朗讀功能。");
+        return;
+      }
+      clearTrainingHighlight();
+      highlightTrainingCard(idx);
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "es-ES";
+      utterance.rate = parseFloat(document.getElementById("rateSelect").value);
+      utterance.onend = () => {
+        if (!isListeningTraining) clearTrainingHighlight();
+      };
+      utterance.onerror = () => clearTrainingHighlight();
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function startListeningTraining() {
+      if (!("speechSynthesis" in window)) {
+        alert("您的瀏覽器不支援語音朗讀功能，建議使用 Chrome、Edge 或 Safari。");
+        return;
+      }
+      if (!currentList.length) {
+        alert("目前沒有可進行聽力訓練的短句。");
+        return;
+      }
+      clearTimeout(trainingTimer);
+      window.speechSynthesis.cancel();
+      isListeningTraining = true;
+      syncDisplayMode();
+
+      const steps = [];
+      currentList.forEach((item, listIdx) => {
+        steps.push({ listIdx, text: item.speechKr, lang: "es-ES", label: `第 ${listIdx + 1}/${currentList.length} 句｜西班牙文 (1/2)` });
+        steps.push({ listIdx, text: item.speechKr, lang: "es-ES", label: `第 ${listIdx + 1}/${currentList.length} 句｜西班牙文 (2/2)` });
+        steps.push({ listIdx, text: item.zh, lang: "zh-TW", label: `第 ${listIdx + 1}/${currentList.length} 句｜中文翻譯` });
+        steps.push({ listIdx, text: item.speechKr, lang: "es-ES", label: `第 ${listIdx + 1}/${currentList.length} 句｜再聽西班牙文 (1/2)` });
+        steps.push({ listIdx, text: item.speechKr, lang: "es-ES", label: `第 ${listIdx + 1}/${currentList.length} 句｜再聽西班牙文 (2/2)` });
+      });
+
+      let stepIndex = 0;
+      function runStep() {
+        if (!isListeningTraining) return;
+        if (stepIndex >= steps.length) {
+          stopTraining(true);
+          trainingStatus.textContent = "全篇短句聽力訓練已完成！";
+          return;
+        }
+        const step = steps[stepIndex];
+        highlightTrainingCard(step.listIdx);
+        trainingStatus.textContent = `🎧 聽力訓練中：${step.label}`;
+        const utterance = new SpeechSynthesisUtterance(step.text);
+        utterance.lang = step.lang;
+        utterance.rate = step.lang === "es-ES" ? parseFloat(document.getElementById("rateSelect").value) : 1.0;
+        utterance.onend = () => {
+          if (!isListeningTraining) return;
+          stepIndex++;
+          const nextStep = steps[stepIndex];
+          const pauseMs = nextStep && nextStep.listIdx !== step.listIdx ? 550 : 280;
+          trainingTimer = setTimeout(runStep, pauseMs);
+        };
+        utterance.onerror = () => {
+          if (!isListeningTraining) return;
+          stepIndex++;
+          trainingTimer = setTimeout(runStep, 280);
+        };
+        window.speechSynthesis.speak(utterance);
+      }
+      runStep();
+    }
+
+    function stopTraining(keepListeningView = false) {
+      isListeningTraining = false;
+      clearTimeout(trainingTimer);
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      clearTrainingHighlight();
+      if (!keepListeningView) {
+        syncDisplayMode();
+      }
+      trainingStatus.textContent = "已停止聽力訓練。";
+    }
+
+    renderPhrases(phraseData);
+    syncDisplayMode();
+  </script>
+</body>
+</html>
