@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>西班牙文學習目錄｜Language Hub</title>
-  <link rel="stylesheet" href="../../style.css" />
   <style>
     :root {
       --primary: #2563eb;
@@ -33,12 +32,13 @@
     .breadcrumb {
       font-size: 0.9rem;
       color: var(--text-muted);
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
 
     .breadcrumb a {
       color: var(--primary);
       text-decoration: none;
+      font-weight: 600;
     }
 
     .breadcrumb a:hover { text-decoration: underline; }
@@ -144,12 +144,22 @@
       color: var(--primary);
       flex-shrink: 0;
     }
+
+    .path-hint {
+      margin-top: 20px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      font-size: 0.86rem;
+      color: #1e3a8a;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="breadcrumb">
-      <a href="../index.html">語言學習目錄</a> &gt; 西班牙文 (Spanish)
+      <a id="breadcrumbLangHome" href="../index.html">語言學習目錄</a> &gt; 西班牙文 (Spanish)
     </div>
 
     <header>
@@ -167,7 +177,7 @@
           <div class="hub-card is-placeholder">
             <div>
               <h3 class="hub-title">文法筆記（尚未新增檔案）</h3>
-              <div class="hub-meta">預計路徑：g/</div>
+              <div class="hub-meta">預計路徑：spanish/g/</div>
             </div>
           </div>
         </div>
@@ -179,7 +189,7 @@
           <span class="section-dir">p/</span>
         </div>
         <div class="grid">
-          <a href="p/p1.html" class="hub-card">
+          <a id="linkP1" href="p/p1.html" class="hub-card">
             <h3 class="hub-title">西班牙文日常與職場短句</h3>
             <span class="hub-arrow">→</span>
           </a>
@@ -195,7 +205,7 @@
           <div class="hub-card is-placeholder">
             <div>
               <h3 class="hub-title">情境會話（尚未新增檔案）</h3>
-              <div class="hub-meta">預計路徑：c/</div>
+              <div class="hub-meta">預計路徑：spanish/c/</div>
             </div>
           </div>
         </div>
@@ -207,13 +217,51 @@
           <span class="section-dir">s/</span>
         </div>
         <div class="grid">
-          <a href="s/4-de-diciembre.html" class="hub-card">
+          <a id="linkS4Dec" href="s/4-de-diciembre.html" class="hub-card">
             <h3 class="hub-title">4 de diciembre</h3>
             <span class="hub-arrow">→</span>
           </a>
         </div>
       </section>
+
+      <div id="debugPathInfo" class="path-hint"></div>
     </main>
   </div>
+
+  <script>
+    (function () {
+      const pathname = window.location.pathname;
+      const isInSpanishSubdir = /\/spanish\/(index\.html)?$/i.test(pathname);
+      const isAtLanguagesRoot = /\/languages\/(index\.html)?$/i.test(pathname);
+
+      let langHomeHref = "../index.html";
+      let p1Href = "p/p1.html";
+      let s4Href = "s/4-de-diciembre.html";
+
+      if (isAtLanguagesRoot) {
+        langHomeHref = "index.html";
+        p1Href = "spanish/p/p1.html";
+        s4Href = "spanish/s/4-de-diciembre.html";
+      } else if (isInSpanishSubdir) {
+        langHomeHref = "../index.html";
+        p1Href = "p/p1.html";
+        s4Href = "s/4-de-diciembre.html";
+      }
+
+      const breadcrumbLink = document.getElementById("breadcrumbLangHome");
+      const linkP1 = document.getElementById("linkP1");
+      const linkS4 = document.getElementById("linkS4Dec");
+      const infoBox = document.getElementById("debugPathInfo");
+
+      if (breadcrumbLink) breadcrumbLink.href = langHomeHref;
+      if (linkP1) linkP1.href = p1Href;
+      if (linkS4) linkS4.href = s4Href;
+
+      if (infoBox) {
+        infoBox.innerHTML =
+          `目前路徑：<code>${pathname}</code> ｜ 語言學習目錄連結：<code>${langHomeHref}</code> ｜ 短句：<code>${p1Href}</code> ｜ 短文：<code>${s4Href}</code>`;
+      }
+    })();
+  </script>
 </body>
 </html>
