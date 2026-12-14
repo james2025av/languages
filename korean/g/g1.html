@@ -17,13 +17,11 @@
       --ok: #34d399;
       --chip-bg: #1f2937;
     }
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
-
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Noto Sans KR", sans-serif;
       background: var(--bg);
@@ -31,27 +29,22 @@
       line-height: 1.7;
       padding: 20px 16px 64px;
     }
-
     .container {
       max-width: 860px;
       margin: 0 auto;
     }
-
     .breadcrumb {
       font-size: 0.85rem;
       color: var(--muted);
       margin-bottom: 14px;
     }
-
     .breadcrumb a {
       color: #93c5fd;
       text-decoration: none;
     }
-
     .breadcrumb a:hover {
       text-decoration: underline;
     }
-
     .hero {
       background: linear-gradient(135deg, #1d3557 0%, #1d4ed8 100%);
       border: 1px solid rgba(147, 197, 253, 0.25);
@@ -59,19 +52,16 @@
       padding: 22px 24px;
       margin-bottom: 16px;
     }
-
     .hero h1 {
       font-size: 1.55rem;
       font-weight: 800;
       color: #ffffff;
       margin-bottom: 6px;
     }
-
     .hero p {
       font-size: 0.95rem;
       color: #dbeafe;
     }
-
     .control-bar {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -84,12 +74,10 @@
       flex-wrap: wrap;
       gap: 10px;
     }
-
     .control-tip {
       font-size: 0.88rem;
       color: #d1d5db;
     }
-
     .rate-box {
       display: flex;
       align-items: center;
@@ -97,7 +85,6 @@
       font-size: 0.86rem;
       color: var(--muted);
     }
-
     .rate-select {
       background: var(--surface-2);
       color: var(--text);
@@ -107,14 +94,12 @@
       font-size: 0.86rem;
       cursor: pointer;
     }
-
     .filter-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 18px;
     }
-
     .tab-btn {
       background: var(--surface);
       color: var(--text);
@@ -126,18 +111,15 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
-
     .tab-btn:hover {
       border-color: var(--accent);
     }
-
     .tab-btn.active {
       background: var(--accent);
       color: #14161b;
       border-color: var(--accent);
       font-weight: 700;
     }
-
     .grammar-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -145,7 +127,6 @@
       padding: 20px;
       margin-bottom: 14px;
     }
-
     .grammar-header {
       display: flex;
       align-items: baseline;
@@ -154,13 +135,11 @@
       flex-wrap: wrap;
       margin-bottom: 8px;
     }
-
     .grammar-title {
       font-size: 1.15rem;
       font-weight: 800;
       color: var(--accent);
     }
-
     .grammar-cat {
       font-size: 0.78rem;
       color: var(--muted);
@@ -169,13 +148,11 @@
       padding: 2px 10px;
       border-radius: 999px;
     }
-
     .grammar-desc {
       font-size: 0.94rem;
       color: #e5e7eb;
       margin-bottom: 10px;
     }
-
     .grammar-rule {
       font-size: 0.88rem;
       color: var(--ok);
@@ -185,7 +162,6 @@
       border-radius: 6px;
       margin-bottom: 14px;
     }
-
     .example-box {
       background: var(--surface-2);
       border: 1px solid #353b4a;
@@ -193,26 +169,23 @@
       padding: 12px 14px;
       margin-bottom: 12px;
       transition: border-color 0.15s ease, background-color 0.15s ease;
+      cursor: pointer;
     }
-
     .example-box.playing {
       border-color: var(--accent);
       background: var(--accent-soft);
     }
-
     .example-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
     }
-
     .example-kr {
       font-size: 1.06rem;
       font-weight: 700;
       color: #ffffff;
     }
-
     .speak-btn {
       flex-shrink: 0;
       background: transparent;
@@ -224,25 +197,21 @@
       font-weight: 600;
       cursor: pointer;
     }
-
     .example-rom {
       font-size: 0.84rem;
       color: var(--ok);
       margin-top: 4px;
     }
-
     .example-zh {
       font-size: 0.92rem;
       color: #d1d5db;
       margin-top: 2px;
     }
-
     .chips-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
-
     .word-chip {
       background: var(--chip-bg);
       color: #f3f4f6;
@@ -256,17 +225,14 @@
       gap: 6px;
       transition: all 0.15s ease;
     }
-
     .word-chip:hover {
       border-color: var(--accent);
     }
-
     .word-chip.playing {
       border-color: var(--accent);
       background: var(--accent-soft);
       color: var(--accent);
     }
-
     .empty-state {
       text-align: center;
       padding: 32px 16px;
@@ -280,16 +246,12 @@
 <body>
   <div class="container">
     <nav class="breadcrumb" aria-label="麵包屑導覽">
-      <a href="../index.html">主頁</a> &gt;
-      <a href="./">韓語 (Korean)</a> &gt;
-      <span>文法 (G)</span>
+      <a href="../index.html">主頁</a> &gt; <a href="./">韓語 (Korean)</a> &gt; <span>文法 (G)</span>
     </nav>
-
     <header class="hero">
       <h1>📘 韓語重點文法總整理（G1）</h1>
       <p>包含文化語境、多形態接續判別規則、例句朗讀與單字點選發音</p>
     </header>
-
     <div class="control-bar">
       <div class="control-tip">點擊 <strong>🔊 聽例句</strong> 或 <strong>🔈 單字晶片</strong> 即可聆聽韓語發音</div>
       <label class="rate-box">
@@ -300,11 +262,9 @@
         </select>
       </label>
     </div>
-
     <div id="filterTabs" class="filter-tabs" role="tablist" aria-label="文法分類篩選"></div>
     <main id="grammarList"></main>
   </div>
-
   <script>
     const CATEGORIES = [
       { id: "all", label: "全部文法" },
@@ -394,6 +354,21 @@
         ]
       },
       {
+        catId: "5",
+        catLabel: "5. 連接詞尾（因果／轉折）",
+        title: "先後順序比較：-ㄴ/은 후에 與 -고 나서",
+        desc: "兩者都表示「……之後」。「-ㄴ/은 후에」偏重客觀時間先後，前後句主語可同可不同，也可接在名詞後（名詞 + 후에）；「-고 나서」強調前一動作完成後接著／才進行下一個動作，通常前後句主語相同。",
+        rule: "接續規則：-ㄴ/은 후에 有收音接 -은 후에，無收音或 ㄹ 收音脫落後接 -ㄴ 후에（名詞直接加 후에）；-고 나서 直接加在動詞詞幹後，不受收音與母音影響。",
+        exampleKr: "수업이 끝난 후에 같이 밥을 먹어요. 손을 씻고 나서 드세요.",
+        exampleRom: "Sueobi kkeunnan hue gachi babeul meogeoyo. Soneul ssitgo naseo deuseyo.",
+        exampleZh: "下課後一起吃飯。洗完手後再吃／喝吧。",
+        chips: [
+          { kr: "끝나다", zh: "結束" },
+          { kr: "후에", zh: "之後" },
+          { kr: "씻고 나서", zh: "洗完之後" }
+        ]
+      },
+      {
         catId: "6",
         catLabel: "6. 終結語尾與語氣",
         title: "感嘆/確認 -네요 與 委婉詢問 -(으)ㄹ까요?",
@@ -444,17 +419,14 @@
       if (!text || !("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
       clearPlayingState();
-
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = "ko-KR";
       utterance.rate = speechRate;
-
       const voices = window.speechSynthesis.getVoices();
       const koVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("ko"));
       if (koVoice) {
         utterance.voice = koVoice;
       }
-
       if (targetEl) {
         targetEl.classList.add("playing");
       }
@@ -466,7 +438,6 @@
     function renderTabs() {
       const tabsEl = document.getElementById("filterTabs");
       tabsEl.innerHTML = "";
-
       CATEGORIES.forEach((cat) => {
         const btn = document.createElement("button");
         btn.type = "button";
@@ -486,24 +457,17 @@
       const filtered = activeCategory === "all"
         ? GRAMMAR_ITEMS
         : GRAMMAR_ITEMS.filter((item) => item.catId === activeCategory);
-
       if (!filtered.length) {
         listEl.innerHTML = `<div class="empty-state">此分類目前沒有文法項目。</div>`;
         return;
       }
-
       listEl.innerHTML = "";
       filtered.forEach((item) => {
         const card = document.createElement("article");
         card.className = "grammar-card";
-
         const chipsHtml = (item.chips || [])
-          .map(
-            (c) =>
-              `<button type="button" class="word-chip" data-speak="${c.kr}">🔈 <strong>${c.kr}</strong><span>${c.zh}</span></button>`
-          )
+          .map((c) => `<button type="button" class="word-chip" data-speak="${c.kr}">🔈 <strong>${c.kr}</strong><span>${c.zh}</span></button>`)
           .join("");
-
         card.innerHTML = `
           <div class="grammar-header">
             <h2 class="grammar-title">${item.title}</h2>
@@ -521,7 +485,6 @@
           </div>
           <div class="chips-row">${chipsHtml}</div>
         `;
-
         const exampleBox = card.querySelector(".example-box");
         const speakBtn = card.querySelector(".speak-btn");
         if (exampleBox && speakBtn) {
@@ -533,13 +496,11 @@
             speakKorean(item.exampleKr, exampleBox);
           });
         }
-
         card.querySelectorAll(".word-chip").forEach((chipEl) => {
           chipEl.addEventListener("click", () => {
             speakKorean(chipEl.dataset.speak, chipEl);
           });
         });
-
         listEl.appendChild(card);
       });
     }
