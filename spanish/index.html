@@ -7,157 +7,117 @@
   <link rel="stylesheet" href="../../style.css" />
   <style>
     :root {
-      --bg: #121418;
-      --surface: #1a1d24;
-      --surface-2: #222732;
-      --border: #2e3442;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --primary-light: #eff6ff;
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Noto Sans KR", "Noto Sans JP", sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      padding: 32px 16px 64px;
+      margin: 0;
+      padding: 24px 16px 60px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.7;
     }
 
-    .container { max-width: 900px; margin: 0 auto; }
+    .container { max-width: 960px; margin: 0 auto; }
 
-    .back-link {
-      display: inline-block;
-      margin-bottom: 14px;
+    .breadcrumb {
       font-size: 0.9rem;
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    .back-link:hover { text-decoration: underline; }
-
-    header {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px;
-      margin-bottom: 24px;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 3px 10px;
-      border-radius: 999px;
+      color: var(--text-muted);
       margin-bottom: 10px;
     }
 
-    header h1 { font-size: 1.8rem; font-weight: 800; margin-bottom: 6px; }
-    header p { color: var(--muted); font-size: 0.96rem; }
-
-    .section-block { margin-bottom: 28px; }
-
-    .section-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
+    .breadcrumb a {
+      color: var(--primary);
+      text-decoration: none;
     }
 
-    .section-title { font-size: 1.15rem; font-weight: 700; color: var(--text); }
-    .section-note { font-size: 0.85rem; color: var(--muted); }
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      padding: 24px 28px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 20px rgba(30, 58, 138, 0.16);
+    }
+
+    header h1 { margin: 0 0 6px; font-size: 1.75rem; }
+    header p { margin: 0; color: #dbeafe; font-size: 0.95rem; }
 
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px;
+      gap: 14px;
     }
 
     .hub-card {
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 20px 22px;
-      border-radius: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 18px 20px;
       text-decoration: none;
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      color: var(--text-main);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
 
     .hub-card:hover {
       transform: translateY(-2px);
-      border-color: var(--accent);
-      background: var(--surface-2);
+      border-color: var(--primary);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.12);
     }
 
-    .card-tag {
-      display: inline-block;
-      font-size: 0.75rem;
+    .hub-title {
+      font-size: 1.08rem;
       font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 6px;
+      color: var(--text-main);
+      margin: 0;
     }
 
-    .hub-title { font-size: 1.12rem; font-weight: 700; margin-bottom: 4px; }
-    .hub-desc { font-size: 0.9rem; color: var(--muted); }
-    .hub-link { font-size: 0.9rem; font-weight: 700; color: var(--accent); }
+    .hub-arrow {
+      font-weight: 700;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <a href="../index.html" class="back-link">← 返回語言學習目錄（languages/index.html）</a>
+    <div class="breadcrumb">
+      <a href="../index.html">語言學習目錄</a> &gt; 西班牙文 (Spanish)
+    </div>
 
     <header>
-      <div class="badge">LANGUAGE HUB · SPANISH</div>
       <h1>🇪🇸 西班牙文學習目錄</h1>
-      <p>依短句與閱讀短文分類進入學習頁面，支援語音朗讀與逐句解析。</p>
+      <p>選擇要進入的西班牙文學習單元</p>
     </header>
 
-    <main>
-      <section class="section-block">
-        <div class="section-header">
-          <h2 class="section-title">💬 短句練習（Phrases）</h2>
-          <span class="section-note">p/</span>
-        </div>
-        <div class="grid">
-          <a href="p/p1.html" class="hub-card">
-            <div>
-              <span class="card-tag">P1 · 234 句</span>
-              <div class="hub-title">日常與職場短句</div>
-              <div class="hub-desc">去重高頻口語與商務短句，含聽力訓練循環跟讀、文法解析與字彙發音（p/p1.html）</div>
-            </div>
-            <div class="hub-link">進入短句練習 →</div>
-          </a>
-        </div>
-      </section>
+    <main class="grid">
+      <a href="p/p1.html" class="hub-card">
+        <h2 class="hub-title">西班牙文日常與職場短句</h2>
+        <span class="hub-arrow">→</span>
+      </a>
 
-      <section class="section-block">
-        <div class="section-header">
-          <h2 class="section-title">📖 短文與閱讀（Stories）</h2>
-          <span class="section-note">s/</span>
-        </div>
-        <div class="grid">
-          <a href="s/4-de-diciembre.html" class="hub-card">
-            <div>
-              <span class="card-tag">S · 閱讀短文</span>
-              <div class="hub-title">4 de diciembre</div>
-              <div class="hub-desc">西班牙文短文閱讀與詞句理解練習（s/4-de-diciembre.html）</div>
-            </div>
-            <div class="hub-link">進入短文閱讀 →</div>
-          </a>
-        </div>
-      </section>
+      <a href="s/4-de-diciembre.html" class="hub-card">
+        <h2 class="hub-title">4 de diciembre</h2>
+        <span class="hub-arrow">→</span>
+      </a>
     </main>
   </div>
 </body>
