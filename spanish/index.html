@@ -144,16 +144,6 @@
       color: var(--primary);
       flex-shrink: 0;
     }
-
-    .path-hint {
-      margin-top: 20px;
-      padding: 12px 16px;
-      border-radius: 10px;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      font-size: 0.86rem;
-      color: #1e3a8a;
-    }
   </style>
 </head>
 <body>
@@ -223,8 +213,6 @@
           </a>
         </div>
       </section>
-
-      <div id="debugPathInfo" class="path-hint"></div>
     </main>
   </div>
 
@@ -251,16 +239,10 @@
       const breadcrumbLink = document.getElementById("breadcrumbLangHome");
       const linkP1 = document.getElementById("linkP1");
       const linkS4 = document.getElementById("linkS4Dec");
-      const infoBox = document.getElementById("debugPathInfo");
 
       if (breadcrumbLink) breadcrumbLink.href = langHomeHref;
       if (linkP1) linkP1.href = p1Href;
       if (linkS4) linkS4.href = s4Href;
-
-      if (infoBox) {
-        infoBox.innerHTML =
-          `目前路徑：<code>${pathname}</code> ｜ 語言學習目錄連結：<code>${langHomeHref}</code> ｜ 短句：<code>${p1Href}</code> ｜ 短文：<code>${s4Href}</code>`;
-      }
     })();
   </script>
 </body>
