@@ -48,12 +48,42 @@
       color: #ffffff;
       padding: 24px 28px;
       border-radius: 16px;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
       box-shadow: 0 8px 20px rgba(30, 58, 138, 0.16);
     }
 
     header h1 { margin: 0 0 6px; font-size: 1.75rem; }
     header p { margin: 0; color: #dbeafe; font-size: 0.95rem; }
+
+    .section-block {
+      margin-bottom: 24px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .section-dir {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
 
     .grid {
       display: grid;
@@ -83,11 +113,30 @@
       box-shadow: 0 6px 16px rgba(37, 99, 235, 0.12);
     }
 
+    .hub-card.is-placeholder {
+      opacity: 0.72;
+      border-style: dashed;
+      border-left-style: solid;
+      cursor: default;
+    }
+
+    .hub-card.is-placeholder:hover {
+      transform: none;
+      border-color: var(--border);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
     .hub-title {
       font-size: 1.08rem;
       font-weight: 700;
       color: var(--text-main);
       margin: 0;
+    }
+
+    .hub-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 2px;
     }
 
     .hub-arrow {
@@ -105,19 +154,65 @@
 
     <header>
       <h1>🇪🇸 西班牙文學習目錄</h1>
-      <p>選擇要進入的西班牙文學習單元</p>
+      <p>文法（G）、短句（P）、會話（C）與短文（S）四大單元總覽</p>
     </header>
 
-    <main class="grid">
-      <a href="p/p1.html" class="hub-card">
-        <h2 class="hub-title">西班牙文日常與職場短句</h2>
-        <span class="hub-arrow">→</span>
-      </a>
+    <main>
+      <section class="section-block">
+        <div class="section-heading">
+          <h2 class="section-title">文法（Grammar）</h2>
+          <span class="section-dir">g/</span>
+        </div>
+        <div class="grid">
+          <div class="hub-card is-placeholder">
+            <div>
+              <h3 class="hub-title">文法筆記（尚未新增檔案）</h3>
+              <div class="hub-meta">預計路徑：g/</div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <a href="s/4-de-diciembre.html" class="hub-card">
-        <h2 class="hub-title">4 de diciembre</h2>
-        <span class="hub-arrow">→</span>
-      </a>
+      <section class="section-block">
+        <div class="section-heading">
+          <h2 class="section-title">短句（Phrases）</h2>
+          <span class="section-dir">p/</span>
+        </div>
+        <div class="grid">
+          <a href="p/p1.html" class="hub-card">
+            <h3 class="hub-title">西班牙文日常與職場短句</h3>
+            <span class="hub-arrow">→</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <h2 class="section-title">會話（Conversations）</h2>
+          <span class="section-dir">c/</span>
+        </div>
+        <div class="grid">
+          <div class="hub-card is-placeholder">
+            <div>
+              <h3 class="hub-title">情境會話（尚未新增檔案）</h3>
+              <div class="hub-meta">預計路徑：c/</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <h2 class="section-title">短文（Stories）</h2>
+          <span class="section-dir">s/</span>
+        </div>
+        <div class="grid">
+          <a href="s/4-de-diciembre.html" class="hub-card">
+            <h3 class="hub-title">4 de diciembre</h3>
+            <span class="hub-arrow">→</span>
+          </a>
+        </div>
+      </section>
     </main>
   </div>
 </body>
