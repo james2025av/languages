@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Language Hub｜多語系學習主頁</title>
+  <title>西班牙文學習目錄｜Language Hub</title>
   <style>
     :root {
       --bg: #121418;
@@ -27,6 +27,16 @@
     }
 
     .container { max-width: 900px; margin: 0 auto; }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .back-link:hover { text-decoration: underline; }
 
     header {
       background: var(--surface);
@@ -77,34 +87,28 @@
       background: var(--surface-2);
     }
 
-    .hub-title { font-size: 1.15rem; font-weight: 700; }
+    .hub-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; }
     .hub-desc { font-size: 0.9rem; color: var(--muted); }
     .hub-link { font-size: 0.9rem; font-weight: 700; color: var(--accent); }
   </style>
 </head>
 <body>
   <div class="container">
+    <a href="../index.html" class="back-link">← 返回多語系主頁</a>
+
     <header>
-      <div class="badge">LANGUAGE HUB · HOME</div>
-      <h1>🌐 多語系學習主頁</h1>
-      <p>選擇要進入的語言學習目錄（韓語、西班牙文）。</p>
+      <div class="badge">LANGUAGE HUB · SPANISH</div>
+      <h1>🇪🇸 西班牙文學習目錄</h1>
+      <p>選擇要進入的西班牙文學習單元（日常與職場短句、聽力訓練與文法解析）。</p>
     </header>
 
     <main class="grid">
-      <a href="korean/index.html" class="hub-card">
+      <a href="p/p1.html" class="hub-card">
         <div>
-          <div class="hub-title">🇰🇷 韓語學習目錄</div>
-          <div class="hub-desc">短句、會話、文法與聽力練習（korean/index.html）</div>
+          <div class="hub-title">💬 日常與職場短句 (P1)</div>
+          <div class="hub-desc">234 組不重複高頻口語與商務短句，支援聽力訓練循環跟讀與字彙發音（p/p1.html）</div>
         </div>
-        <div class="hub-link">進入韓語目錄 →</div>
-      </a>
-
-      <a href="spanish/index.html" class="hub-card">
-        <div>
-          <div class="hub-title">🇪🇸 西班牙文學習目錄</div>
-          <div class="hub-desc">雙語歌詞、單字與文法筆記（spanish/index.html）</div>
-        </div>
-        <div class="hub-link">進入西班牙文目錄 →</div>
+        <div class="hub-link">進入短句練習 →</div>
       </a>
     </main>
   </div>
