@@ -62,6 +62,19 @@
     header h1 { font-size: 1.8rem; font-weight: 800; margin-bottom: 6px; }
     header p { color: var(--muted); font-size: 0.96rem; }
 
+    .section-block { margin-bottom: 28px; }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-title { font-size: 1.15rem; font-weight: 700; color: var(--text); }
+    .section-note { font-size: 0.85rem; color: var(--muted); }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -88,7 +101,15 @@
       background: var(--surface-2);
     }
 
-    .hub-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; }
+    .card-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .hub-title { font-size: 1.12rem; font-weight: 700; margin-bottom: 4px; }
     .hub-desc { font-size: 0.9rem; color: var(--muted); }
     .hub-link { font-size: 0.9rem; font-weight: 700; color: var(--accent); }
   </style>
@@ -100,17 +121,43 @@
     <header>
       <div class="badge">LANGUAGE HUB · SPANISH</div>
       <h1>🇪🇸 西班牙文學習目錄</h1>
-      <p>選擇要進入的西班牙文學習單元（日常與職場短句、聽力訓練與文法解析）。</p>
+      <p>依短句與閱讀短文分類進入學習頁面，支援語音朗讀與逐句解析。</p>
     </header>
 
-    <main class="grid">
-      <a href="p/p1.html" class="hub-card">
-        <div>
-          <div class="hub-title">💬 日常與職場短句 (P1)</div>
-          <div class="hub-desc">234 組不重複高頻口語與商務短句，支援聽力訓練循環跟讀與字彙發音（spanish/p/p1.html）</div>
+    <main>
+      <section class="section-block">
+        <div class="section-header">
+          <h2 class="section-title">💬 短句練習（Phrases）</h2>
+          <span class="section-note">p/</span>
         </div>
-        <div class="hub-link">進入短句練習 →</div>
-      </a>
+        <div class="grid">
+          <a href="p/p1.html" class="hub-card">
+            <div>
+              <span class="card-tag">P1 · 234 句</span>
+              <div class="hub-title">日常與職場短句</div>
+              <div class="hub-desc">去重高頻口語與商務短句，含聽力訓練循環跟讀、文法解析與字彙發音（p/p1.html）</div>
+            </div>
+            <div class="hub-link">進入短句練習 →</div>
+          </a>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-header">
+          <h2 class="section-title">📖 短文與閱讀（Stories）</h2>
+          <span class="section-note">s/</span>
+        </div>
+        <div class="grid">
+          <a href="s/4-de-diciembre.html" class="hub-card">
+            <div>
+              <span class="card-tag">S · 閱讀短文</span>
+              <div class="hub-title">4 de diciembre</div>
+              <div class="hub-desc">西班牙文短文閱讀與詞句理解練習（s/4-de-diciembre.html）</div>
+            </div>
+            <div class="hub-link">進入短文閱讀 →</div>
+          </a>
+        </div>
+      </section>
     </main>
   </div>
 </body>
