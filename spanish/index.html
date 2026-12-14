@@ -29,10 +29,18 @@
 
     .container { max-width: 960px; margin: 0 auto; }
 
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
     .breadcrumb {
       font-size: 0.9rem;
       color: var(--text-muted);
-      margin-bottom: 14px;
     }
 
     .breadcrumb a {
@@ -42,6 +50,26 @@
     }
 
     .breadcrumb a:hover { text-decoration: underline; }
+
+    .top-right-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--primary);
+      color: var(--primary-dark);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .top-right-link:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
 
     header {
       background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
@@ -148,8 +176,11 @@
 </head>
 <body>
   <div class="container">
-    <div class="breadcrumb">
-      <a id="breadcrumbLangHome" href="../index.html">語言學習目錄</a> &gt; 西班牙文 (Spanish)
+    <div class="top-nav">
+      <div class="breadcrumb">
+        <a id="breadcrumbLangHome" href="../index.html">語言學習目錄</a> &gt; 西班牙文 (Spanish)
+      </div>
+      <a id="topRightLangHome" href="../index.html" class="top-right-link">語言學習目錄 →</a>
     </div>
 
     <header>
@@ -220,7 +251,7 @@
     (function () {
       const pathname = window.location.pathname;
       const isInSpanishSubdir = /\/spanish\/(index\.html)?$/i.test(pathname);
-      const isAtLanguagesRoot = /\/languages\/(index\.html)?$/i.test(pathname);
+      const isAtLanguagesRoot = /\/languages\/(index\.html)?$/i.test(pathname) && !/\/spanish\//i.test(pathname);
 
       let langHomeHref = "../index.html";
       let p1Href = "p/p1.html";
@@ -237,10 +268,12 @@
       }
 
       const breadcrumbLink = document.getElementById("breadcrumbLangHome");
+      const topRightLink = document.getElementById("topRightLangHome");
       const linkP1 = document.getElementById("linkP1");
       const linkS4 = document.getElementById("linkS4Dec");
 
       if (breadcrumbLink) breadcrumbLink.href = langHomeHref;
+      if (topRightLink) topRightLink.href = langHomeHref;
       if (linkP1) linkP1.href = p1Href;
       if (linkS4) linkS4.href = s4Href;
     })();
