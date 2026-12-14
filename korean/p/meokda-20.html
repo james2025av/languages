@@ -1,183 +1,413 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>먹다 動詞變形 20 句 | 韓語短句 (P)</title>
-  <link rel="stylesheet" href="../../style.css">
   <style>
-    .item-card {background: #ffffff; border: 1px solid #dee2e6; border-left: 5px solid #0d6efd; border-radius: 8px; padding: 14px 18px; margin-bottom: 12px; }
-    .item-top {display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .kr-phrase {font-size: 1.2rem; font-weight: bold; color: #212529; }
-    .tag {font-size: 0.82rem; background: #e7f1ff; color: #0d6efd; padding: 2px 8px; border-radius: 4px; }
-    .pron {font-size: 0.92rem; color: #d63384; margin-top: 4px; }
-    .meaning {font-size: 0.98rem; color: #343a40; margin-top: 4px; }
-    .grammar {font-size: 0.92rem; color: #198754; background: #f1f8f5; border-radius: 6px; padding: 8px 12px; margin-top: 8px; line-height: 1.5; }
-    .speak-btn {background: #0d6efd; color: #fff; border: none; border-radius: 4px; padding: 3px 9px; font-size: 0.82rem; cursor: pointer; margin-left: 6px; }
-    .speak-btn:hover { background: #0b5ed7; }
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Apple SD Gothic Neo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .breadcrumb {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .breadcrumb a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+    }
+
+    .source-link {
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .source-link a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+    }
+
+    .toolbar label {
+      font-size: 0.92rem;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    select, button {
+      font-family: inherit;
+      font-size: 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    button.speak-btn {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: #bfdbfe;
+      font-weight: 600;
+    }
+
+    button.speak-btn:hover, select:hover {
+      border-color: var(--accent);
+    }
+
+    .phrase-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .phrase-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .phrase-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tag {
+      font-size: 0.82rem;
+      background: #f3f4f6;
+      color: #374151;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .pronunciation {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .meaning {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .grammar-box {
+      background: #f9fafb;
+      border-left: 3px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.94rem;
+    }
+
+    .grammar-box p {
+      margin: 4px 0;
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="breadcrumb">
-      <a href="../../index.html">主頁</a> &gt; <a href="../index.html">韓語 (Korean)</a> &gt; 短句 (P)
-    </div>
+  <div class="container">
+    <nav class="breadcrumb">
+      <a href="../../index.html">主頁</a> &gt;
+      <a href="../index.html">韓語 (Korean)</a> &gt;
+      短句 (P)
+    </nav>
+
     <h1>먹다 動詞變形・20 句日常表達</h1>
-    <p>來源影片：<a href="http://www.youtube.com/watch?v=jeeRoOpnPhI" target="_blank">韩语学习 每日一动词【먹다 】</a></p>
-  </header>
-  <main>
-    <div class="item-card">
-      <div class="item-top"><span class="kr-phrase">01. 먹어요 <button class="speak-btn" onclick="speak('먹어요')">🔊 朗讀</button></span><span class="tag">해요體・現在</span></div>
-      <div class="pron">[머거요] / meo-geo-yo</div>
-      <div class="meaning">吃／我在吃（먹- + -어요）</div>
-      <div class="grammar"><strong>文法結構：</strong>動詞 <code>먹다</code>（吃）詞幹 <code>먹-</code> ＋ 現在式非正式禮貌語尾 <code>-어요</code><br><strong>文法說明：</strong>詞幹母音為 <code>ㅓ</code>（非陽性母音 <code>ㅏ/ㅗ</code>），因此接 <code>-어요</code>，用於日常口語的現在陳述或提問。</div>
+    <div class="source-link">
+      來源影片：<a href="https://www.youtube.com/results?search_query=%ED%95%9C%EA%B5%AD%EC%96%B4+%ED%95%99%EC%8A%B5+%EB%A7%A4%EC%9D%BC+%ED%95%9C+%EB%8F%99%EC%82%AC+%EB%A8%B9%EB%8B%A4" target="_blank" rel="noopener noreferrer">韩语学习 每日一动词【먹다 】</a>
     </div>
 
-    <div class="item-card">
-      <div class="item-top"><span class="kr-phrase">02. 드세요 <button class="speak-btn" onclick="speak('드세요')">🔊 朗讀</button></span><span class="tag">特殊敬語・드시다</span></div>
-      <div class="pron">[드세요] / deu-se-yo</div>
-      <div class="meaning">請吃／請用（敬語命令或提議）</div>
-      <div class="grammar"><strong>文法結構：</strong>敬語動詞 <code>드시다</code>（請吃／請喝）詞幹 <code>드시-</code> ＋ <code>-어요</code> 縮約為 <code>-세요</code><br><strong>文法說明：</strong><code>드시다</code>（請吃／請喝）是 <code>먹다</code>（吃）與 <code>마시다</code>（喝）的敬語，加上主體尊敬詞尾 <code>-시-</code> 與 <code>-어요</code> 合併成 <code>드세요</code>，用來敬稱長輩或請對方用餐、喝東西。</div>
+    <div class="toolbar">
+      <label>
+        語速：
+        <select id="rateSelect">
+          <option value="0.7">0.7x（慢速）</option>
+          <option value="0.85" selected>0.85x（學習）</option>
+          <option value="1.0">1.0x（正常）</option>
+        </select>
+      </label>
+      <span style="font-size: 0.88rem; color: var(--muted);">點擊每句的「朗讀」可聆聽韓語發音</span>
     </div>
 
-    <div class="item-card">
-      <div class="item-top"><span class="kr-phrase">03. 먹습니다 <button class="speak-btn" onclick="speak('먹습니다')">🔊 朗讀</button></span><span class="tag">합니다體・正式現在</span></div>
-      <div class="pron">[먹씀니다] / meok-sseum-ni-da</div>
-      <div class="meaning">吃（正式場合陳述）</div>
-      <div class="grammar"><strong>文法結構：</strong>動詞 <code>먹다</code>（吃）詞幹 <code>먹-</code> ＋ 正式敬語現在式語尾 <code>-습니다</code><br><strong>文法說明：</strong>詞幹 <code>먹-</code> 以子音收尾（有 받침），故接 <code>-습니다</code>（無收音則接 <code>-ㅂ니다</code>），常見於新聞、簡報或正式場合。</div>
-    </div>
+    <div id="phraseList"></div>
+  </div>
 
-    <div class="item-card">
-      <div class="item-top"><span class="kr-phrase">04. 먹었어요 <button class="speak-btn" onclick="speak('먹었어요')">🔊 朗讀</button></span><span class="tag">해요體・過去</span></div>
-      <div class="pron">[머거써요] / meo-geo-sseo-yo</div>
-      <div class="meaning">吃了（먹- + -었- + -어요）</div>
-      <div class="grammar"><strong>文法結構：</strong>動詞 <code>먹다</code>（吃）詞幹 <code>먹-</code> ＋ 過去式詞尾 <code>-었-</code> ＋ <code>-어요</code><br><strong>文法說明：</strong>因詞幹母音為 <code>ㅓ</code>，過去式用 <code>-었-</code>（陽性母音 <code>ㅏ/ㅗ</code> 用 <code>-았-</code>），再接 <code>-어요</code> 表示過去已發生的動作。</div>
-    </div>
-
-    <div class="item-card">
-      <div class="item-top"><span class="kr-phrase">05. 먹을 거예요 <button class="speak-btn" onclick="speak('먹을 거예요')">🔊 朗讀</button></span><span class="tag">將來・打算</span></div>
-      <div class="pron">[머글 꺼예요] / meo-geul kkeo-ye-yo</div>
-      <div class="meaning">要吃／打算吃</div>
-      <div class="grammar"><strong>文法結構：</strong>動詞 <code>먹다</code>（吃）詞幹 <code>먹-</code> ＋ 未來定語詞尾 <code>-을</code> ＋ <code>것</code> ＋ <code>이에요</code>（是）縮約為 <code>거예요</code><br><strong>文法說明：</strong><code>-(으)ㄹ 거예요</code> 用於表達未來的推測、計畫或打算；<code>먹-</code> 有收音，因此接 <code>-을</code>。</div>
-    </div>
-
-    <div class="item-card">
-      <div class="item-top"><span class="kr-phrase">06. 먹을게요 <button class="speak-btn" onclick="speak('먹을게요')">🔊 朗讀</button></span><span class="tag">將來・意志/承諾</span></div>
-      <div class="pron">[머글께요] / meo-geul-kke-yo</div>
-      <div class="meaning">我會吃的</div>
-      <div class="grammar"><strong>文法結構：</strong>動詞 <code>먹다</code>（吃）詞幹 <code>먹-</code> ＋ 承諾／意志語尾 <code>-을게요</code><br><strong>文法說明：</strong><code>-(으)ㄹ게요</code> 多用於第一人稱，向聽者表達當下決定的行動、承諾或配合對方的意願（有收音接 <code>-을게요</code>）。</div>
-    </div>
-
-    <div class="item-card">
-      <div class="item-top"><span class="kr-phrase">07. 안 먹어요 <button class="speak-btn" onclick="speak('안 먹어요')">🔊 朗讀</button></span><span class="tag">否定・안</span></div>
-      <div class="pron">[안 머거요] / an meo-geo-yo</div>
-      <div class="meaning">不吃</div>
-      <div class="grammar"><strong>文法結構：</strong>否定副詞 <code>안</code> ＋ 動詞 <code>먹다</code>（吃）變化 <code>먹어요</code><br><strong>文法說明：</strong><code>안</code> 放在一般動詞前表示單純否定或主觀不做的意願，意思等同於 <code>먹지 않아요</code>。</div>
-    </div>
-
-    <div class="item-card">
-      <div class="item-top"><span class="kr-phrase">08. 못 먹어요 <button class="speak-btn" onclick="speak('못 먹어요')">🔊 朗讀</button></span><span class="tag">能力/狀況否定・못</span></div>
-      <div class="pron">[몬 머거요] / mon meo-geo-yo</div>
-      <div class="meaning">不能吃／吃不了</div>
-      <div class="grammar"><strong>文法結構：</strong>能力／狀況否定副詞 <code>못</code> ＋ 動詞 <code>먹다</code>（吃）變化 <code>먹어요</code><br><strong>文法說明：</strong><code>못</code> 放在動詞前，表示因能力不足、身體狀況或外部條件限制而「無法／不能」做某事（等同 <code>먹지 못해요</code>）。</div>
-    </div>
-
-    <div class="item-card">
-      <div class="item-top"><span class="kr-phrase">09. 먹지 마세요 <button class="speak-btn" onclick="speak('먹지 마세요')">🔊 朗讀</button></span><span class="tag">禁止・-지 마세요</span></div>
-      <div class="pron">[먹찌 마세요] / meok-jji ma-se-yo</div>
-      <div class="meaning">別吃／不要吃</div>
-      <div class="grammar"><strong>文法結構：</strong>動詞 <code>먹다</code>（吃）詞幹 <code>먹-</code> ＋ 禁止／勸阻語尾 <code>-지 마세요</code>（由 <code>말다</code>［不要／停止］敬語變化而來）<br><strong>文法說明：</strong><code>-지 말다</code> 加上敬語形式變成 <code>-지 마세요</code>，用於禮貌地勸阻或禁止對方做某個動作。</div>
-    </div>
-
-    <div class="item-card">
-      <div class="item-top"><span class="kr-phrase">10. 먹고 싶어요 <button class="speak-btn" onclick="speak('먹고 싶어요')">🔊 朗讀</button></span><span class="tag">願望・-고 싶어요</span></div>
-      <div class="pron">[먹꼬 시퍼요] / meok-kko si-peo-yo</div>
-      <div class="meaning">想吃</div>
-      <div class="grammar"><strong>文法結構：</strong>動詞 <code>먹다</code>（吃）詞幹 <code>먹-</code> ＋ 願望輔助形容詞 <code>싶다</code>（想要）形式 <code>-고 싶다</code> ＋ <code>-어요</code><br><strong>文法說明：</strong><code>-고 싶다</code> 接在動詞詞幹後表示「想要做某事」，陳述句通常用於第一人稱，問句則常搭配 <code>-고 싶어요?</code> 問對方。</div>
-    </div>
-
-    <div class="item-card">
-      <div class="item-top"><span class="kr-phrase">11. 먹을까요? <button class="speak-btn" onclick="speak('먹을까요?')">🔊 朗讀</button></span><span class="tag">疑問・提議</span></div>
-      <div class="pron">[머글까요?] / meo-geul-kka-yo?</div>
-      <div class="meaning">要吃嗎？（提議）</div>
-      <div class="grammar"><strong>文法結構：</strong>動詞 <code>먹다</code>（吃）詞幹 <code>먹-</code> ＋ 提議／徵詢疑問語尾 <code>-을까요?</code><br><strong>文法說明：</strong><code>-(으)ㄹ까요?</code> 用來向對方提議一起做某事或徵詢意見（有收音接 <code>-을까요?</code>），語氣較柔和客氣。</div>
-    </div>
-
-    <div class="item-card">
-      <div class="item-top"><span class="kr-phrase">12. 먹을래요? <button class="speak-btn" onclick="speak('먹을래요?')">🔊 朗讀</button></span><span class="tag">疑問・意願/口語</span></div>
-      <div class="pron">[머글래요?] / meo-geul-lae-yo?</div>
-      <div class="meaning">想吃嗎？（問意願）</div>
-      <div class="grammar"><strong>文法結構：</strong>動詞 <code>먹다</code>（吃）詞幹 <code>먹-</code> ＋ 意願／口語疑問語尾 <code>-을래요?</code><br><strong>文法說明：</strong><code>-(으)ㄹ래요?</code> 偏向日常口語，常用於熟人或朋友之間詢問對方的意願或選擇（有收音接 <code>-을래요?</code>）。</div>
-    </div>
-
-    <div class="item-card">
-      <div class="item-top"><span class="kr-phrase">13. 먹을 수 있어요 <button class="speak-btn" onclick="speak('먹을 수 있어요')">🔊 朗讀</button></span><span class="tag">能力・可能</span></div>
-      <div class="pron">[머글 수 이써요] / meo-geul su i-sseo-yo</div>
-      <div class="meaning">能吃／可以吃</div>
-      <div class="grammar"><strong>文法結構：</strong>動詞 <code>먹다</code>（吃）詞幹 <code>먹-</code> ＋ 未來定語詞尾 <code>-을</code> ＋ 名詞 <code>수</code> ＋ <code>있다</code>（存在／有）變化 <code>있어요</code><br><strong>文法說明：</strong><code>-(으)ㄹ 수 있다</code> 字面為「有能夠……的可能性／方法」，用來表示能力、條件允許或可以做到。</div>
-    </div>
-
-    <div class="item-card">
-      <div class="item-top"><span class="kr-phrase">14. 먹고 있어요 <button class="speak-btn" onclick="speak('먹고 있어요')">🔊 朗讀</button></span><span class="tag">進行・-고 있어요</span></div>
-      <div class="pron">[먹고 이써요] / meok-go i-sseo-yo</div>
-      <div class="meaning">正在吃</div>
-      <div class="grammar"><strong>文法結構：</strong>動詞 <code>먹다</code>（吃）詞幹 <code>먹-</code> ＋ 進行式語尾 <code>-고</code> ＋ <code>있다</code>（存在／處於某狀態）變化 <code>있어요</code><br><strong>文法說明：</strong><code>-고 있다</code> 接在動態動詞詞幹後，表示動作目前正在進行中（過去進行式則為 <code>먹고 있었어요</code>）。</div>
-    </div>
-
-    <div class="item-card">
-      <div class="item-top"><span class="kr-phrase">15. 먹어야 돼요 <button class="speak-btn" onclick="speak('먹어야 돼요')">🔊 朗讀</button></span><span class="tag">義務・必要</span></div>
-      <div class="pron">[머거야 돼요] / meo-geo-ya dwae-yo</div>
-      <div class="meaning">得吃／必須吃</div>
-      <div class="grammar"><strong>文法結構：</strong>動詞 <code>먹다</code>（吃）詞幹 <code>먹-</code> ＋ <code>-어야</code> ＋ 動詞 <code>되다</code>（成為／行／可以）變化 <code>돼요</code><br><strong>文法說明：</strong><code>-아/어야 되다</code>（或 <code>-아/어야 하다</code>［做］）表示「必須、得……」的義務或必要性；因詞幹母音為 <code>ㅓ</code>，故接 <code>-어야 돼요</code>。</div>
-    </div>
-
-    <div class="item-card">
-      <div class="item-top"><span class="kr-phrase">16. 먹어도 돼요? <button class="speak-btn" onclick="speak('먹어도 돼요?')">🔊 朗讀</button></span><span class="tag">許可・疑問</span></div>
-      <div class="pron">[머거도 돼요?] / meo-geo-do dwae-yo?</div>
-      <div class="meaning">可以吃嗎？</div>
-      <div class="grammar"><strong>文法結構：</strong>動詞 <code>먹다</code>（吃）詞幹 <code>먹-</code> ＋ <code>-어도</code> ＋ 動詞 <code>되다</code>（成為／行／可以）變化 <code>돼요</code><br><strong>文法說明：</strong><code>-아/어도 되다</code> 表示「可以……、允許……」；加上疑問語氣可用於請求許可（詞幹母音 <code>ㅓ</code> 故接 <code>-어도 돼요?</code>）。</div>
-    </div>
-
-    <div class="item-card">
-      <div class="item-top"><span class="kr-phrase">17. 먹어 보세요 <button class="speak-btn" onclick="speak('먹어 보세요')">🔊 朗讀</button></span><span class="tag">嘗試・建議</span></div>
-      <div class="pron">[머거 보세요] / meo-geo bo-se-yo</div>
-      <div class="meaning">嚐嚐看</div>
-      <div class="grammar"><strong>文法結構：</strong>動詞 <code>먹다</code>（吃）詞幹 <code>먹-</code> ＋ <code>-어</code> ＋ 嘗試輔助動詞 <code>보다</code>（看／嘗試）變化 <code>보세요</code><br><strong>文法說明：</strong><code>-아/어 보다</code> 表示「試著……看看」，接 <code>-세요</code> 變成禮貌的嘗試或建議（<code>먹-</code> ＋ <code>-어</code> ＋ <code>보세요</code>）。</div>
-    </div>
-
-    <div class="item-card">
-      <div class="item-top"><span class="kr-phrase">18. 먹어 봤어요 <button class="speak-btn" onclick="speak('먹어 봤어요')">🔊 朗讀</button></span><span class="tag">過去經歷・嘗試</span></div>
-      <div class="pron">[머거 뽇써요] / meo-geo ppwa-sseo-yo</div>
-      <div class="meaning">嚐過了</div>
-      <div class="grammar"><strong>文法結構：</strong>動詞 <code>먹다</code>（吃）詞幹 <code>먹-</code> ＋ <code>-어</code> ＋ 嘗試輔助動詞 <code>보다</code>（看／嘗試）過去式 <code>보았어요</code> 縮約為 <code>봤어요</code><br><strong>文法說明：</strong><code>-아/어 봤어요</code> 用來表達過去曾經「嘗試過、吃過」某種經驗。</div>
-    </div>
-
-    <div class="item-card">
-      <div class="item-top"><span class="kr-phrase">19. 먹자 <button class="speak-btn" onclick="speak('먹자')">🔊 朗讀</button></span><span class="tag">平語・共動提議</span></div>
-      <div class="pron">[먹짜] / meok-jja</div>
-      <div class="meaning">咱們吃吧</div>
-      <div class="grammar"><strong>文法結構：</strong>動詞 <code>먹다</code>（吃）詞幹 <code>먹-</code> ＋ 平語共動語尾 <code>-자</code><br><strong>文法說明：</strong><code>-자</code> 是非正式的「一起……吧」提議語尾，只能對朋友、晚輩或關係很親近的人使用。</div>
-    </div>
-
-    <div class="item-card">
-      <div class="item-top"><span class="kr-phrase">20. 먹어! <button class="speak-btn" onclick="speak('먹어!')">🔊 朗讀</button></span><span class="tag">平語・命令</span></div>
-      <div class="pron">[머거!] / meo-geo!</div>
-      <div class="meaning">吃啊！</div>
-      <div class="grammar"><strong>文法結構：</strong>動詞 <code>먹다</code>（吃）詞幹 <code>먹-</code> ＋ 平語命令／祈使語尾 <code>-어</code><br><strong>文法說明：</strong>直接以詞幹加 <code>-어</code>（依母音選 <code>-아/-어</code>）構成平語命令句，僅適用於熟識的朋友或晚輩。</div>
-    </div>
-  </main>
   <script>
-    function speak(text) {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = 'ko-KR';
-        utterance.rate = 0.9;
-        window.speechSynthesis.speak(utterance);
-      } else {
-        alert('您的瀏覽器不支援語音朗讀功能');
+    const phrases = [
+      {
+        num: "01",
+        ko: "먹어요",
+        tag: "해요體・現在",
+        pron: "[머거요] / meo-geo-yo",
+        meaning: "吃／我在吃（먹- + -어요）",
+        structure: "動詞 먹다（吃）詞幹 먹- ＋ 現在式非正式禮貌語尾 -어요",
+        note: "詞幹母音為 ㅓ（非陽性母音 ㅏ/ㅗ），因此接 -어요，用於日常口語的現在陳述或提問。"
+      },
+      {
+        num: "02",
+        ko: "드세요",
+        tag: "特殊敬語・드시다",
+        pron: "[드세요] / deu-se-yo",
+        meaning: "請吃／請用（敬語命令或提議）",
+        structure: "敬語動詞 드시다（請吃／請喝）詞幹 드시- ＋ -어요 縮約為 -세요",
+        note: "動詞 먹다（吃）的敬語是 드시다（請吃／請喝），加上主體尊敬詞尾 -시- 與 -어요 合併成 드세요，用來敬稱長輩或請對方用餐。"
+      },
+      {
+        num: "03",
+        ko: "먹습니다",
+        tag: "합니다體・正式現在",
+        pron: "[먹씀니다] / meok-sseum-ni-da",
+        meaning: "吃（正式場合陳述）",
+        structure: "動詞 먹다（吃）詞幹 먹- ＋ 正式敬語現在式語尾 -습니다",
+        note: "詞幹 먹- 以子音收尾（有 받침），故接 -습니다（無收音則接 -ㅂ니다），常見於新聞、簡報或正式場合。"
+      },
+      {
+        num: "04",
+        ko: "먹었어요",
+        tag: "해요體・過去",
+        pron: "[머거써요] / meo-geo-sseo-yo",
+        meaning: "吃了（먹- + -었- + -어요）",
+        structure: "動詞 먹다（吃）詞幹 먹- ＋ 過去式詞尾 -었- ＋ -어요",
+        note: "因詞幹母音為 ㅓ，過去式用 -었-（陽性母音 ㅏ/ㅗ 用 -았-），再接 -어요 表示過去已發生的動作。"
+      },
+      {
+        num: "05",
+        ko: "먹을 거예요",
+        tag: "將來・打算",
+        pron: "[머글 꺼예요] / meo-geul kkeo-ye-yo",
+        meaning: "要吃／打算吃",
+        structure: "動詞 먹다（吃）詞幹 먹- ＋ 未來定語詞尾 -을 ＋ 것 ＋ 이에요 縮約為 거예요",
+        note: "-(으)ㄹ 거예요 用於表達未來的推測、計畫或打算；먹- 有收音，因此接 -을。"
+      },
+      {
+        num: "06",
+        ko: "먹을게요",
+        tag: "將來・意志/承諾",
+        pron: "[머글께요] / meo-geul-kke-yo",
+        meaning: "我會吃的",
+        structure: "動詞 먹다（吃）詞幹 먹- ＋ 承諾／意志語尾 -을게요",
+        note: "-(으)ㄹ게요 多用於第一人稱，向聽者表達當下決定的行動、承諾或配合對方的意願（有收音接 -을게요）。"
+      },
+      {
+        num: "07",
+        ko: "안 먹어요",
+        tag: "否定・안",
+        pron: "[안 머거요] / an meo-geo-yo",
+        meaning: "不吃",
+        structure: "否定副詞 안（不）＋ 動詞 먹다（吃）變化 먹어요",
+        note: "안 放在一般動詞前表示單純否定或主觀不做的意願，意思等同於 먹지 않아요。"
+      },
+      {
+        num: "08",
+        ko: "못 먹어요",
+        tag: "能力/狀況否定・못",
+        pron: "[몬 머거요] / mon meo-geo-yo",
+        meaning: "不能吃／吃不了",
+        structure: "能力／狀況否定副詞 못（不能）＋ 動詞 먹다（吃）變化 먹어요",
+        note: "못 放在動詞前，表示因能力不足、身體狀況或外部條件限制而「無法／不能」做某事（等同 먹지 못해요）。"
+      },
+      {
+        num: "09",
+        ko: "먹지 마세요",
+        tag: "禁止・-지 마세요",
+        pron: "[먹찌 마세요] / meok-jji ma-se-yo",
+        meaning: "別吃／不要吃",
+        structure: "動詞 먹다（吃）詞幹 먹- ＋ 禁止／勸阻語尾 -지 마세요（由 말다「不要／停止」變化而來）",
+        note: "-지 말다 加上敬語形式變成 -지 마세요，用於禮貌地勸阻或禁止對方做某個動作。"
+      },
+      {
+        num: "10",
+        ko: "먹고 싶어요",
+        tag: "願望・-고 싶어요",
+        pron: "[먹꼬 시퍼요] / meok-kko si-peo-yo",
+        meaning: "想吃",
+        structure: "動詞 먹다（吃）詞幹 먹- ＋ 願望語尾 -고 싶다（想要）＋ -어요",
+        note: "-고 싶다 接在動詞詞幹後表示「想要做某事」，陳述句通常用於第一人稱，問句則常搭配 -고 싶어요? 問對方。"
+      },
+      {
+        num: "11",
+        ko: "먹을까요?",
+        tag: "疑問・提議",
+        pron: "[머글까요?] / meo-geul-kka-yo?",
+        meaning: "要吃嗎？（提議）",
+        structure: "動詞 먹다（吃）詞幹 먹- ＋ 提議／徵詢疑問語尾 -을까요?",
+        note: "-(으)ㄹ까요? 用來向對方提議一起做某事或徵詢意見（有收音接 -을까요?），語氣較柔和客氣。"
+      },
+      {
+        num: "12",
+        ko: "먹을래요?",
+        tag: "疑問・意願/口語",
+        pron: "[머글래요?] / meo-geul-lae-yo?",
+        meaning: "想吃嗎？（問意願）",
+        structure: "動詞 먹다（吃）詞幹 먹- ＋ 意願／口語疑問語尾 -을래요?",
+        note: "-(으)ㄹ래요? 偏向日常口語，常用於熟人或朋友之間詢問對方的意願或選擇（有收音接 -을래요?）。"
+      },
+      {
+        num: "13",
+        ko: "먹을 수 있어요",
+        tag: "能力・可能",
+        pron: "[머글 수 이써요] / meo-geul su i-sseo-yo",
+        meaning: "能吃／可以吃",
+        structure: "動詞 먹다（吃）詞幹 먹- ＋ 未來定語詞尾 -을 ＋ 名詞 수 ＋ 動詞 있다（有／在）變化 있어요",
+        note: "-(으)ㄹ 수 있다 字面為「有能夠……的可能性／方法」，用來表示能力、條件允許或可以做到。"
+      },
+      {
+        num: "14",
+        ko: "먹고 있어요",
+        tag: "進行・-고 있어요",
+        pron: "[먹고 이써요] / meok-go i-sseo-yo",
+        meaning: "正在吃",
+        structure: "動詞 먹다（吃）詞幹 먹- ＋ 進行式語尾 -고 ＋ 動詞 있다（在）變化 있어요",
+        note: "-고 있다 接在動態動詞詞幹後，表示動作目前正在進行中（過去進行式則為 먹고 있었어요）。"
+      },
+      {
+        num: "15",
+        ko: "먹어야 돼요",
+        tag: "義務・必要",
+        pron: "[머거야 돼요] / meo-geo-ya dwae-yo",
+        meaning: "得吃／必須吃",
+        structure: "動詞 먹다（吃）詞幹 먹- ＋ 義務／必要語尾 -어야 ＋ 動詞 되다（成為／行）變化 돼요",
+        note: "-아/어야 되다（或 -아/어야 하다「做」）表示「必須、得……」的義務或必要性；因詞幹母音為 ㅓ，故接 -어야 돼요。"
+      },
+      {
+        num: "16",
+        ko: "먹어도 돼요?",
+        tag: "許可・疑問",
+        pron: "[머거도 돼요?] / meo-geo-do dwae-yo?",
+        meaning: "可以吃嗎？",
+        structure: "動詞 먹다（吃）詞幹 먹- ＋ 許可語尾 -어도 ＋ 動詞 되다（成為／行）變化 돼요?",
+        note: "-아/어도 되다 表示「可以……、允許……」；加上疑問語氣可用於請求許可（詞幹母音 ㅓ 故接 -어도 돼요?）。"
+      },
+      {
+        num: "17",
+        ko: "먹어 보세요",
+        tag: "嘗試・建議",
+        pron: "[머거 보세요] / meo-geo bo-se-yo",
+        meaning: "嚐嚐看",
+        structure: "動詞 먹다（吃）詞幹 먹- ＋ -어 ＋ 嘗試輔助動詞 보다（看／嘗試）＋ -(으)세요",
+        note: "-아/어 보다 表示「試著……看看」，接 -세요 變成禮貌的嘗試或建議（먹- ＋ -어 ＋ 보세요）。"
+      },
+      {
+        num: "18",
+        ko: "먹어 봤어요",
+        tag: "過去經歷・嘗試",
+        pron: "[머거 뽇써요] / meo-geo ppwa-sseo-yo",
+        meaning: "嚐過了",
+        structure: "動詞 먹다（吃）詞幹 먹- ＋ -어 ＋ 動詞 보다（看／嘗試）過去式 봤어요（보았어요 縮約）",
+        note: "-아/어 봤어요 用來表達過去曾經「嘗試過、吃過」某種經驗。"
+      },
+      {
+        num: "19",
+        ko: "먹자",
+        tag: "平語・共動提議",
+        pron: "[먹짜] / meok-jja",
+        meaning: "咱們吃吧",
+        structure: "動詞 먹다（吃）詞幹 먹- ＋ 平語共動語尾 -자",
+        note: "-자 是非正式的「一起……吧」提議語尾，只能對朋友、晚輩或關係很親近的人使用。"
+      },
+      {
+        num: "20",
+        ko: "먹어!",
+        tag: "平語・命令",
+        pron: "[머거!] / meo-geo!",
+        meaning: "吃啊！",
+        structure: "動詞 먹다（吃）詞幹 먹- ＋ 平語命令／祈使語尾 -어",
+        note: "直接以詞幹加 -어（依母音選 -아/-어）構成平語命令句，僅適用於熟識的朋友或晚輩。"
       }
+    ];
+
+    const listEl = document.getElementById("phraseList");
+    const rateSelect = document.getElementById("rateSelect");
+
+    function speakKorean(text) {
+      if (!("speechSynthesis" in window)) {
+        alert("您的瀏覽器不支援語音朗讀功能。");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "ko-KR";
+      utterance.rate = parseFloat(rateSelect.value || "0.85");
+      window.speechSynthesis.speak(utterance);
     }
+
+    phrases.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "phrase-card";
+      card.innerHTML = `
+        <div class="phrase-header">
+          <div class="phrase-title">
+            <span>${item.num}. ${item.ko}</span>
+            <button type="button" class="speak-btn" onclick="speakKorean('${item.ko.replace(/'/g, "\\'")}')">🔊 朗讀</button>
+          </div>
+          <span class="tag">${item.tag}</span>
+        </div>
+        <div class="pronunciation">${item.pron}</div>
+        <div class="meaning">${item.meaning}</div>
+        <div class="grammar-box">
+          <p><strong>文法結構：</strong>${item.structure}</p>
+          <p><strong>文法說明：</strong>${item.note}</p>
+        </div>
+      `;
+      listEl.appendChild(card);
+    });
   </script>
 </body>
 </html>
